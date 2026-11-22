@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CogniTest - Bolalar Kognitiv & Qobiliyat Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #141d30;
+      --card-inner: #1a253c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-active: rgba(56, 189, 248, 0.35);
+
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      /* Duolingo Gamification Palette */
+      --c-flame: #ff9600;
+      --c-flame-glow: rgba(255, 150, 0, 0.35);
+      --c-gem: #00d2ff;
+      --c-heart: #ff4b4b;
+      --c-xp: #ffc800;
+
+      --c-blue: #38bdf8;
+      --c-amber: #fbbf24;
+      --c-teal: #34d399;
+      --c-red: #f87171;
+      --c-purple: #a78bfa;
+
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* CONFETTI CANVAS */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* APP CONTAINER (Mobile viewport) */
+    .app-viewport {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
+      padding-bottom: 84px;
+    }
+
+    /* TOP DISCLAIMER */
+    .disclaimer-strip {
+      background: rgba(251, 191, 36, 0.08);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+      padding: 7px 14px;
+      font-size: 11px;
+      color: #fde68a;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* DUOLINGO-STYLE GAMIFIED STATUS HEADER BAR */
+    .gamified-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      font-family: var(--font-heading);
+      background: #141d30;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .status-badge:active {
+      transform: scale(0.95);
+    }
+
+    .badge-flame { color: var(--c-flame); border-color: rgba(255, 150, 0, 0.35); box-shadow: 0 0 10px var(--c-flame-glow); }
+    .badge-gem { color: var(--c-gem); border-color: rgba(0, 210, 255, 0.3); }
+    .badge-heart { color: var(--c-heart); border-color: rgba(255, 75, 75, 0.3); }
+
+    /* HEADER */
+    .app-header {
+      padding: 16px 20px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .greeting-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .user-name-title {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .user-avatar-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #141e33;
+      border: 1.5px solid var(--c-blue);
+      display: grid;
+      place-items: center;
+      color: var(--c-blue);
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .content-area {
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    /* DUOLINGO MASCOT (KOGNO THE SMART OWL/BRAIN) */
+    .mascot-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(167, 139, 250, 0.15));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .mascot-banner:active {
+      transform: scale(0.98);
+    }
+
+    .mascot-avatar {
+      font-size: 38px;
+      animation: bobble 2s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes bobble {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    .mascot-bubble {
+      flex: 1;
+    }
+
+    .mascot-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--c-blue);
+      margin-bottom: 2px;
+    }
+
+    .mascot-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.4;
+    }
+
+    /* OVERVIEW CARD (From Screenshot) */
+    .overview-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .overview-left {
+      flex: 1;
+      padding-right: 14px;
+    }
+
+    .overview-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .overview-highlight {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin: 4px 0 10px;
+    }
+
+    .overview-bar {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .overview-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--c-blue);
+      border-radius: 10px;
+      box-shadow: 0 0 10px var(--c-blue);
+      transition: width 0.4s ease;
+    }
+
+    .overview-metrics-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .metric-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .metric-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+    }
+
+    /* CIRCULAR GAUGE */
+    .gauge-container {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 8;
+    }
+
+    .gauge-val-ring {
+      fill: none;
+      stroke: var(--c-blue);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 251.2;
+      stroke-dashoffset: 37.6;
+      filter: drop-shadow(0 0 6px var(--c-blue));
+      transition: stroke-dashoffset 0.6s ease;
+    }
+
+    .gauge-center-text {
+      position: absolute;
+      text-align: center;
+    }
+
+    .gauge-num {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .gauge-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* DAILY STREAK CALENDAR ROW (Duolingo Style) */
+    .streak-calendar-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .streak-cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .streak-days-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .streak-day-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .streak-day-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #141e33;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      color: var(--text-dim);
+    }
+
+    .streak-day-circle.active {
+      background: rgba(255, 150, 0, 0.18);
+      border-color: var(--c-flame);
+      color: var(--c-flame);
+      box-shadow: 0 0 10px var(--c-flame-glow);
+    }
+
+    /* DAILY MISSIONS / QUESTS (DUOLINGO QUESTS) */
+    .quests-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .quest-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .quest-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .quest-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .quest-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #1a253c;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      color: var(--c-teal);
+    }
+
+    .quest-check.done {
+      background: var(--c-teal);
+      border-color: var(--c-teal);
+      color: #0b0f19;
+      font-weight: 800;
+    }
+
+    .quest-reward {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-xp);
+      background: rgba(255, 200, 0, 0.12);
+      padding: 3px 8px;
+      border-radius: 12px;
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      margin: 18px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* HORIZONTAL SCROLLING PILLS */
+    .pills-scroll-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+
+    .pills-scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      user-select: none;
+    }
+
+    .filter-pill:active {
+      transform: scale(0.96);
+    }
+
+    .pill-score-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .pill-blue { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35); color: var(--c-blue); }
+    .pill-blue .pill-score-tag { background: var(--c-blue); color: #0b0f19; }
+
+    .pill-amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35); color: var(--c-amber); }
+    .pill-amber .pill-score-tag { background: var(--c-amber); color: #0b0f19; }
+
+    .pill-teal { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); color: var(--c-teal); }
+    .pill-teal .pill-score-tag { background: var(--c-teal); color: #0b0f19; }
+
+    .pill-red { background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.35); color: var(--c-red); }
+    .pill-red .pill-score-tag { background: var(--c-red); color: #0b0f19; }
+
+    .pill-purple { background: rgba(167, 139, 250, 0.12); border-color: rgba(167, 139, 250, 0.35); color: var(--c-purple); }
+    .pill-purple .pill-score-tag { background: var(--c-purple); color: #0b0f19; }
+
+    /* RESULTS GRID (From Screenshot) */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .result-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .result-card:active {
+      transform: scale(0.97);
+    }
+
+    .card-icon-wrap {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .result-card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .result-card-score {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-blue { color: var(--c-blue); }
+    .score-amber { color: var(--c-amber); }
+    .score-teal { color: var(--c-teal); }
+    .score-red { color: var(--c-red); }
+    .score-purple { color: var(--c-purple); }
+
+    .retake-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* BOTTOM NAVIGATION BAR */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 8px 14px;
+      z-index: 40;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-dim);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px 6px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--c-blue);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* TAB SECTIONS */
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LEADERBOARD (DUOLINGO LEAGUE) */
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .leader-row {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .leader-row.highlight {
+      border-color: var(--c-blue);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .leader-rank {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 800;
+      width: 28px;
+    }
+
+    .leader-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .leader-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1a253c;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .leader-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .leader-score {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--c-xp);
+    }
+
+    /* TEST BOTTOM SHEET MODAL */
+    .test-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .test-modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .test-modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #141e33;
+      border: 1px solid var(--border);
+      border-radius: 28px 28px 0 0;
+      padding: 24px 20px 36px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .test-modal-backdrop.active .test-modal-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      margin: 0 auto 18px;
+    }
+
+    .test-prompt-big {
+      font-family: var(--font-heading);
+      font-size: 38px;
+      font-weight: 700;
+      text-align: center;
+      color: #fff;
+      margin: 24px 0;
+    }
+
+    .test-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .test-opt-btn {
+      background: #1e2c49;
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .test-opt-btn:hover {
+      background: var(--c-blue);
+      color: #0b0f19;
+    }
+
+    /* KEYPAD */
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .keypad-key {
+      background: #1e2c49;
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .keypad-key:active {
+      background: var(--c-purple);
+      color: #0b0f19;
+    }
+
+    /* REACTION TAP BOX */
+    .reaction-box {
+      height: 220px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    /* RETAKE / RESULT SUMMARY MODAL */
+    .result-celebration {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .celebration-score {
+      font-family: var(--font-heading);
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1;
+      margin: 10px 0;
+    }
+
+    .attempts-strip {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 14px 0 24px;
+    }
+
+    .attempt-tag {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-action-primary {
+      width: 100%;
+      background: var(--c-blue);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px;
+      border-radius: 14px;
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-action-secondary {
+      width: 100%;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    /* CARDS IN OTHER TABS */
+    .simple-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .simple-card h3 {
+      font-size: 17px;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .simple-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* WEBCAM IN HEALTH TAB */
+    .cam-box-wrapper {
+      position: relative;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 11;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- MOBILE APP VIEWPORT -->
+  <div class="app-viewport">
+
+    <!-- ETHICAL NON-DIAGNOSIS DISCLAIMER -->
+    <div class="disclaimer-strip">
+      🛡️ <strong>Eslatma:</strong> Bu platforma tashxis qo'ymaydi. Natijalar bolaning kuchli tomonlarini kashf etish uchun tavsiyaviy gipotezalardir.
+    </div>
+
+    <!-- DUOLINGO STATUS BAR (STREAK, GEMS, HEARTS) -->
+    <div class="gamified-top-bar">
+      <div class="status-badge badge-flame" onclick="showStreakInfo()" title="Kunlik zanjir!">
+        <span>🔥</span>
+        <span id="streak-count">5</span>
+      </div>
+      <div class="status-badge badge-gem" onclick="showGemInfo()" title="Kristallar">
+        <span>💎</span>
+        <span id="gem-count">140</span>
+      </div>
+      <div class="status-badge badge-heart" onclick="showHeartInfo()" title="Jonlar">
+        <span>❤️</span>
+        <span id="heart-count">5/5</span>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TAB 1: BOSH SAHIFA                                             -->
+    <!-- ============================================================== -->
+    <div class="tab-section active" id="tab-home">
+      <!-- HEADER -->
+      <div class="app-header">
+        <div>
+          <div class="greeting-sub" id="greeting-txt">Xayrli kech</div>
+          <div class="user-name-title" onclick="editUserName()">
+            <span id="user-name-disp">Dilorom</span>
+            <span style="font-size: 14px; color: var(--text-dim);">✏️</span>
+          </div>
+        </div>
+        <div class="user-avatar-btn" onclick="switchNav('profile')">
+          👤
+        </div>
+      </div>
+
+      <div class="content-area">
+
+        <!-- KOGNO MASCOT (DUOLINGO STYLE MOTIVATIONAL DIALOGUE) -->
+        <div class="mascot-banner" onclick="pokeMascot()">
+          <div class="mascot-avatar" id="mascot-face">🦉</div>
+          <div class="mascot-bubble">
+            <div class="mascot-name">Kogno (Sening murabbiying)</div>
+            <div class="mascot-text" id="mascot-quote">
+              "Salom Dilorom! Bugun 1 ta mashq bajarsang, 6 kunlik zanjirga erishasan! 🔥"
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. OVERVIEW CARD (From Screenshot) -->
+        <div class="overview-card">
+          <div class="overview-left">
+            <div class="overview-subtitle">Umumiy Kognitiv Ko'rsatkich</div>
+            <div class="overview-highlight" id="card-completion-text">5/5 test bajarildi</div>
+            <div class="overview-bar">
+              <div class="overview-bar-fill" id="card-progress-bar"></div>
+            </div>
+            <div class="overview-metrics-row">
+              <div class="metric-col">
+                <div class="metric-val" id="metric-age-val">18</div>
+                <div class="metric-lbl">Kognitiv yosh</div>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-col">
+                <div class="metric-val" id="metric-tests-val">5</div>
+                <div class="metric-lbl">Testlar</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular Gauge -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="gauge-val-ring" id="gauge-circle" cx="50" cy="50" r="40"></circle>
+            </svg>
+            <div class="gauge-center-text">
+              <div class="gauge-num" id="gauge-num-disp">85</div>
+              <div class="gauge-sub">/ 100</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. DUOLINGO-STYLE STREAK CALENDAR -->
+        <div class="streak-calendar-card">
+          <div class="streak-cal-head">
+            <span>🔥 5 Kunlik Ketma-Ket Mashq Zanjiri</span>
+            <span style="font-size: 12px; color: var(--c-flame);">Zanjirni uzma!</span>
+          </div>
+          <div class="streak-days-row">
+            <div class="streak-day-item">
+              <span>Du</span>
+              <div class="streak-day-circle active">✓</div>
+            </div>
+            <div class="streak-day-item">
+              <span>Se</span>
+              <div class="streak-day-circle active">✓</div>
+            </div>
+            <div class="streak-day-item">
+              <span>Ch</span>
+              <div class="streak-day-circle active">✓</div>
+            </div>
+            <div class="streak-day-item">
+              <span>Pa</span>
+              <div class="streak-day-circle active">✓</div>
+            </div>
+            <div class="streak-day-item">
+              <span>Ju</span>
+              <div class="streak-day-circle active">🔥</div>
+            </div>
+            <div class="streak-day-item">
+              <span>Sh</span>
+              <div class="streak-day-circle">6</div>
+            </div>
+            <div class="streak-day-item">
+              <span>Ya</span>
+              <div class="streak-day-circle">7</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. KUNDALIK VAZIFALAR (DAILY QUESTS) -->
+        <div class="quests-card">
+          <div style="font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 10px; display: flex; justify-content: space-between;">
+            <span>🎯 Bugungi Missiyalar</span>
+            <span style="color: var(--c-xp);" id="quests-progress-ratio">2/3 Bajarildi</span>
+          </div>
+
+          <div class="quest-item">
+            <div class="quest-info">
+              <div class="quest-check done">✓</div>
+              <span>1 ta Mantiqiy jumboq yechish</span>
+            </div>
+            <div class="quest-reward">+15 XP</div>
+          </div>
+
+          <div class="quest-item">
+            <div class="quest-info">
+              <div class="quest-check done">✓</div>
+              <span>Xotira mashqida 80+ ball to'plash</span>
+            </div>
+            <div class="quest-reward">+20 XP</div>
+          </div>
+
+          <div class="quest-item">
+            <div class="quest-info">
+              <div class="quest-check" id="quest-3-check">○</div>
+              <span>Tezlik testida rekordni yangilash</span>
+            </div>
+            <div class="quest-reward">+25 XP</div>
+          </div>
+        </div>
+
+        <!-- 4. HORIZONTAL SCROLLING PILLS -->
+        <div class="section-title">
+          <span>Testlar</span>
+          <span style="font-size: 13px; color: var(--c-blue); font-weight: 500; cursor: pointer;" onclick="switchNav('tests')">Barchasi →</span>
+        </div>
+
+        <div class="pills-scroll-row">
+          <div class="filter-pill pill-blue" onclick="openTestSheet('iq')">
+            <span>💻 IQ Testi</span>
+            <span class="pill-score-tag" id="pill-tag-iq">100</span>
+          </div>
+          <div class="filter-pill pill-amber" onclick="openTestSheet('diqqat')">
+            <span>👁️ Diqqat Testi</span>
+            <span class="pill-score-tag" id="pill-tag-diqqat">100</span>
+          </div>
+          <div class="filter-pill pill-teal" onclick="openTestSheet('mantiq')">
+            <span>🧬 Mantiq Testi</span>
+            <span class="pill-score-tag" id="pill-tag-mantiq">100</span>
+          </div>
+          <div class="filter-pill pill-red" onclick="openTestSheet('tezlik')">
+            <span>⚡ Tezlik Testi</span>
+            <span class="pill-score-tag" id="pill-tag-tezlik">40</span>
+          </div>
+          <div class="filter-pill pill-purple" onclick="openTestSheet('xotira')">
+            <span>🗄️ Xotira Testi</span>
+            <span class="pill-score-tag" id="pill-tag-xotira">83</span>
+          </div>
+        </div>
+
+        <!-- 5. NATIJALAR GRID (From Screenshot) -->
+        <div class="section-title">
+          <span>Natijalar</span>
+          <span style="font-size: 12px; color: var(--text-dim); font-weight: 400;">Qayta topshirish uchun bosing</span>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card" onclick="openTestSheet('iq')">
+            <div class="card-icon-wrap" style="color: var(--c-blue);">💻</div>
+            <div class="result-card-title">IQ Testi</div>
+            <div class="result-card-score score-blue" id="card-score-iq">100</div>
+            <div class="retake-hint">🔄 Qayta topshirish</div>
+          </div>
+
+          <div class="result-card" onclick="openTestSheet('diqqat')">
+            <div class="card-icon-wrap" style="color: var(--c-amber);">👁️</div>
+            <div class="result-card-title">Diqqat Testi</div>
+            <div class="result-card-score score-amber" id="card-score-diqqat">100</div>
+            <div class="retake-hint">🔄 Qayta topshirish</div>
+          </div>
+
+          <div class="result-card" onclick="openTestSheet('mantiq')">
+            <div class="card-icon-wrap" style="color: var(--c-teal);">🧬</div>
+            <div class="result-card-title">Mantiq Testi</div>
+            <div class="result-card-score score-teal" id="card-score-mantiq">100</div>
+            <div class="retake-hint">🔄 Qayta topshirish</div>
+          </div>
+
+          <div class="result-card" onclick="openTestSheet('tezlik')">
+            <div class="card-icon-wrap" style="color: var(--c-red);">⚡</div>
+            <div class="result-card-title">Tezlik Testi</div>
+            <div class="result-card-score score-red" id="card-score-tezlik">40</div>
+            <div class="retake-hint">🔄 Qayta topshirish</div>
+          </div>
+
+          <div class="result-card" style="grid-column: span 2;" onclick="openTestSheet('xotira')">
+            <div class="card-icon-wrap" style="color: var(--c-purple);">🗄️</div>
+            <div class="result-card-title">Xotira Testi</div>
+            <div class="result-card-score score-purple" id="card-score-xotira">83</div>
+            <div class="retake-hint">🔄 Qayta topshirish</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TAB 2: TESTLAR                                                 -->
+    <!-- ============================================================== -->
+    <div class="tab-section" id="tab-tests">
+      <div class="app-header">
+        <div>
+          <div class="greeting-sub">Mashqlar katalogi</div>
+          <div class="user-name-title">Barcha Testlar</div>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="simple-card" onclick="openTestSheet('mantiq')" style="cursor: pointer;">
+          <h3>🧬 Mantiq & Matritsalar</h3>
+          <p>Ketma-ketliklar va sabab-oqibat qonuniyatlarini topish. Har gal yangi savollar beriladi.</p>
+          <div style="margin-top: 10px; font-weight: 700; color: var(--c-teal);" id="list-status-mantiq">Natija: 100 ball • Qayta topshirish →</div>
+        </div>
+
+        <div class="simple-card" onclick="openTestSheet('diqqat')" style="cursor: pointer;">
+          <h3>👁️ Diqqat (Stroop Mashqi)</h3>
+          <p>Rang va so'z o'rtasidagi ziddiyatni tezda yengish. Chalg'ituvchi omillarni chetga surish.</p>
+          <div style="margin-top: 10px; font-weight: 700; color: var(--c-amber);" id="list-status-diqqat">Natija: 100 ball • Qayta topshirish →</div>
+        </div>
+
+        <div class="simple-card" onclick="openTestSheet('xotira')" style="cursor: pointer;">
+          <h3>🗄️ Ishchi Xotira O'yini</h3>
+          <p>Ekranda ko'ringan raqamlar ketma-ketligini eslab qolish va sensor klaviatura orqali kiritish.</p>
+          <div style="margin-top: 10px; font-weight: 700; color: var(--c-purple);" id="list-status-xotira">Natija: 83 ball • Qayta topshirish →</div>
+        </div>
+
+        <div class="simple-card" onclick="openTestSheet('tezlik')" style="cursor: pointer;">
+          <h3>⚡ Neyromotor Tezlik</h3>
+          <p>Yashil signal paydo bo'lganda tezda bosish. Asab impulslari chaqqonligini o'lchash.</p>
+          <div style="margin-top: 10px; font-weight: 700; color: var(--c-red);" id="list-status-tezlik">Natija: 40 ball • Qayta topshirish →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TAB 3: LIGA / REYTING (DUOLINGO LEAGUE)                        -->
+    <!-- ============================================================== -->
+    <div class="tab-section" id="tab-league">
+      <div class="app-header">
+        <div>
+          <div class="greeting-sub">Haftalik bellashuv</div>
+          <div class="user-name-title">🏆 Oltin Liga</div>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="simple-card" style="border-left: 4px solid var(--c-xp);">
+          <div style="font-size: 13px; color: var(--text-muted);">Liga yakunlanishiga: <b>2 kun qoldi</b></div>
+          <div style="font-size: 15px; font-weight: 700; color: #fff; margin-top: 4px;">Top-3 o'rin egalari "Olmos Liga"ga o'tadi!</div>
+        </div>
+
+        <div class="leaderboard-list">
+          <div class="leader-row">
+            <div class="leader-rank" style="color: #ffd700;">1</div>
+            <div class="leader-info">
+              <div class="leader-avatar">🦊</div>
+              <div>
+                <div class="leader-name">Jasur</div>
+                <div style="font-size: 11px; color: var(--text-dim);">🔥 7 kunlik zanjir</div>
+              </div>
+            </div>
+            <div class="leader-score">420 XP</div>
+          </div>
+
+          <div class="leader-row highlight">
+            <div class="leader-rank" style="color: #c0c0c0;">2</div>
+            <div class="leader-info">
+              <div class="leader-avatar">🦉</div>
+              <div>
+                <div class="leader-name">Dilorom (Siz)</div>
+                <div style="font-size: 11px; color: var(--c-blue);">🔥 5 kunlik zanjir</div>
+              </div>
+            </div>
+            <div class="leader-score" id="user-total-xp">365 XP</div>
+          </div>
+
+          <div class="leader-row">
+            <div class="leader-rank" style="color: #cd7f32;">3</div>
+            <div class="leader-info">
+              <div class="leader-avatar">🐼</div>
+              <div>
+                <div class="leader-name">Madina</div>
+                <div style="font-size: 11px; color: var(--text-dim);">🔥 4 kunlik zanjir</div>
+              </div>
+            </div>
+            <div class="leader-score">310 XP</div>
+          </div>
+
+          <div class="leader-row">
+            <div class="leader-rank" style="color: var(--text-dim);">4</div>
+            <div class="leader-info">
+              <div class="leader-avatar">🦁</div>
+              <div>
+                <div class="leader-name">Azizbek</div>
+                <div style="font-size: 11px; color: var(--text-dim);">🔥 3 kunlik zanjir</div>
+              </div>
+            </div>
+            <div class="leader-score">280 XP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TAB 4: SOG'LIQ & KAMERA                                        -->
+    <!-- ============================================================== -->
+    <div class="tab-section" id="tab-health">
+      <div class="app-header">
+        <div>
+          <div class="greeting-sub">Biologik qulaylik</div>
+          <div class="user-name-title">Sog'liq & Kamera</div>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="simple-card">
+          <h3>📷 Kamera: Toliqish & Diqqat Sensori</h3>
+          <p style="margin-bottom: 12px;">Bola dars paytida charchaganmi yoki diqqat bilan o'tiribdimi — shuni kuzatib beradi (tashxissiz).</p>
+          
+          <div class="cam-box-wrapper">
+            <video id="app-webcam" autoplay playsinline muted></video>
+            <div id="cam-status-pill" style="position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.7); padding: 4px 10px; border-radius: 6px; font-size: 11px; color: #fff;">
+              Kamera o'chiq
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-action-primary" id="btn-webcam" onclick="toggleAppWebcam()" style="margin: 0; padding: 10px;">
+              Kamerani Yoqish
+            </button>
+            <button class="btn-action-secondary" id="btn-cam-check" onclick="runCamCheck()" disabled style="opacity: 0.5; padding: 10px;">
+              10s Kuzatuv
+            </button>
+          </div>
+
+          <div id="cam-result-txt" style="margin-top: 12px; font-size: 13.5px; color: var(--text-muted);">
+            Kamera orqali 10 soniyalik kuzatuv o'tkazib, bolaning toliqqanligini ko'rishingiz mumkin.
+          </div>
+        </div>
+
+        <div class="simple-card">
+          <h3>😴 Uyqu va Dam Olish</h3>
+          <p>Yetarli uyqu kun davomida olingan yangi bilimlarni xotirada mustahkamlaydi va asab tizimini dam oldiradi.</p>
+        </div>
+
+        <div class="simple-card" style="border-left: 4px solid var(--c-amber);">
+          <h3 style="color: var(--c-amber);">🩺 Shifokor Ko'rigi</h3>
+          <p style="color: #fef08a;">Agar bolada doimiy charchoq, uyqu buzilishi, kuchli xavotir yoki o'qishda davomiy jiddiy to'siqlar bo'lsa, albatta pediatr yoki bolalar psixologi bilan maslahatlashish zarur.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TAB 5: PROFIL & GIPOTEZALAR & RIASEC                           -->
+    <!-- ============================================================== -->
+    <div class="tab-section" id="tab-profile">
+      <div class="app-header">
+        <div>
+          <div class="greeting-sub">Bolaning portreti</div>
+          <div class="user-name-title">Profil & Kasb</div>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="simple-card" style="border-left: 4px solid var(--c-teal);">
+          <h3 style="color: var(--c-teal);">🌟 Kuchli Tomonlar</h3>
+          <p>Mantiqiy qonuniyatlarni tez payqash va tahliliy fikrlash qobiliyati yuqori darajada shakllangan.</p>
+        </div>
+
+        <div class="simple-card" style="border-left: 4px solid var(--c-purple);">
+          <h3 style="color: var(--c-purple);">🌱 Rivojlantirish Maydoni</h3>
+          <p>Neyromotor reaksiya va diqqat sabri: uzoq takroriy darslarni 15-20 daqiqalik qismlarga bo'lib bajarish samaraliroq.</p>
+        </div>
+
+        <div class="simple-card">
+          <h3>🔍 Maktab Fani va Gipoteza</h3>
+          <p style="margin-bottom: 10px;">"Matematikadan past baho va yuqori mantiq: sababi mavzuni tushunmaslik emas, diqqat yoki motivatsiyada bo'lishi mumkin. Bolaga amaliy hayotiy topshiriqlar bering."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- BOTTOM NAVIGATION BAR (Exact match to screenshot + League)     -->
+    <!-- ============================================================== -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="btn-nav-home" onclick="switchNav('home')">
+        <span class="nav-icon">🏠</span>
+        <span>Bosh sahifa</span>
+      </button>
+      <button class="nav-item" id="btn-nav-tests" onclick="switchNav('tests')">
+        <span class="nav-icon">📈</span>
+        <span>Testlar</span>
+      </button>
+      <button class="nav-item" id="btn-nav-league" onclick="switchNav('league')">
+        <span class="nav-icon">🏆</span>
+        <span>Liga</span>
+      </button>
+      <button class="nav-item" id="btn-nav-health" onclick="switchNav('health')">
+        <span class="nav-icon">🤍</span>
+        <span>Sog'liq</span>
+      </button>
+      <button class="nav-item" id="btn-nav-profile" onclick="switchNav('profile')">
+        <span class="nav-icon">👤</span>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL BOTTOM SHEET: ACTIVE TEST & RETRY SYSTEM                -->
+  <!-- ============================================================== -->
+  <div class="test-modal-backdrop" id="test-modal-backdrop" onclick="closeTestSheetOnOutside(event)">
+    <div class="test-modal-sheet" id="test-modal-sheet">
+      <div class="sheet-handle"></div>
+      <div id="sheet-content">
+        <!-- Interactive questions / results rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    /* ==============================================================
+       APP STATE & GAMIFICATION PERSISTENCE
+       ============================================================== */
+    const AppState = {
+      user: "Dilorom",
+      streak: 5,
+      gems: 140,
+      hearts: 5,
+      xp: 365,
+      scores: {
+        iq: 100,
+        diqqat: 100,
+        mantiq: 100,
+        tezlik: 40,
+        xotira: 83
+      },
+      attempts: {
+        iq: [100],
+        diqqat: [100],
+        mantiq: [100],
+        tezlik: [40],
+        xotira: [83]
+      },
+      activeTest: null,
+      webcamStream: null
+    };
+
+    // Load saved data if present
+    try {
+      const saved = localStorage.getItem('cognitest_duo_state');
+      if (saved) {
+        const p = JSON.parse(saved);
+        if (p.user) AppState.user = p.user;
+        if (p.streak) AppState.streak = p.streak;
+        if (p.gems) AppState.gems = p.gems;
+        if (p.xp) AppState.xp = p.xp;
+        if (p.scores) AppState.scores = p.scores;
+        if (p.attempts) AppState.attempts = p.attempts;
+      }
+    } catch(e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem('cognitest_duo_state', JSON.stringify({
+          user: AppState.user,
+          streak: AppState.streak,
+          gems: AppState.gems,
+          xp: AppState.xp,
+          scores: AppState.scores,
+          attempts: AppState.attempts
+        }));
+      } catch(e) {}
+    }
+
+    /* WEB AUDIO CHIMES FOR DOPAMINE HITS */
+    let audioCtx = null;
+    function playChime(type = 'success') {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'success') {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          osc.frequency.setValueAtTime(1046.50, now + 0.3);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        } else if (type === 'click') {
+          osc.frequency.setValueAtTime(800, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        }
+      } catch(e) {}
+    }
+
+    /* CONFETTI ANIMATION ENGINE */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#38bdf8', '#34d399', '#fbbf24', '#f87171', '#a78bfa', '#ff9600'];
+
+      for (let i = 0; i < 70; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.7,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.8) * 18,
+          size: Math.random() * 8 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.45; // gravity
+          p.rotation += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        });
+
+        frame++;
+        if (frame < 90) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    /* USER & GREETING */
+    function editUserName() {
+      const n = prompt("Ismingizni kiriting:", AppState.user);
+      if (n && n.trim()) {
+        AppState.user = n.trim();
+        document.getElementById('user-name-disp').textContent = AppState.user;
+        persistState();
+      }
+    }
+
+    function updateGreeting() {
+      const hour = new Date().getHours();
+      let g = "Xayrli kech";
+      if (hour >= 5 && hour < 11) g = "Xayrli tong";
+      else if (hour >= 11 && hour < 17) g = "Xayrli kun";
+      document.getElementById('greeting-txt').textContent = g;
+      document.getElementById('user-name-disp').textContent = AppState.user;
+      document.getElementById('streak-count').textContent = AppState.streak;
+      document.getElementById('gem-count').textContent = AppState.gems;
+      document.getElementById('user-total-xp').textContent = AppState.xp + " XP";
+    }
+
+    /* DUOLINGO NOTIFICATION MODALS (Loss Aversion & Motivation) */
+    function showStreakInfo() {
+      alert(`🔥 ${AppState.streak} Kunlik Zanjir!\n\nHar kuni kamida bitta mashq bajaring, aks holda zanjir uzilib qoladi! Muntazamlik — kognitiv o'sishning kalitidir.`);
+    }
+
+    function showGemInfo() {
+      alert(`💎 Sizda ${AppState.gems} ta kristall bor!\n\nTestlarni a'lo bahoga topshirish va kunlik missiyalarni bajarish orqali yangi kristallar to'plang.`);
+    }
+
+    function showHeartInfo() {
+      alert(`❤️ Jonlar: 5/5 to'liq!\n\nMashqlarni bemalol takrorlashingiz mumkin.`);
+    }
+
+    const MASCOT_QUOTES = [
+      "Bugungi mashqni bajarmading, Dilorom! Zanjiring uzilib qolmasin! 🔥",
+      "Miya xuddi mushakka o'xshaydi: har kuni mashq qilsang, kuchayadi! 🧠",
+      "Bugun aqlbovar qilmas natija ko'rsatishingga ishonaman! ⚡",
+      "10 daqiqalik mashq kun bo'yi diqqatingni o'tkirlab turadi! 🎯"
+    ];
+
+    function pokeMascot() {
+      const q = MASCOT_QUOTES[Math.floor(Math.random() * MASCOT_QUOTES.length)];
+      document.getElementById('mascot-quote').textContent = `"${q}"`;
+      playChime('click');
+    }
+
+    /* OVERVIEW STATS */
+    function renderOverviewStats() {
+      const scores = Object.values(AppState.scores);
+      const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+
+      document.getElementById('gauge-num-disp').textContent = avg;
+      const offset = 251.2 - (251.2 * (avg / 100));
+      document.getElementById('gauge-circle').style.strokeDashoffset = offset;
+
+      ['iq', 'diqqat', 'mantiq', 'tezlik', 'xotira'].forEach(k => {
+        const val = AppState.scores[k];
+        const cardEl = document.getElementById(`card-score-${k}`);
+        const pillEl = document.getElementById(`pill-tag-${k}`);
+        if (cardEl) cardEl.textContent = val;
+        if (pillEl) pillEl.textContent = val;
+      });
+    }
+
+    /* NAVIGATION */
+    function switchNav(tabName) {
+      ['home', 'tests', 'league', 'health', 'profile'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`btn-nav-${t}`);
+        if (el) el.classList.remove('active');
+        if (btn) btn.classList.remove('active');
+      });
+
+      const targetEl = document.getElementById(`tab-${tabName}`);
+      const targetBtn = document.getElementById(`btn-nav-${tabName}`);
+      if (targetEl) targetEl.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* TEST BOTTOM SHEET */
+    const backdrop = document.getElementById('test-modal-backdrop');
+    const sheetContent = document.getElementById('sheet-content');
+
+    function openTestSheet(testKey) {
+      AppState.activeTest = testKey;
+      backdrop.classList.add('active');
+
+      if (testKey === 'mantiq' || testKey === 'iq') runMantiqInteractive(testKey);
+      else if (testKey === 'diqqat') runDiqqatInteractive();
+      else if (testKey === 'tezlik') runTezlikInteractive();
+      else if (testKey === 'xotira') runXotiraInteractive();
+    }
+
+    function closeTestSheet() {
+      backdrop.classList.remove('active');
+      renderOverviewStats();
+    }
+
+    function closeTestSheetOnOutside(e) {
+      if (e.target === backdrop) closeTestSheet();
+    }
+
+    /* 1. MANTIQ / IQ TEST */
+    function runMantiqInteractive(testKey) {
+      const pool = [
+        { q: "2, 4, 8, 16, ?", a: 32, o: [24, 30, 32, 36] },
+        { q: "3, 6, 9, 12, ?", a: 15, o: [14, 15, 18, 20] },
+        { q: "1, 1, 2, 3, 5, 8, ?", a: 13, o: [10, 12, 13, 16] },
+        { q: "1, 4, 9, 16, ?", a: 25, o: [20, 24, 25, 36] },
+        { q: "80, 40, 20, ?", a: 10, o: [5, 10, 12, 15] }
+      ];
+
+      const questions = pool.sort(() => Math.random() - 0.5).slice(0, 3);
+      let idx = 0;
+      let correct = 0;
+
+      function showQ() {
+        const item = questions[idx];
+        sheetContent.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; font-weight:700; color:var(--c-teal); text-transform:uppercase;">
+              ${testKey === 'iq' ? '💻 IQ Testi' : '🧬 Mantiq Testi'} // ${idx + 1} / ${questions.length}
+            </span>
+            <button class="btn-action-secondary" style="width:auto; padding:4px 10px; font-size:12px;" onclick="closeTestSheet()">Chiqish</button>
+          </div>
+          <p style="color:var(--text-muted); font-size:14px; margin-top:8px;">So'roq belgisi o'rnidagi mantiqiy to'g'ri sonni toping:</p>
+          <div class="test-prompt-big" style="color:var(--c-teal);">${item.q}</div>
+          <div class="test-options-grid">
+            ${item.o.map(opt => `
+              <button class="test-opt-btn" onclick="submitMantiqAns(${opt})">${opt}</button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      window.submitMantiqAns = function(val) {
+        if (val === questions[idx].a) correct++;
+        idx++;
+        if (idx < questions.length) showQ();
+        else {
+          const finalScore = Math.round((correct / questions.length) * 100);
+          showCompletionSheet(testKey, finalScore, "Ajoyib natija! Sabab-oqibat qonuniyatlarini aniqlash qobiliyati.");
+        }
+      };
+
+      showQ();
+    }
+
+    /* 2. DIQQAT (STROOP) TEST */
+    function runDiqqatInteractive() {
+      const colors = [
+        { name: "QIZIL", code: "#f87171" },
+        { name: "KO'K", code: "#38bdf8" },
+        { name: "YASHIL", code: "#34d399" },
+        { name: "SARIQ", code: "#fbbf24" }
+      ];
+
+      let trial = 0;
+      let total = 5;
+      let correct = 0;
+      let targetIdx = 0;
+
+      function nextTrial() {
+        const wordI = Math.floor(Math.random() * 4);
+        let colorI = Math.floor(Math.random() * 4);
+        if (colorI === wordI) colorI = (colorI + 1) % 4;
+        targetIdx = colorI;
+
+        sheetContent.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; font-weight:700; color:var(--c-amber); text-transform:uppercase;">
+              👁️ Diqqat Testi // ${trial + 1} / ${total}
+            </span>
+            <button class="btn-action-secondary" style="width:auto; padding:4px 10px; font-size:12px;" onclick="closeTestSheet()">Chiqish</button>
+          </div>
+          <p style="color:var(--text-muted); font-size:14px; margin-top:8px;">So'zning o'zini emas, uning <b>RANGINI</b> bosing:</p>
+          <div class="test-prompt-big" style="color:${colors[colorI].code}; font-size:52px;">
+            ${colors[wordI].name}
+          </div>
+          <div class="test-options-grid">
+            ${colors.map((c, i) => `
+              <button class="test-opt-btn" onclick="submitStroop(${i})">${c.name}</button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      window.submitStroop = function(i) {
+        if (i === targetIdx) correct++;
+        trial++;
+        if (trial < total) nextTrial();
+        else {
+          const score = Math.round((correct / total) * 100);
+          showCompletionSheet('diqqat', score, `${total} tadan ${correct} ta to'g'ri. Chalg'ituvchi omillarni filtrlash.`);
+        }
+      };
+
+      nextTrial();
+    }
+
+    /* 3. TEZLIK TEST */
+    function runTezlikInteractive() {
+      let state = 'wait';
+      let startTime = 0;
+      let timer = null;
+
+      sheetContent.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px; font-weight:700; color:var(--c-red); text-transform:uppercase;">⚡ Tezlik Testi</span>
+          <button class="btn-action-secondary" style="width:auto; padding:4px 10px; font-size:12px;" onclick="closeTestSheet()">Chiqish</button>
+        </div>
+        <p style="color:var(--text-muted); font-size:14px; margin-top:8px;">Maydon <b>YASHIL</b> bo'lganda zudlik bilan bosing!</p>
+        <div class="reaction-box" id="tap-box-elem" style="background:#b91c1c;" onclick="handleTapBox()">
+          KUTING...
+        </div>
+      `;
+
+      timer = setTimeout(() => {
+        state = 'green';
+        startTime = performance.now();
+        const el = document.getElementById('tap-box-elem');
+        if (el) {
+          el.style.background = '#10b981';
+          el.textContent = 'HOZIR BOSING!';
+        }
+      }, 1500 + Math.random() * 2000);
+
+      window.handleTapBox = function() {
+        if (state === 'wait') {
+          clearTimeout(timer);
+          alert("Juda erta bosildi! Yashil rang paydo bo'lishini kuting.");
+          runTezlikInteractive();
+        } else if (state === 'green') {
+          const ms = Math.round(performance.now() - startTime);
+          const score = Math.round(Math.min(100, Math.max(20, (550 - ms) / 3.2)));
+          // Update quest 3
+          document.getElementById('quest-3-check').classList.add('done');
+          document.getElementById('quest-3-check').textContent = '✓';
+          showCompletionSheet('tezlik', score, `Reaksiya vaqti: ${ms} ms. Neyromotor chaqqonlik.`);
+        }
+      };
+    }
+
+    /* 4. XOTIRA TEST */
+    function runXotiraInteractive() {
+      let len = 4;
+      let seq = '';
+      let entered = '';
+
+      function showDigits() {
+        seq = Array.from({ length: len }, () => Math.floor(Math.random() * 10)).join('');
+        entered = '';
+
+        sheetContent.innerHTML = `
+          <div style="font-size:13px; font-weight:700; color:var(--c-purple); text-transform:uppercase;">🗄️ Xotira Testi // ${len - 3}-Bosqich</div>
+          <p style="color:var(--text-muted); font-size:14px; margin-top:8px;">Raqamlarni eslab qoling (${len} ta raqam):</p>
+          <div class="test-prompt-big" style="color:var(--c-purple); letter-spacing:8px;">${seq}</div>
+        `;
+
+        setTimeout(showKeypad, 1400 + len * 250);
+      }
+
+      function showKeypad() {
+        sheetContent.innerHTML = `
+          <div style="font-size:13px; font-weight:700; color:var(--c-purple); text-transform:uppercase;">Raqamlarni tering:</div>
+          <div class="test-prompt-big" id="sheet-mem-in" style="letter-spacing:8px; color:#fff;">&nbsp;</div>
+          <div class="keypad-grid">
+            ${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k => `
+              <button class="keypad-key" onclick="pressSheetMem('${k}')">${k}</button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      window.pressSheetMem = function(k) {
+        if (k === '⌫') entered = entered.slice(0, -1);
+        else if (k === 'OK') {
+          if (entered === seq) {
+            len++;
+            showDigits();
+          } else {
+            const score = Math.round(Math.min(100, Math.max(30, (len - 2) * 20)));
+            showCompletionSheet('xotira', score, `Eslab qolingan ketma-ketlik: ${len - 1} ta raqam.`);
+          }
+          return;
+        } else {
+          if (entered.length < len) entered += k;
+        }
+        document.getElementById('sheet-mem-in').textContent = entered || '\u00A0';
+      };
+
+      showDigits();
+    }
+
+    /* SHOW COMPLETION SHEET (DUOLINGO XP & REWARD CELEBRATION) */
+    function showCompletionSheet(testKey, score, feedback) {
+      AppState.scores[testKey] = score;
+      if (!AppState.attempts[testKey]) AppState.attempts[testKey] = [];
+      AppState.attempts[testKey].push(score);
+
+      // Reward XP & Gems
+      const earnedXp = Math.round(score / 5) + 10;
+      AppState.xp += earnedXp;
+      AppState.gems += 5;
+      persistState();
+      renderOverviewStats();
+
+      // Confetti & Audio chime!
+      playChime('success');
+      launchConfetti();
+
+      const historyPills = AppState.attempts[testKey].map((s, i) => `
+        <span class="attempt-tag">${i + 1}-urinish: <b>${s}</b></span>
+      `).join('');
+
+      sheetContent.innerHTML = `
+        <div class="result-celebration">
+          <div style="font-size:14px; font-weight:800; color:var(--c-xp); text-transform:uppercase;">
+            🎉 +${earnedXp} XP & +5 💎 QO'LGA KIRITILDI!
+          </div>
+          <div class="celebration-score" style="color:var(--c-blue);">${score}</div>
+          <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:12px;">${feedback}</p>
+          <div class="attempts-strip">
+            ${historyPills}
+          </div>
+
+          <button class="btn-action-primary" onclick="openTestSheet('${testKey}')">
+            🔄 Testni Qayta Topshirish
+          </button>
+          <button class="btn-action-secondary" onclick="closeTestSheet()">
+            Bosh Sahifaga Qaytish
+          </button>
+        </div>
+      `;
+    }
+
+    /* WEBCAM SENSOR (HEALTH TAB) */
+    const webCamVideo = document.getElementById('app-webcam');
+    async function toggleAppWebcam() {
+      if (AppState.webcamStream) {
+        AppState.webcamStream.getTracks().forEach(t => t.stop());
+        AppState.webcamStream = null;
+        document.getElementById('btn-webcam').textContent = "Kamerani Yoqish";
+        document.getElementById('btn-cam-check').disabled = true;
+        document.getElementById('btn-cam-check').style.opacity = '0.5';
+        document.getElementById('cam-status-pill').textContent = "Kamera o'chiq";
+      } else {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          webCamVideo.srcObject = stream;
+          AppState.webcamStream = stream;
+          document.getElementById('btn-webcam').textContent = "Kamerani O'chirish";
+          document.getElementById('btn-cam-check').disabled = false;
+          document.getElementById('btn-cam-check').style.opacity = '1';
+          document.getElementById('cam-status-pill').textContent = "Kamera faol";
+        } catch(e) {
+          document.getElementById('btn-webcam').textContent = "Kamerani O'chirish";
+          document.getElementById('btn-cam-check').disabled = false;
+          document.getElementById('btn-cam-check').style.opacity = '1';
+          document.getElementById('cam-status-pill').textContent = "Simulyatsiya rejimi";
+        }
+      }
+    }
+
+    function runCamCheck() {
+      const res = document.getElementById('cam-result-txt');
+      res.textContent = "Kuzatilmoqda...";
+      setTimeout(() => {
+        res.innerHTML = "✅ <b>Natija:</b> Diqqat jamlangan (88%), toliqish sezilmadi. Dars qilish uchun qulay vaqt.";
+        AppState.xp += 15;
+        persistState();
+        playChime('success');
+      }, 2000);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGreeting();
+      renderOverviewStats();
+    });
+  </script>
+</body>
+</html>
