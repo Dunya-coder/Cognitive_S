@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CogniTest - Kognitiv & Psixofiziologik Tadqiqot Platformasi</title>
+  <title>CogniTest - Kognitiv & Ruhiy Holat Platformasi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
@@ -28,10 +28,10 @@
       --c-xp: #ffc800;
 
       /* Module Category Colors */
-      --c-mod1: #a78bfa; /* Psixologik holat - Purple */
-      --c-mod2: #38bdf8; /* Kognitiv - Sky Blue */
-      --c-mod3: #34d399; /* Moslashuvchanlik - Emerald Teal */
-      --c-mod4: #fbbf24; /* Mikroiqlim - Amber Gold */
+      --c-mod1: #a78bfa; /* Ruhiy holat - Binafsha */
+      --c-mod2: #38bdf8; /* Mantiq - Moviy */
+      --c-mod3: #34d399; /* Moslashuvchanlik - Yashil */
+      --c-mod4: #fbbf24; /* Xona muhiti - Sariq */
 
       --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-heading: 'Space Grotesk', sans-serif;
@@ -80,15 +80,15 @@
       padding-bottom: 84px;
     }
 
-    /* TOP SCIENTIFIC DISCLAIMER STRIP */
+    /* TOP DISCLAIMER STRIP */
     .disclaimer-strip {
       background: rgba(251, 191, 36, 0.08);
       border-bottom: 1px solid rgba(251, 191, 36, 0.2);
-      padding: 8px 14px;
-      font-size: 11px;
+      padding: 9px 16px;
+      font-size: 11.5px;
       color: #fde68a;
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     /* DUOLINGO-STYLE STATUS HEADER BAR */
@@ -98,7 +98,7 @@
       justify-content: space-between;
       padding: 12px 20px 8px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.7);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -117,7 +117,7 @@
       padding: 5px 12px;
       border-radius: 20px;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s;
+      transition: transform 0.15s;
     }
 
     .status-badge:active { transform: scale(0.95); }
@@ -174,7 +174,7 @@
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(167, 139, 250, 0.15));
       border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 20px;
-      padding: 13px 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -185,7 +185,7 @@
 
     .mascot-banner:active { transform: scale(0.98); }
     .mascot-avatar {
-      font-size: 36px;
+      font-size: 38px;
       animation: bobble 2s infinite ease-in-out;
       flex-shrink: 0;
     }
@@ -206,13 +206,13 @@
     }
 
     .mascot-text {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #fff;
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
-    /* OVERVIEW INTEGRATED CARD */
+    /* OVERVIEW CARD */
     .overview-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -401,7 +401,7 @@
       align-items: center;
     }
 
-    /* RESEARCH MODULES GRID */
+    /* MODULES GRID */
     .modules-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -624,7 +624,7 @@
       cursor: pointer;
     }
 
-    /* TEST BOTTOM SHEET MODAL (TEST RUNNER) */
+    /* TEST BOTTOM SHEET MODAL */
     .test-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -767,7 +767,7 @@
       color: var(--text-muted);
     }
 
-    /* OPEN INPUT BOX FOR M2 Q5, 6, 9 */
+    /* OPEN INPUT BOX */
     .open-input-box {
       width: 100%;
       background: #101726;
@@ -815,7 +815,7 @@
       border-radius: 16px;
       padding: 14px 16px;
       text-align: left;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.5;
       margin-bottom: 20px;
@@ -880,21 +880,21 @@
 
     <!-- ETHICAL NON-DIAGNOSIS DISCLAIMER -->
     <div class="disclaimer-strip">
-      рџ›ЎпёЏ <strong>Ilmiy standart:</strong> Platforma tashxis qo'ymaydi. Natijalar shaxsiy salohiyat, psixologik holat va mikroiqlim ta'sirini o'rganish uchun tavsiyaviy gipotezadir.
+      🛡️ <strong>Muhim eslatma:</strong> Platforma tashxis qo'ymaydi. Natijalar bolaning kuchli tomonlarini, qiziqishlarini va qulay sharoitini aniqlash uchun foydali tavsiyalardir.
     </div>
 
     <!-- DUOLINGO STATUS BAR -->
     <div class="gamified-top-bar">
       <div class="status-badge badge-flame" onclick="showStreakInfo()" title="Kunlik zanjir!">
-        <span>рџ”Ґ</span>
+        <span>🔥</span>
         <span id="streak-count">5</span>
       </div>
       <div class="status-badge badge-gem" onclick="showGemInfo()" title="Kristallar">
-        <span>рџ’Ћ</span>
+        <span>💎</span>
         <span id="gem-count">140</span>
       </div>
       <div class="status-badge badge-heart" onclick="showHeartInfo()" title="Jonlar">
-        <span>вќ¤пёЏ</span>
+        <span>❤️</span>
         <span id="heart-count">5/5</span>
       </div>
     </div>
@@ -909,11 +909,11 @@
           <div class="greeting-sub" id="greeting-txt">Xayrli kun</div>
           <div class="user-name-title" onclick="editUserName()">
             <span id="user-name-disp">Dilorom</span>
-            <span style="font-size: 13px; color: var(--text-dim);">вњЏпёЏ</span>
+            <span style="font-size: 13px; color: var(--text-dim);">✏️</span>
           </div>
         </div>
         <div class="user-avatar-btn" onclick="switchNav('profile')">
-          рџ‘¤
+          👤
         </div>
       </div>
 
@@ -921,11 +921,11 @@
 
         <!-- KOGNO MASCOT -->
         <div class="mascot-banner" onclick="pokeMascot()">
-          <div class="mascot-avatar" id="mascot-face">рџ¦‰</div>
+          <div class="mascot-avatar" id="mascot-face">🦉</div>
           <div class="mascot-bubble">
-            <div class="mascot-name">Kogno (Sening ilmiy yo'l ko'rsatuvching)</div>
+            <div class="mascot-name">Kogno (Sening do'sting va maslahatching)</div>
             <div class="mascot-text" id="mascot-quote">
-              "Salom Dilorom! Bugun 4 ta ilmiy modulni topshirib, o'z kognitiv profilingni kashf et! рџ§ "
+              "Salom Dilorom! Bugun 4 ta qiziqarli modulni topshirib, o'z qobiliyatlaringni kashf et! 🧠"
             </div>
           </div>
         </div>
@@ -933,7 +933,7 @@
         <!-- 1. OVERVIEW PROGRESS CARD -->
         <div class="overview-card">
           <div class="overview-left">
-            <div class="overview-subtitle">Kompleks Tadqiqot Holati</div>
+            <div class="overview-subtitle">Umumiy Natijalar</div>
             <div class="overview-highlight" id="overview-status-txt">0 / 4 Modul Bajarildi</div>
             <div class="overview-bar">
               <div class="overview-bar-fill" id="overview-bar-fill"></div>
@@ -959,7 +959,7 @@
             </svg>
             <div class="gauge-center-text">
               <div class="gauge-num" id="gauge-percent">0%</div>
-              <div class="gauge-sub">Tayyor</div>
+              <div class="gauge-sub">Bajarildi</div>
             </div>
           </div>
         </div>
@@ -967,15 +967,15 @@
         <!-- 2. STREAK CALENDAR -->
         <div class="streak-calendar-card">
           <div class="streak-cal-head">
-            <span>рџ”Ґ 5 Kunlik Ketma-Ket Zanjir</span>
+            <span>🔥 5 Kunlik Ketma-Ket Mashq Zanjiri</span>
             <span style="font-size: 11px; color: var(--c-flame);">Zanjirni uzma!</span>
           </div>
           <div class="streak-days-row">
-            <div class="streak-day-item"><span>Du</span><div class="streak-day-circle active">вњ“</div></div>
-            <div class="streak-day-item"><span>Se</span><div class="streak-day-circle active">вњ“</div></div>
-            <div class="streak-day-item"><span>Ch</span><div class="streak-day-circle active">вњ“</div></div>
-            <div class="streak-day-item"><span>Pa</span><div class="streak-day-circle active">вњ“</div></div>
-            <div class="streak-day-item"><span>Ju</span><div class="streak-day-circle active">рџ”Ґ</div></div>
+            <div class="streak-day-item"><span>Du</span><div class="streak-day-circle active">✓</div></div>
+            <div class="streak-day-item"><span>Se</span><div class="streak-day-circle active">✓</div></div>
+            <div class="streak-day-item"><span>Ch</span><div class="streak-day-circle active">✓</div></div>
+            <div class="streak-day-item"><span>Pa</span><div class="streak-day-circle active">✓</div></div>
+            <div class="streak-day-item"><span>Ju</span><div class="streak-day-circle active">🔥</div></div>
             <div class="streak-day-item"><span>Sh</span><div class="streak-day-circle">6</div></div>
             <div class="streak-day-item"><span>Ya</span><div class="streak-day-circle">7</div></div>
           </div>
@@ -983,16 +983,16 @@
 
         <!-- 3. RESEARCH MODULES (4 CARDS) -->
         <div class="section-title">
-          <span>Tadqiqot Modullari</span>
-          <span style="font-size: 12px; color: var(--c-mod2); cursor: pointer;" onclick="switchNav('tests')">Barchasi (40 test) в†’</span>
+          <span>Test Modullari</span>
+          <span style="font-size: 12px; color: var(--c-mod2); cursor: pointer;" onclick="switchNav('tests')">Barchasi (40 savol) →</span>
         </div>
 
         <div class="modules-grid">
           <!-- Modul 1 -->
           <div class="module-card mod-card-1" onclick="openModuleTest(1)">
             <span class="mod-badge-num">1-MODUL</span>
-            <div class="mod-icon-wrap">рџ§ </div>
-            <div class="mod-title">Psixologik Holat & Stress</div>
+            <div class="mod-icon-wrap">🧠</div>
+            <div class="mod-title">Kayfiyat & Tetiklik</div>
             <div class="mod-score-row">
               <span class="mod-score-big" id="home-score-m1">--</span>
               <span class="mod-score-max">/ 36</span>
@@ -1003,8 +1003,8 @@
           <!-- Modul 2 -->
           <div class="module-card mod-card-2" onclick="openModuleTest(2)">
             <span class="mod-badge-num">2-MODUL</span>
-            <div class="mod-icon-wrap">вљЎ</div>
-            <div class="mod-title">Kognitiv Qobiliyatlar</div>
+            <div class="mod-icon-wrap">⚡</div>
+            <div class="mod-title">Mantiq & Zukkolik</div>
             <div class="mod-score-row">
               <span class="mod-score-big" id="home-score-m2">--</span>
               <span class="mod-score-max">/ 20</span>
@@ -1015,8 +1015,8 @@
           <!-- Modul 3 -->
           <div class="module-card mod-card-3" onclick="openModuleTest(3)">
             <span class="mod-badge-num">3-MODUL</span>
-            <div class="mod-icon-wrap">рџЋЇ</div>
-            <div class="mod-title">Moslashuvchanlik & Qaror</div>
+            <div class="mod-icon-wrap">🎯</div>
+            <div class="mod-title">Qaror & Moslashuvchanlik</div>
             <div class="mod-score-row">
               <span class="mod-score-big" id="home-score-m3">--</span>
               <span class="mod-score-max">/ 40</span>
@@ -1027,8 +1027,8 @@
           <!-- Modul 4 -->
           <div class="module-card mod-card-4" onclick="openModuleTest(4)">
             <span class="mod-badge-num">4-MODUL</span>
-            <div class="mod-icon-wrap">рџЊЎпёЏ</div>
-            <div class="mod-title">Mikroiqlim & Kognitiv Ta'sir</div>
+            <div class="mod-icon-wrap">🌡️</div>
+            <div class="mod-title">Xona Muhiti Ta'siri</div>
             <div class="mod-score-row">
               <span class="mod-score-big" id="home-score-m4">--</span>
               <span class="mod-score-max">/ 28</span>
@@ -1040,25 +1040,25 @@
         <!-- 4. SCIENTIFIC REPORT QUICK BANNER -->
         <div class="summary-banner" onclick="switchNav('profile')">
           <div style="display: flex; align-items: center; gap: 12px;">
-            <span style="font-size: 26px;">рџ“Љ</span>
+            <span style="font-size: 26px;">📊</span>
             <div>
-              <div style="font-size: 14.5px; font-weight: 700; color: #fff;">Yakuniy Ilmiy Tahlil & Gipoteza</div>
-              <div style="font-size: 12px; color: var(--text-muted);">4 modul integratsiyasi va xulosalarni ko'rish</div>
+              <div style="font-size: 14.5px; font-weight: 700; color: #fff;">Umumiy Tahlil & Xulosa</div>
+              <div style="font-size: 12px; color: var(--text-muted);">4 modul natijalarini birgalikda ko'rish</div>
             </div>
           </div>
-          <span style="color: var(--c-mod2); font-weight: 700; font-size: 16px;">в†’</span>
+          <span style="color: var(--c-mod2); font-weight: 700; font-size: 16px;">→</span>
         </div>
 
       </div>
     </div>
 
     <!-- ============================================================== -->
-    <!-- TAB 2: TESTLAR KATALOGI (4 TA MODUL)                           -->
+    <!-- TAB 2: TESTLAR KATALOGI                                        -->
     <!-- ============================================================== -->
     <div class="tab-section" id="tab-tests">
       <div class="app-header">
         <div>
-          <div class="greeting-sub">Tadqiqot Metodologiyasi</div>
+          <div class="greeting-sub">Mashqlar va vazifalar</div>
           <div class="user-name-title">4 Ta Asosiy Modul</div>
         </div>
       </div>
@@ -1067,48 +1067,48 @@
         <!-- Modul 1 Details -->
         <div class="simple-card" style="border-left: 4px solid var(--c-mod1); cursor: pointer;" onclick="openModuleTest(1)">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <h3 style="color: var(--c-mod1); margin: 0;">рџ§  1-Modul: Psixologik Holat & Stress</h3>
+            <h3 style="color: var(--c-mod1); margin: 0;">🧠 1-Modul: Kayfiyat, Uyqu va Tetiklik</h3>
             <span style="font-size: 12px; font-weight: 700; color: var(--text-dim);">10 SAVOL</span>
           </div>
-          <p>Uyqu sifati, charchoq, xavotir va tashqi stimulyatorlar (kovariat omillari) tahlili. Mezon: 9вЂ“36 ball.</p>
+          <p>Tungi uyqu sifati, charchoq, xavotir va umumiy tetiklik holatini aniqlash (9–36 ball).</p>
           <div style="margin-top: 10px; font-weight: 700; color: var(--c-mod1);" id="list-status-m1">
-            Topshirish uchun bosing в†’
+            Topshirish uchun bosing →
           </div>
         </div>
 
         <!-- Modul 2 Details -->
         <div class="simple-card" style="border-left: 4px solid var(--c-mod2); cursor: pointer;" onclick="openModuleTest(2)">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <h3 style="color: var(--c-mod2); margin: 0;">вљЎ 2-Modul: Kognitiv Qobiliyatlar</h3>
+            <h3 style="color: var(--c-mod2); margin: 0;">⚡ 2-Modul: Mantiq, Diqqat va Zukkolik</h3>
             <span style="font-size: 12px; font-weight: 700; color: var(--text-dim);">10 TOPSHIRIQ</span>
           </div>
-          <p>Sonli ketma-ketliklar, diqqat konsentratsiyasi, qonuniyatlar, tanqidiy fikrlash. Mezon: 0вЂ“20 ball.</p>
+          <p>Sonlar ketma-ketligi, e'tibor sinovi, sabab-oqibat qonuniyatlari va mantiqiy xulosalar (0–20 ball).</p>
           <div style="margin-top: 10px; font-weight: 700; color: var(--c-mod2);" id="list-status-m2">
-            Topshirish uchun bosing в†’
+            Topshirish uchun bosing →
           </div>
         </div>
 
         <!-- Modul 3 Details -->
         <div class="simple-card" style="border-left: 4px solid var(--c-mod3); cursor: pointer;" onclick="openModuleTest(3)">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <h3 style="color: var(--c-mod3); margin: 0;">рџЋЇ 3-Modul: Moslashuvchanlik & Qaror</h3>
+            <h3 style="color: var(--c-mod3); margin: 0;">🎯 3-Modul: Qaror Qabul Qilish & Moslashuvchanlik</h3>
             <span style="font-size: 12px; font-weight: 700; color: var(--text-dim);">10 VAZIYAT</span>
           </div>
-          <p>Noaniqlikda qaror qabul qilish, muvaffaqiyatsizlikka bardoshlilik va shaxsiy kognitiv profil. Mezon: 10вЂ“40 ball.</p>
+          <p>Kutilmagan vaziyatlarda o'zini tutish, qiyinchiliklarga sabr va qaror qabul qilish uslubi (10–40 ball).</p>
           <div style="margin-top: 10px; font-weight: 700; color: var(--c-mod3);" id="list-status-m3">
-            Topshirish uchun bosing в†’
+            Topshirish uchun bosing →
           </div>
         </div>
 
         <!-- Modul 4 Details -->
         <div class="simple-card" style="border-left: 4px solid var(--c-mod4); cursor: pointer;" onclick="openModuleTest(4)">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <h3 style="color: var(--c-mod4); margin: 0;">рџЊЎпёЏ 4-Modul: Mikroiqlim & Kognitiv Ta'sir</h3>
+            <h3 style="color: var(--c-mod4); margin: 0;">🌡️ 4-Modul: Xona Muhiti (Havo, Harorat, Shovqin)</h3>
             <span style="font-size: 12px; font-weight: 700; color: var(--text-dim);">10 SAVOL</span>
           </div>
-          <p>Auditoriya harorati, havo yangiligi, yorug'lik va shovqinning aqliy faoliyatga ta'siri indeksi. Mezon: 7вЂ“28 ball.</p>
+          <p>Xona havosi tozaligi, harorat, yorug'lik va shovqinning aqliy faoliyatga qanchalik ta'sir qilishi (7–28 ball).</p>
           <div style="margin-top: 10px; font-weight: 700; color: var(--c-mod4);" id="list-status-m4">
-            Topshirish uchun bosing в†’
+            Topshirish uchun bosing →
           </div>
         </div>
       </div>
@@ -1120,25 +1120,25 @@
     <div class="tab-section" id="tab-league">
       <div class="app-header">
         <div>
-          <div class="greeting-sub">Haftalik Ilmiy Reyting</div>
-          <div class="user-name-title">рџЏ† Oltin Tadqiqot Ligasi</div>
+          <div class="greeting-sub">Haftalik bellashuv</div>
+          <div class="user-name-title">🏆 Oltin Liga</div>
         </div>
       </div>
 
       <div class="content-area">
         <div class="simple-card" style="border-left: 4px solid var(--c-xp);">
           <div style="font-size: 12.5px; color: var(--text-muted);">Liga yakunlanishiga: <b>2 kun qoldi</b></div>
-          <div style="font-size: 14.5px; font-weight: 700; color: #fff; margin-top: 4px;">Top-3 tadqiqotchi keyingi bosqichga yo'l oladi!</div>
+          <div style="font-size: 14.5px; font-weight: 700; color: #fff; margin-top: 4px;">Top-3 o'rin egalari "Olmos Liga"ga o'tadi!</div>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <div class="simple-card" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; margin: 0;">
             <div style="display: flex; align-items: center; gap: 12px;">
               <span style="font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: #ffd700;">1</span>
-              <span style="font-size: 24px;">рџ¦Љ</span>
+              <span style="font-size: 24px;">🦊</span>
               <div>
                 <div style="font-weight: 700; color: #fff; font-size: 14px;">Jasur</div>
-                <div style="font-size: 11px; color: var(--text-dim);">рџ”Ґ 7 kunlik zanjir</div>
+                <div style="font-size: 11px; color: var(--text-dim);">🔥 7 kunlik zanjir</div>
               </div>
             </div>
             <div style="font-weight: 800; color: var(--c-xp); font-size: 14px;">420 XP</div>
@@ -1147,10 +1147,10 @@
           <div class="simple-card" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; margin: 0; border-color: var(--c-mod2); background: rgba(56, 189, 248, 0.08);">
             <div style="display: flex; align-items: center; gap: 12px;">
               <span style="font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: #c0c0c0;">2</span>
-              <span style="font-size: 24px;">рџ¦‰</span>
+              <span style="font-size: 24px;">🦉</span>
               <div>
                 <div style="font-weight: 700; color: #fff; font-size: 14px;">Dilorom (Siz)</div>
-                <div style="font-size: 11px; color: var(--c-mod2);">рџ”Ґ 5 kunlik zanjir</div>
+                <div style="font-size: 11px; color: var(--c-mod2);">🔥 5 kunlik zanjir</div>
               </div>
             </div>
             <div style="font-weight: 800; color: var(--c-xp); font-size: 14px;" id="league-user-xp">365 XP</div>
@@ -1159,10 +1159,10 @@
           <div class="simple-card" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; margin: 0;">
             <div style="display: flex; align-items: center; gap: 12px;">
               <span style="font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: #cd7f32;">3</span>
-              <span style="font-size: 24px;">рџђј</span>
+              <span style="font-size: 24px;">🐼</span>
               <div>
                 <div style="font-weight: 700; color: #fff; font-size: 14px;">Madina</div>
-                <div style="font-size: 11px; color: var(--text-dim);">рџ”Ґ 4 kunlik zanjir</div>
+                <div style="font-size: 11px; color: var(--text-dim);">🔥 4 kunlik zanjir</div>
               </div>
             </div>
             <div style="font-weight: 800; color: var(--c-xp); font-size: 14px;">310 XP</div>
@@ -1177,15 +1177,15 @@
     <div class="tab-section" id="tab-health">
       <div class="app-header">
         <div>
-          <div class="greeting-sub">Psixofiziologik Holat</div>
-          <div class="user-name-title">Sog'liq & Sensor</div>
+          <div class="greeting-sub">Biologik qulaylik</div>
+          <div class="user-name-title">Sog'liq & Kamera</div>
         </div>
       </div>
 
       <div class="content-area">
         <div class="simple-card">
-          <h3>рџ“· Kamera: Toliqish & Diqqat Sensori</h3>
-          <p style="margin-bottom: 12px;">Yuz mimikasi va ko'z nigohi orqali charchoq hamda diqqat darajasini aniqlash yordamchisi (tashxissiz).</p>
+          <h3>📷 Kamera: Toliqish & Diqqat Sensori</h3>
+          <p style="margin-bottom: 12px;">Bola dars paytida charchaganmi yoki diqqat bilan o'tiribdimi — shuni kuzatib beradi (tashxissiz).</p>
 
           <div class="cam-box-wrapper">
             <video id="app-webcam" autoplay playsinline muted></video>
@@ -1204,13 +1204,13 @@
           </div>
 
           <div id="cam-result-txt" style="margin-top: 12px; font-size: 13px; color: var(--text-muted); line-height: 1.45;">
-            Kamera orqali 10 soniyalik sensor kuzatuv o'tkazib, umumiy tetiklikni ko'rishingiz mumkin.
+            Kamera orqali 10 soniyalik kuzatuv o'tkazib, bolaning toliqqanligini ko'rishingiz mumkin.
           </div>
         </div>
 
         <div class="simple-card" style="border-left: 4px solid var(--c-mod4);">
-          <h3 style="color: var(--c-mod4);">рџ©є Mutaxassis Maslahati</h3>
-          <p style="color: #fef08a;">Agar subyektda muntazam yuqori charchoq, uyqu yetishmovchiligi yoki diqqat pasayishi kuzatilsa, shifokor yoki psixolog bilan maslahatlashish tavsiya etiladi.</p>
+          <h3 style="color: var(--c-mod4);">🩺 Mutaxassis Maslahati</h3>
+          <p style="color: #fef08a;">Agar bolada doimiy kuchli charchoq, uyqu buzilishi yoki dars qilishda jiddiy qiyinchiliklar bo'lsa, mutaxassis shifokor yoki bolalar psixologi bilan maslahatlashish tavsiya etiladi.</p>
         </div>
       </div>
     </div>
@@ -1221,8 +1221,8 @@
     <div class="tab-section" id="tab-profile">
       <div class="app-header">
         <div>
-          <div class="greeting-sub">Tadqiqotchi uchun</div>
-          <div class="user-name-title">Standartlashtirilgan Xulosa</div>
+          <div class="greeting-sub">Natijalar tahlili</div>
+          <div class="user-name-title">Xulosa va Tavsiyalar</div>
         </div>
       </div>
 
@@ -1230,15 +1230,15 @@
         <!-- 4-MODULE MATRIX CARD -->
         <div class="report-matrix-card">
           <div style="font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 12px; display: flex; justify-content: space-between;">
-            <span>Modullar Natijalari Matritsasi</span>
-            <span style="font-size: 12px; color: var(--c-mod2);">4 Modul</span>
+            <span>Modullar Ko'rsatkichi</span>
+            <span style="font-size: 12px; color: var(--c-mod2);">4 Ta Modul</span>
           </div>
 
           <!-- M1 -->
           <div class="matrix-row">
             <div>
-              <div class="matrix-mod-name">1-Modul: Psixologik Holat / Stress</div>
-              <div style="font-size: 11px; color: var(--text-dim);" id="rep-covariate-txt">Kovariat: Belgilanmagan</div>
+              <div class="matrix-mod-name">1-Modul: Kayfiyat va Tetiklik</div>
+              <div style="font-size: 11.5px; color: var(--text-dim);" id="rep-covariate-txt">Qo'shimcha omil: Belgilanmagan</div>
             </div>
             <div style="text-align: right;">
               <span class="matrix-score-pill" id="rep-pill-m1" style="background: rgba(167, 139, 250, 0.15); color: var(--c-mod1);">-- / 36</span>
@@ -1249,8 +1249,8 @@
           <!-- M2 -->
           <div class="matrix-row">
             <div>
-              <div class="matrix-mod-name">2-Modul: Kognitiv Qobiliyat</div>
-              <div style="font-size: 11px; color: var(--text-dim);">Mantiq, e'tibor va operativ xotira</div>
+              <div class="matrix-mod-name">2-Modul: Mantiq va Zukkolik</div>
+              <div style="font-size: 11.5px; color: var(--text-dim);">Diqqat, ketma-ketlik va hisoblash</div>
             </div>
             <div style="text-align: right;">
               <span class="matrix-score-pill" id="rep-pill-m2" style="background: rgba(56, 189, 248, 0.15); color: var(--c-mod2);">-- / 20</span>
@@ -1261,8 +1261,8 @@
           <!-- M3 -->
           <div class="matrix-row">
             <div>
-              <div class="matrix-mod-name">3-Modul: Moslashuvchanlik & Qaror</div>
-              <div style="font-size: 11px; color: var(--text-dim);" id="rep-style-txt">Profil: Belgilanmagan</div>
+              <div class="matrix-mod-name">3-Modul: Qaror Qabul Qilish Uslubi</div>
+              <div style="font-size: 11.5px; color: var(--text-dim);" id="rep-style-txt">Uslub: Belgilanmagan</div>
             </div>
             <div style="text-align: right;">
               <span class="matrix-score-pill" id="rep-pill-m3" style="background: rgba(52, 211, 153, 0.15); color: var(--c-mod3);">-- / 40</span>
@@ -1273,8 +1273,8 @@
           <!-- M4 -->
           <div class="matrix-row">
             <div>
-              <div class="matrix-mod-name">4-Modul: Mikroiqlim Noqulayligi</div>
-              <div style="font-size: 11px; color: var(--text-dim);" id="rep-barrier-txt">Asosiy to'siq: Belgilanmagan</div>
+              <div class="matrix-mod-name">4-Modul: Xona Muhiti (Havo, Harorat)</div>
+              <div style="font-size: 11.5px; color: var(--text-dim);" id="rep-barrier-txt">Asosiy to'siq: Belgilanmagan</div>
             </div>
             <div style="text-align: right;">
               <span class="matrix-score-pill" id="rep-pill-m4" style="background: rgba(251, 191, 36, 0.15); color: var(--c-mod4);">-- / 28</span>
@@ -1285,15 +1285,15 @@
 
         <!-- MULTI-FACTOR CORRELATION HYPOTHESIS -->
         <div class="simple-card" style="border-left: 4px solid var(--c-mod2);">
-          <h3 style="color: var(--c-mod2);">рџ”Ќ Ko'p Faktorli Tahliliy Gipoteza</h3>
+          <h3 style="color: var(--c-mod2);">🔍 Kengaytirilgan Tahlil & Gipoteza</h3>
           <p id="rep-multi-hypothesis">
-            Barcha 4 ta modul to'liq topshirilgandan so'ng, bu yerda psixologik holat, kognitiv natija va auditoriya mikroiqlimi o'rtasidagi o'zaro bog'liqlik tahlili ilmiy asosda avtomatik shakllanadi.
+            Barcha 4 ta modul topshirilgandan so'ng, bu yerda bolaning ruhiy holati, mantiqiy natijasi va xona muhiti o'rtasidagi bog'liqlik oddiy va tushunarli tilda tahlil qilib beriladi.
           </p>
         </div>
 
         <!-- PROFILE ACTIONS -->
         <button class="btn-action-secondary" onclick="resetAllTestData()" style="color: var(--c-heart); border-color: rgba(255, 75, 75, 0.3); margin-top: 10px;">
-          рџ—‘пёЏ Barcha Natijalarni Qayta Boshlash
+          🗑️ Barcha Natijalarni Qayta Boshlash
         </button>
       </div>
     </div>
@@ -1303,23 +1303,23 @@
     <!-- ============================================================== -->
     <nav class="bottom-nav">
       <button class="nav-item active" id="btn-nav-home" onclick="switchNav('home')">
-        <span class="nav-icon">рџЏ </span>
+        <span class="nav-icon">🏠</span>
         <span>Bosh sahifa</span>
       </button>
       <button class="nav-item" id="btn-nav-tests" onclick="switchNav('tests')">
-        <span class="nav-icon">рџ“€</span>
+        <span class="nav-icon">📈</span>
         <span>Modullar</span>
       </button>
       <button class="nav-item" id="btn-nav-league" onclick="switchNav('league')">
-        <span class="nav-icon">рџЏ†</span>
+        <span class="nav-icon">🏆</span>
         <span>Liga</span>
       </button>
       <button class="nav-item" id="btn-nav-health" onclick="switchNav('health')">
-        <span class="nav-icon">рџ¤Ќ</span>
+        <span class="nav-icon">🤍</span>
         <span>Sog'liq</span>
       </button>
       <button class="nav-item" id="btn-nav-profile" onclick="switchNav('profile')">
-        <span class="nav-icon">рџ“Љ</span>
+        <span class="nav-icon">📊</span>
         <span>Xulosa</span>
       </button>
     </nav>
@@ -1339,7 +1339,7 @@
   </div>
 
   <!-- ============================================================== -->
-  <!-- JAVASCRIPT ENGINE WITH FULL 40 RESEARCH QUESTIONS              -->
+  <!-- JAVASCRIPT ENGINE (CLEAN UZBEK LANGUAGE)                       -->
   <!-- ============================================================== -->
   <script>
     /* APP STATE & STORAGE */
@@ -1350,10 +1350,10 @@
       hearts: 5,
       xp: 365,
       modules: {
-        m1: null, // { score: 9-36, band: "", covariate: 0-3, answers: [] }
-        m2: null, // { score: 0-20, band: "", answers: [] }
-        m3: null, // { score: 10-40, band: "", style: "", counts: {} }
-        m4: null  // { discomfort: 7-28, band: "", sensitivity: 2-8, barrier: "" }
+        m1: null,
+        m2: null,
+        m3: null,
+        m4: null
       },
       attempts: { m1: [], m2: [], m3: [], m4: [] },
       activeMod: null,
@@ -1464,78 +1464,78 @@
     }
 
     /* ==============================================================
-       THE 40 RESEARCH QUESTIONS SCIENTIFIC DATASET
+       40 TA SAVOL - SODDA, ANIQ VA TUSHUNARLI TILDA
        ============================================================== */
     const RESEARCH_DATA = {
       m1: {
         id: 1,
-        title: "1-MODUL: Psixologik Holat & Stress",
+        title: "1-MODUL: Kayfiyat, Uyqu va Tetiklik",
         color: "var(--c-mod1)",
         questions: [
-          { q: "Kecha tungi uyqungizdagi umumiy davomiylik taxminan qancha bo'ldi?", opts: ["A) 7 soat va undan ko'p", "B) 5вЂ“6 soat", "C) 3вЂ“4 soat", "D) 3 soatdan kam"], diff: "Uyqu omili" },
-          { q: "Uyg'onganda o'zingizni qanday his qildingiz?", opts: ["A) Tetik va to'liq dam olgan", "B) O'rtacha, ozgina og'irlik bor", "C) Charchagan, tanada og'irlik sezildi", "D) Juda charchagan, uyqu keltirdi"], diff: "Tiklanish" },
-          { q: "Bugun o'qishga (yoki ishga) kelishdan oldin asosiy his-tuyg'ungiz qanday edi?", opts: ["A) Xotirjam va ijobiy", "B) Neytral, hech narsa sezilmadi", "C) Biroz xavotirli yoki g'amgin", "D) Kuchli xavotir yoki bosim ostida edim"], diff: "Emotsional fon" },
-          { q: "Hozir test topshirayotgan vaqtingizda qanday darajada stressni his qilyapsiz?", opts: ["A) Umuman stress yo'q, xotirjamman", "B) Yengil hayajon bor, biroq nazorat ostida", "C) Sezilarli stress va ichki taranglik bor", "D) Juda kuchli stress, diqqatimni to'plab bo'lmayapti"], diff: "Joriy stress" },
-          { q: "So'nggi 2вЂ“3 kun mobaynida dam olish va jismoniy faollik (sport, sayr) qanday edi?", opts: ["A) Yaxshi dam oldim, harakatlandim", "B) O'rtacha, oz miqdorda", "C) Deyarli dam olmadim", "D) Hech dam olmadim, harakatsiz bo'ldim"], diff: "Jismoniy faollik" },
-          { q: "Hozirgi umumiy jismoniy holatingizdagi charchoq darajasi?", opts: ["A) Charchoq yo'q, o'zimni yaxshi his qilyapman", "B) Yengil charchoq bor, lekin faolman", "C) Sezilarli charchoq, og'irlik tuyulmoqda", "D) Juda charchagan, harakatlanishim ham qiyin"], diff: "Jismoniy toliqish" },
-          { q: "So'nggi bir haftada dars yoki ish yuklamasi qanchalik og'ir edi?", opts: ["A) Me'yorida, boshqarish oson bo'ldi", "B) Biroz ko'p, lekin uddaladim", "C) Juda og'ir, deyarli har kuni yuqori yuk bo'ldi", "D) Ortiqcha yuk, boshqarib bo'lmadi"], diff: "Kognitiv yuklama" },
-          { q: "Bugun biror narsadan xavotir yoki tashvish (imtihon, muammo, shaxsiy holat va b.) bormi?", opts: ["A) Yo'q, xotirjamman", "B) Kichik tashvish bor, lekin test paytida unuta olaman", "C) O'rtacha tashvish, aqlim tez-tez o'sha tomonga ketadi", "D) Kuchli tashvish, diqqatimni to'playolmayapman"], diff: "Xavotir darajasi" },
-          { q: "Oxirgi 2вЂ“3 kun davomida kayfiyatingiz asosan qanday edi?", opts: ["A) Yaxshi va barqaror", "B) O'rtacha, oddiy", "C) Past, ko'p vaqt bezovta yoki g'amgin edim", "D) Juda past kayfiyat, umidsizlik yoki qattiq tashvish"], diff: "Affektiv holat" },
-          { q: "(Kovariat savol): Bugun test oldidan choy, qahva, energetik ichimlik isteКјmol qildingizmi yoki tashqi shovqin bo'ldimi?", opts: ["A) Hech narsa ichmadim, muhit sokin edi (Kovariat: 0)", "B) Choy/qahva ichdim, muhit tinch edi (Kovariat: 1)", "C) Ichimlik ichmadim, lekin tashqi shovqin/chalg'ish bo'ldi (Kovariat: 2)", "D) Ham stimulyator isteКјmol qildim, ham tashqi omil bo'ldi (Kovariat: 3)"], diff: "Statistik Kovariat" }
+          { q: "Kecha kechqurun taxminan necha soat uxladingiz?", opts: ["A) 7 soat yoki undan ko'proq (yetarli)", "B) 5–6 soat (o'rtacha)", "C) 3–4 soat (kam)", "D) 3 soatdan ham kam (juda kam)"], diff: "Uyqu vaqti" },
+          { q: "Ertalab uyg'onganingizda o'zingizni qanday his qildingiz?", opts: ["A) Tetik va dam olgan holda", "B) O'rtacha, ozgina og'irlik bor", "C) Charchagan, tanada holsizlik sezildi", "D) Juda charchagan, qayta uxlagim keldi"], diff: "Tetiklik" },
+          { q: "Bugun o'qishga yoki ishga kelishdan oldin kayfiyatingiz qanday edi?", opts: ["A) Xotirjam va yaxshi kayfiyatda", "B) Oddiy, neytral", "C) Biroz xavotirli yoki parishonxol", "D) Kuchli xavotir yoki asabiylik bor edi"], diff: "Umumiy kayfiyat" },
+          { q: "Hozir test topshirayotganda o'zingizda hayajon yoki stress sezyapsizmi?", opts: ["A) Yo'q, butunlay xotirjamman", "B) Yengil hayajon bor, lekin xalaqit bermayapti", "C) Sezilarli taranglik va xavotir bor", "D) Juda kuchli hayajon, diqqatni to'play olmayapman"], diff: "Joriy hayajon" },
+          { q: "Oxirgi 2–3 kun ichida toza havoda sayr qildingizmi yoki sport bilan shug'ullandingizmi?", opts: ["A) Ha, yaxshi dam oldim va harakatlandim", "B) O'rtacha, biroz harakat bo'ldi", "C) Deyarli harakatlanmadim, kam dam oldim", "D) Mutlaqo dam olmadim, juda toliqdim"], diff: "Faollik va dam olish" },
+          { q: "Ayni paytda o'zingizda qanday jismoniy charchoq sezyapsiz?", opts: ["A) Charchoq yo'q, o'zimni juda yaxshi his qilyapman", "B) Yengil charchoq bor, lekin tetikman", "C) Sezilarli charchoq bor, tanamda og'irlik sezyapman", "D) Juda charchaganman, harakatlanish ham qiyin"], diff: "Charchoq darajasi" },
+          { q: "So'nggi bir hafta davomida darslar yoki vazifalar sizga qanchalik og'irlik qildi?", opts: ["A) Me'yorida, hamma vazifalarni bemalol bajardim", "B) Biroz ko'p, lekin uddaladim", "C) Juda og'ir bo'ldi, ko'p charchadim", "D) Haddan tashqari ko'p vazifa bo'ldi, qiynalib ketdim"], diff: "O'qish yuklamasi" },
+          { q: "Bugun sizni o'ylantirayotgan yoki bezovta qilayotgan biror tashvish bormi?", opts: ["A) Yo'q, hech qanday tashvishim yo'q", "B) Kichik bir masala bor, lekin diqqatimni buza olmaydi", "C) O'rtacha tashvish bor, aqlim tez-tez o'sha tomonga ketyapti", "D) Kuchli tashvish bor, fikrimni jamlay olmayapman"], diff: "Ichki xotirjamlik" },
+          { q: "Oxirgi 2–3 kunda umumiy kayfiyatingiz asosan qanday bo'ldi?", opts: ["A) Ko'tarinki va quvnoq", "B) Oddiy, bir maromda", "C) Past, ko'pincha xafa yoki bezovta bo'ldim", "D) Juda past, tushkunlik va umidsizlik sezildi"], diff: "Kayfiyat barqarorligi" },
+          { q: "Bugun testdan oldin choy, kofe yoki energetik ichdingizmi? Shovqin sizni chalg'itmadimi?", opts: ["A) Hech narsa ichmadim, atrof sokin va tinch", "B) Choy yoki kofe ichdim, lekin atrof tinch edi", "C) Ichimlik ichmadim, ammo shovqin biroz chalg'itdi", "D) Ham choy/kofe ichdim, ham shovqin xalaqit qildi"], diff: "Qo'shimcha omillar" }
         ]
       },
 
       m2: {
         id: 2,
-        title: "2-MODUL: Kognitiv Qobiliyatlar Testi",
+        title: "2-MODUL: Mantiq, Diqqat va Zukkolik",
         color: "var(--c-mod2)",
         questions: [
-          { q: "Sonli ketma-ketlikdagi keyingi sonni toping:\n3, 6, 12, 24, ?", opts: ["A) 36", "B) 42", "C) 48", "D) 60"], correct: 2, points: 1, diff: "Yengil (1 ball)", expl: "Har bir son 2 ga ko'paytirilmoqda (24 Г— 2 = 48)." },
-          { q: "Quyidagi belgilar qatorida nechta В«TВ» harfi bor?\nR T S T P R T T K S T M R T", opts: ["A) 4 ta", "B) 5 ta", "C) 6 ta", "D) 7 ta"], correct: 2, points: 1, diff: "Yengil (1 ball)", expl: "2, 4, 7, 8, 11, 14-o'rinlarda jami 6 ta В«TВ» harfi mavjud." },
-          { q: "Berilgan fikrlardan qaysi biri mutlaqo to'g'ri?\nВ«Barcha muhandislar texnik chizmalarni o'qiy oladi. Jasur вЂ” muhandis.В»", opts: ["A) Jasur faqat texnik chizmalarni o'qiy oladi", "B) Jasur texnik chizmalarni o'qiy oladi", "C) Texnik chizmalarni o'qiy oladiganlarning hammasi muhandis", "D) Jasur loyiha rahbari emas"], correct: 1, points: 1, diff: "Yengil (1 ball)", expl: "To'g'ridan-to'g'ri deduktiv mantiqiy xulosa." },
-          { q: "Ketma-ketlikdagi keyingi ikki sonni toping:\n2, 6, 5, 15, 14, 42, ? , ?", opts: ["A) 41, 123", "B) 40, 120", "C) 43, 129", "D) 41, 82"], correct: 0, points: 2, diff: "O'rta (2 ball)", expl: "Qonuniyat: Г—3, keyin -1 (42 - 1 = 41; 41 Г— 3 = 123)." },
-          { q: "Quyidagi belgilar qatoridan faqat raqamlarni ajratib olib, kamayish tartibida yozing:\nN вЂ” 18 вЂ” K вЂ” 4 вЂ” D вЂ” 31 вЂ” S вЂ” 9", type: "open", correctArr: [31, 18, 9, 4], placeholder: "Masalan: 31, 18, 9, 4", points: 2, diff: "O'rta (2 ball)", expl: "Raqamlarni ajratib, kamayish tartibida saralash: 31, 18, 9, 4." },
-          { q: "Qoidaga amal qiling: Agar son juft bo'lsa, unga 5 qo'shing; agar toq bo'lsa, undan 2 ayiring. 10, 13, 8, 15 sonlari uchun natijalarni ketma-ket yozing:", type: "open", correctArr: [15, 11, 13, 13], placeholder: "Masalan: 15, 11, 13, 13", points: 2, diff: "O'rta (2 ball)", expl: "10+5=15, 13-2=11, 8+5=13, 15-2=13 -> 15, 11, 13, 13." },
-          { q: "Quyidagi xulosani eng kuchli shubha ostiga oluvchi omilni toping:\nВ«Yangi o'quv platformasi ishga tushirilgandan so'ng talabalarning yakuniy test ko'rsatkichi 74 dan 82 ga ko'tarildi. Demak, platforma bilim sifatini oshirdi.В»", opts: ["A) Talabalar darslarga muntazam qatnashgan", "B) Yangi platforma bilan bir vaqtda yakuniy test savollari sezilarli darajada soddalashtirilgan", "C) O'qituvchilar yangi uslubiy qo'llanmadan foydalangan", "D) Guruhda 24 nafar talaba tahsil oladi"], correct: 1, points: 2, diff: "O'rta (2 ball)", expl: "Testning soddalashtirilishi вЂ” chalg'ituvchi yondosh omil (confounding variable)." },
-          { q: "Qonuniyatni aniqlab, so'roq belgisini toping:\n4 вЂ” 5 в†’ 24\n3 вЂ” 6 в†’ 21\n6 вЂ” 4 в†’ ?", opts: ["A) 24", "B) 28", "C) 30", "D) 34"], correct: 2, points: 3, diff: "Murakkab (3 ball)", expl: "Qonuniyat: (1-son Г— 2-son) + 1-son. Tekshirish: (6Г—4)+6 = 30." },
-          { q: "Ketma-ketlik: 5, 2, 9, 6, 3. Uchinchi sondan boshlab, har bir yangi sondan undan 2 qadam oldingi sonni ayiring va natijalarni vergul bilan yozing:\n(9-5=4, ...)", type: "open", correctArr: [4, 4, -6], placeholder: "Masalan: 4, 4, -6", points: 3, diff: "Murakkab (3 ball)", expl: "9 - 5 = 4; 6 - 2 = 4; 3 - 9 = -6 -> 4, 4, -6." },
-          { q: "Qaysi holatda talaba ALBATTA imtihonga qo'yiladi?\nВ«Agar talaba amaliy mashg'ulotda qatnashsa YOKI kurs ishini topshirsa, u imtihonga qo'yiladi. Biroq akademik halollikni buzgan bo'lsa, hech qachon qo'yilmaydi.В»", opts: ["A) Amaliy mashg'ulotda qatnashdi, lekin kurs ishini topshirmadi (halollik haqida ma'lumot yo'q)", "B) Kurs ishini topshirdi, lekin mashg'ulotda qatnashmadi (halollik haqida ma'lumot yo'q)", "C) Amaliy mashg'ulotda qatnashdi, kurs ishini topshirdi va akademik halollikni buzmagani aniq", "D) Amaliyda qatnashmadi, kurs ishini topshirdi va faol bo'ldi"], correct: 2, points: 3, diff: "Murakkab (3 ball)", expl: "Barcha ijobiy shartlar bajarilgan va man etuvchi holat istisno etilgan yagona variant." }
+          { q: "Sonlar ketma-ketligida so'roq belgisi o'rnidagi sonni toping:\n3, 6, 12, 24, ?", opts: ["A) 36", "B) 42", "C) 48", "D) 60"], correct: 2, points: 1, diff: "Yengil (1 ball)", expl: "Har bir son 2 ga ko'paytirib borilmoqda: 24 × 2 = 48." },
+          { q: "Quyidagi belgilar qatorida nechta «T» harfi bor?\nR T S T P R T T K S T M R T", opts: ["A) 4 ta", "B) 5 ta", "C) 6 ta", "D) 7 ta"], correct: 2, points: 1, diff: "Yengil (1 ball)", expl: "Diqqat bilan sanaganda jami 6 ta «T» harfi bor." },
+          { q: "Qaysi xulosa mantiqan mutlaqo to'g'ri?\n«Barcha muhandislar texnik chizmalarni o'qiy oladi. Jasur — muhandis.»", opts: ["A) Jasur faqat texnik chizmalarni o'qiy oladi", "B) Jasur texnik chizmalarni o'qiy oladi", "C) Texnik chizmani o'qiganlarning hammasi muhandis", "D) Jasur loyiha rahbari emas"], correct: 1, points: 1, diff: "Yengil (1 ball)", expl: "Barcha muhandislar chizmani o'qisa, demak muhandis bo'lgan Jasur ham o'qiy oladi." },
+          { q: "Ketma-ketlikdagi keyingi ikki sonni toping:\n2, 6, 5, 15, 14, 42, ? , ?", opts: ["A) 41, 123", "B) 40, 120", "C) 43, 129", "D) 41, 82"], correct: 0, points: 2, diff: "O'rta (2 ball)", expl: "Qonuniyat: avval 3 ga ko'paytiriladi, keyin 1 ayriladi (42 - 1 = 41; 41 × 3 = 123)." },
+          { q: "Quyidagi belgilar orasidan faqat sonlarni olib, kamayish tartibida (kattasidan kichigiga) yozing:\nN — 18 — K — 4 — D — 31 — S — 9", type: "open", correctArr: [31, 18, 9, 4], placeholder: "Misol: 31, 18, 9, 4", points: 2, diff: "O'rta (2 ball)", expl: "Sonlar kattasidan kichigiga tartiblanganda: 31, 18, 9, 4 bo'ladi." },
+          { q: "Qoidaga amal qiling: Agar son juft bo'lsa, unga 5 qo'shing; agar toq bo'lsa, undan 2 ayiring.\n10, 13, 8, 15 sonlari uchun natijalarni ketma-ket yozing:", type: "open", correctArr: [15, 11, 13, 13], placeholder: "Misol: 15, 11, 13, 13", points: 2, diff: "O'rta (2 ball)", expl: "10+5=15; 13-2=11; 8+5=13; 15-2=13 -> Natija: 15, 11, 13, 13." },
+          { q: "Qaysi dalil quyidagi xulosani kuchli shubha ostiga qo'yadi?\n«Yangi o'quv platformasi ishga tushgach, talabalarning imtihon bahosi 74 dan 82 ga ko'tarildi. Demak, platforma talabalar bilimini oshirdi.»", opts: ["A) Talabalar darslarga muntazam qatnashgan", "B) Yangi platforma bilan bir vaqtda test savollari ancha osonlashtirilgan", "C) O'qituvchilar yangi darslikdan foydalangan", "D) Guruhda 24 nafar talaba o'qiydi"], correct: 1, points: 2, diff: "O'rta (2 ball)", expl: "Agar test savollari osonlashtirilgan bo'lsa, baholarning oshishiga platforma emas, testning yengilligi sabab bo'lgan." },
+          { q: "Qonuniyatni topib, so'roq belgisi o'rnidagi sonni toping:\n4 va 5 dan → 24 hosil bo'ldi  ((4 × 5) + 4 = 24)\n3 va 6 dan → 21 hosil bo'ldi  ((3 × 6) + 3 = 21)\n6 va 4 dan → ? hosil bo'ladi", opts: ["A) 24", "B) 28", "C) 30", "D) 34"], correct: 2, points: 3, diff: "Murakkab (3 ball)", expl: "Qonuniyat: (1-son × 2-son) + 1-son. Hisoblash: (6 × 4) + 6 = 30." },
+          { q: "5, 2, 9, 6, 3 sonlar qatori berilgan. 3-sondan (9 dan) boshlab, har bir sondan undan 2 qadam oldingi sonni ayiring va natijalarni yozing:\n(9 dan 5 ayrilsa 4; 6 dan 2 ayrilsa 4; 3 dan 9 ayrilsa -6)", type: "open", correctArr: [4, 4, -6], placeholder: "Misol: 4, 4, -6", points: 3, diff: "Murakkab (3 ball)", expl: "9 - 5 = 4; 6 - 2 = 4; 3 - 9 = -6 -> Natija: 4, 4, -6." },
+          { q: "Qaysi holatda talaba ALBATTA imtihonga kiradi?\n«Agar talaba amaliy mashg'ulotda qatnashsa YOKI kurs ishini topshirsa, u imtihonga qo'yiladi. Biroq talaba qoidani buzgan bo'lsa, hech qanday holatda imtihonga qo'yilmaydi.»", opts: ["A) Mashg'ulotda qatnashdi, lekin kurs ishini topshirmadi (qoidani buzgani noma'lum)", "B) Kurs ishini topshirdi, lekin mashg'ulotga kirmadi (qoidani buzgani noma'lum)", "C) Mashg'ulotda qatnashdi, kurs ishini topshirdi va qoidani buzmagani aniq", "D) Mashg'ulotga bormadi, lekin faol bo'ldi"], correct: 2, points: 3, diff: "Murakkab (3 ball)", expl: "Barcha shartlar to'g'ri bajarilgan va taqiqlovchi holat yo'qligi aniq bo'lgan yagona variant — C." }
         ]
       },
 
       m3: {
         id: 3,
-        title: "3-MODUL: Moslashuvchanlik & Qaror Barqarorligi",
+        title: "3-MODUL: Qaror Qabul Qilish & Moslashuvchanlik",
         color: "var(--c-mod3)",
         questions: [
-          { q: "Biror vazifani bajarishda odatda qanday yo'l tutasiz?", opts: ["A) Avval aniq reja tuzib, keyin harakatga kirishaman", "B) Asosiy yo'nalishni belgilab, jarayonda moslashaman", "C) Vaziyatga qarab tezda improvizatsiya qilaman", "D) Ko'proq boshqalar qanday qilayotganiga qarab mo'ljal olaman"], diff: "Rejalashtirish uslubi" },
-          { q: "Agar o'rgangan usulingiz kutilgan natijani bermasa, birinchi reaksiyangiz qanday bo'ladi?", opts: ["A) Sababini tahlil qilib, boshqa usulni sinab ko'raman", "B) Bir oz to'xtab, yana bir bor o'sha usulda urinib ko'raman", "C) Ikkilanib qolaman, yordam yoki tayyor yo'l izlayman", "D) Tezda hafsalam pir bo'ladi va vazifadan chalg'iyman"], diff: "Moslashuvchanlik" },
-          { q: "Yangi va notanish mavzu yoki topshiriq bilan to'qnash kelganda nimani afzal ko'rasiz?", opts: ["A) Avval umumiy mantiq va tizimni tushunib olishni", "B) Darhol amaliy misol ustida sinab ko'rishni", "C) Qisqa va aniq ko'rsatma asosida ishlashni", "D) Tanish va osonroq qismidan boshlashni"], diff: "Kognitiv qiziqish" },
-          { q: "Murakkab muammoni hal qilishda siz uchun qaysi jihat eng muhim?", opts: ["A) Barcha omillarni solishtirib, xatosiz yechim topish", "B) Qisqa vaqt ichida ishlaydigan amaliy yechimga kelish", "C) Muammoning noaniq jihatlarini aniqlab, yangi g'oya ilgari surish", "D) Mas'uliyatni bo'lishish yoki aniq tasdiqlangan qoidaga tayanish"], diff: "Yechim mezoni" },
-          { q: "Bir vaqtning o'zida ikkita muhim vazifa paydo bo'lsa, qanday qaror qabul qilasiz?", opts: ["A) Ustuvorlik (muhimlik va muddat) bo'yicha ketma-ketlik belgilayman", "B) Birini tezroq tugatib, ikkinchisiga o'taman", "C) Ikkalasini ham parallel yuritishga harakat qilaman", "D) Qaysi biri osonroq yoki yoqimliroq tuyulsa, o'shasidan boshlayman"], diff: "Ko'p vazifalilik" },
-          { q: "Sizga qarama-qarshi fikr yoki e'tiroz bildirilganda qanday munosabatda bo'lasiz?", opts: ["A) Dalillarini eshitib, o'z xulosamni qayta tekshiraman", "B) O'z pozitsiyamni asoslab himoya qilaman", "C) Munozaraga kirishmasdan, o'z fikrimda qolaman", "D) Tezda yon berib, kelishuvga intilaman"], diff: "Fikriy barqarorlik" },
-          { q: "Kutilmagan o'zgarish (rejaning buzilishi yoki qo'shimcha shart) sizga qanday ta'sir qiladi?", opts: ["A) Tezda qayta moslashib, yangi shartga ko'ra ishlayman", "B) Biroz vaqt kerak bo'ladi, lekin keyin moslashaman", "C) Asabiylashaman, chunki avvalgi rejam buziladi", "D) Qanday harakat qilishni bilmay, to'xtab qolaman"], diff: "Stressga chidamlilik" },
-          { q: "Ma'lumotlar yetarli bo'lmagan, lekin qaror qabul qilish shart bo'lgan vaziyatda nima qilasiz?", opts: ["A) Bor faktlarga tayanib, ehtimolliklarni baholayman va eng maqbulini tanlayman", "B) Eng xavfsiz va riski kam variantni olaman", "C) Qo'shimcha ma'lumot topilguncha qarorni kechiktiraman", "D) Ichki sezgi (intuitsiya)ga tayanib, tez qaror chiqaraman"], diff: "Noaniqlikda qaror" },
-          { q: "Uzoq muddatli maqsad yo'lida oraliq muvaffaqiyatsizlikka uchrasangiz, ichki holatingiz qanday kechadi?", opts: ["A) Xatoni saboq sifatida qabul qilib, strategiyani o'zgartiraman", "B) Biroz tushkunlikka tushaman, lekin maqsaddan voz kechmayman", "C) O'z qobiliyatimga shubha qila boshlayman", "D) Davom etishga kuch topolmay, motivatsiyamni yo'qotaman"], diff: "Chidamlilik (Resilience)" },
-          { q: "Quyidagi yondashuvlardan qaysi biri kognitiv barqarorligingizni eng yaxshi ifodalaydi?", opts: ["A) Murakkablikda ham sovuqqonlikni saqlab, tahliliy yechim izlayman", "B) Barqaror va aniq sharoitda juda yuqori samaradorlik ko'rsataman", "C) Qisqa muddatli intensiv topshiriqlarda kuch topaman, uzoq jarayonda toliqaman", "D) Tashqi yo'nalish va qo'llab-quvvatlash bo'lsa, yaxshi natija beraman"], diff: "Umumiy profil" }
+          { q: "Biror yangi ishni boshlashda odatda qanday yo'l tutasiz?", opts: ["A) Avval aniq reja tuzib, keyin harakat qilaman", "B) Asosiy yo'nalishni belgilab, ish davomida moslashaman", "C) Vaziyatga qarab o'sha zahoti yo'l topaman", "D) Ko'proq boshqalarning qilayotganiga qarab mo'ljal olaman"], diff: "Rejalashtirish" },
+          { q: "Agar o'rgangan usulingiz kutilgan natijani bermasa, birinchi nima qilasiz?", opts: ["A) Sababini o'ylab ko'rib, boshqa yangi usulni sinayman", "B) Biroz to'xtab, yana bir bor o'sha usulda urinib ko'raman", "C) Ikkilanib qolaman, boshqalardan tayyor yo'l so'rayman", "D) Tezda hafsalam pir bo'ladi va bu ishdan chalg'iyman"], diff: "Xatoga munosabat" },
+          { q: "Yangi va notanish mavzuni o'rganishda sizga qaysi yo'l ko'proq yoqadi?", opts: ["A) Avval umumiy mantiq va qonuniyatlarni tushunib olish", "B) Darhol amaliy misollar ustida ishlab ko'rish", "C) Qisqa va tayyor ko'rsatma asosida bajarish", "D) Mavzuning eng oson va tanish joyidan boshlash"], diff: "O'rganish uslubi" },
+          { q: "Murakkab muammoni yechishda siz uchun nima eng muhim?", opts: ["A) Barcha omillarni taqqoslab, mutlaqo xatosiz yechim topish", "B) Qisqa vaqt ichida amalda ishlaydigan yechimga kelish", "C) Masalaga yangicha, noodatiy g'oya bilan yondashish", "D) Mas'uliyatni bo'lishish yoki tasdiqlangan qoidaga suyanish"], diff: "Yechim mezoni" },
+          { q: "Bir vaqtning o'zida ikkita muhim vazifa paydo bo'lsa, qanday yo'l tutasiz?", opts: ["A) Qaysi biri muhim va shoshilinch ekanini belgilab, navbati bilan qilaman", "B) Birini tezda tugatib, darhol ikkinchisiga o'taman", "C) Ikkalasini ham barobar olib borishga harakat qilaman", "D) Qaysi biri osonroq va yoqimliroq bo'lsa, o'shasidan boshlayman"], diff: "Diqqatni taqsimlash" },
+          { q: "Sizning fikringizga kimdir e'tiroz bildirsa, qanday qabul qilasiz?", opts: ["A) Uning dalillarini eshitib, o'z xulosamni qayta tekshiraman", "B) O'z fikrimni asoslab, oxirigacha himoya qilaman", "C) Bahslashib o'tirmasdan, o'z fikrimda qolaveraman", "D) Tezda yon berib, kelishib qo'ya qolaman"], diff: "Fikr erkinligi" },
+          { q: "Kutilmagan o'zgarish (masalan, rejangiz buzilishi) sizga qanday ta'sir qiladi?", opts: ["A) Tezda yangi vaziyatga moslashib, yangi shartga ko'ra ishlayman", "B) Biroz vaqt kerak bo'ladi, lekin keyin o'rganib ketaman", "C) Asabiylashaman, chunki rejam buzilganini yoqtirmayman", "D) Nima qilishni bilmay, bir muddat to'xtab qolaman"], diff: "Moslashuvchanlik" },
+          { q: "Ma'lumot kam, lekin tezda qaror qabul qilish kerak bo'lsa nima qilasiz?", opts: ["A) Bor ma'lumotlarga qarab, eng ma'qul ehtimolni tanlayman", "B) Eng xavfsiz va tavakkalsiz variantni olaman", "C) Qo'shimcha xabar chiqquncha qaror qilishni kechiktiraman", "D) Ko'nglim nimani sezsa, darhol o'sha qarorni chiqaraman"], diff: "Noaniqlikda qaror" },
+          { q: "Katta maqsad sari ketayotganda kutilmagan omadsizlikka uchrasangiz nima bo'ladi?", opts: ["A) Xatodan to'g'ri saboq olib, harakat usulimni o'zgartiraman", "B) Biroz xafa bo'laman, lekin maqsaddan aslo qaytmayman", "C) O'z qobiliyatimga shubha qila boshlayman", "D) Davom etishga kuch topolmay, xohishim so'nadi"], diff: "Sabr va matonat" },
+          { q: "Quyidagilardan qaysi biri sizga eng ko'p mos keladi?", opts: ["A) Qiyin vaziyatda ham sovuqqonlikni saqlab, mantiqiy yechim izlayman", "B) Aniq va tanish sharoitda juda yaxshi natija ko'rsataman", "C) Qisqa topshiriqlarda chaqqonman, lekin uzoq cho'zilsa toliqaman", "D) Yonimda qo'llab-quvvatlovchi va yo'l ko'rsatuvchi bo'lsa yaxshi ishlayman"], diff: "Shaxsiy xarakter" }
         ]
       },
 
       m4: {
         id: 4,
-        title: "4-MODUL: Mikroiqlim & Kognitiv Ta'sir",
+        title: "4-MODUL: Xona Muhiti (Havo, Harorat va Shovqin)",
         color: "var(--c-mod4)",
         questions: [
-          { q: "Hozir o'tirgan joyingizda havo haroratini qanday sezyapsiz?", opts: ["A) Qulay va mo'tadil, harorat umuman sezilmayapti", "B) Biroz salqin yoki biroz iliq, lekin xalaqit bermayapti", "C) Sezilarli darajada issiq yoki sovuq", "D) Juda issiq (dim) yoki juda sovuq, diqqatimni tortmoqda"], diff: "Harorat omili" },
-          { q: "Xonadagi havoning yangiligi va nafas olish yengilligi qanday?", opts: ["A) Havo toza va yengil, xona yaxshi shamollatilgan", "B) O'rtacha, biroz turib qolgan havo seziladi", "C) Havo og'ir va dim, toza havo yetishmayapti", "D) Juda dim, nafas olish og'irlashgan, boshda siqilish bor"], diff: "Havo sifati" },
-          { q: "Stolingiz (ekraningiz) ustidagi yorug'lik holati qanchalik qulay?", opts: ["A) Yorug'lik tekis va yetarli, ko'zga og'irlik tushmayapti", "B) Yaxshi, lekin ozgina soya yoki yaltirash bor", "C) Yorug'lik xira yoki ko'zni qamashtiradigan darajada o'tkir", "D) Yorug'lik noqulay, matnni o'qishda ko'z tez toliqmoqda"], diff: "Yorug'lik" },
-          { q: "Xonadagi tovushlar (pichirlash, qadamlar, shovqin) hozir fikrlashingizga qanday ta'sir qilyapti?", opts: ["A) Mutlaqo sokin muhit, hech narsa chalg'itmayapti", "B) Yengil fon ovozlari bor, lekin diqqatni saqlay olyapman", "C) Tovushlar vaqti-vaqti bilan fikr zanjirimni uzib qo'ymoqda", "D) Shovqin tufayli shartni qayta-qayta o'qishga majburman"], diff: "Akustik muhit" },
-          { q: "Xonadagi havo quruqligi yoki namligi holatingizda qanday sezilmoqda?", opts: ["A) Me'yorida, hech qanday jismoniy noqulaylik yo'q", "B) Ozgina quruqlik/namlik bor, e'tiborni tortmaydi", "C) Tomoq qurishi, ko'z achishishi sezilmoqda", "D) Kuchli quruqlik/namlik tufayli bezovtalik ortmoqda"], diff: "Namlik balansi" },
-          { q: "Ushbu xonada o'tirganingiz sayin aqliy tetikligingizda qanday o'zgarish sezyapsiz?", opts: ["A) Boshidan oxirigacha bir xil tetik va hushyorman", "B) Deyarli o'zgarish yo'q, odatiy holatdaman", "C) Biroz mudroq bosishi yoki lanjlik paydo bo'ldi", "D) Havo dimligi/harorati sababli fikrlashim sezilarli og'irlashdi"], diff: "Tetiklik dinamikasi" },
-          { q: "Hozirgi xona sharoiti murakkab mantiqiy masalalarni yechish tezligingizga qanday ta'sir qilmoqda?", opts: ["A) Tezligim va aniqligim eng yuqori darajada", "B) Odatdagidek ishlayapman, muhit xalaqit bermayapti", "C) Odatdagidan biroz sekinroq fikrlayotganimni sezyapman", "D) Sharoit noqulayligi sababli xato qilish ehtimolim ortgan"], diff: "Kognitiv tezlik" },
-          { q: "Odatda imtihon yoki darsda xona havosi isib, dim bo'lib ketsa, fikrlashda birinchi nima o'zgaradi?", opts: ["A) Deyarli hech narsa o'zgarmaydi, tez moslashaman", "B) O'qish tezligim biroz pasayadi, lekin xato qilmayman", "C) Ishchi xotira qiyinlashib, qayta o'qishga to'g'ri keladi", "D) Tezda charchab qolaman va shoshilinch javob belgilayman"], diff: "Sezgirlik indeksi 1" },
-          { q: "Yetarli shamollatilmagan xonada 1 soatdan ortiq aqliy mehnat qilganda diqqatingiz qanday kechadi?", opts: ["A) Uzoq vaqt diqqatimni bir maromda ushlab tura olaman", "B) Dastlabki 40вЂ“45 daqiqa yaxshi ishlayman, keyin tanaffus kerak", "C) 20вЂ“30 daqiqadan so'ng xayolim tarqalib, chalg'iy boshlayman", "D) Tezda boshim og'irlashadi va tahlilni davom ettirolmayman"], diff: "Sezgirlik indeksi 2" },
-          { q: "Qaysi mikroiqlim omili aqliy samaradorligingizni (diqqat va aniqlikni) eng ko'p pasaytiradi?", opts: ["A) Xona haroratining issiq va havoning dim bo'lishi", "B) Xonadagi ortiqcha shovqin va begona tovushlar", "C) Yorug'likning xiraligi yoki ekranda yaltirash bo'lishi", "D) Xonaning haddan tashqari sovuq yoki yelvizak bo'lishi"], diff: "Dominant to'siq omili" }
+          { q: "Hozir o'tirgan joyingizda havo harorati qanday?", opts: ["A) Qulay va yoqimli, harorat umuman sezilmayapti", "B) Biroz salqin yoki biroz iliq, lekin xalaqit bermayapti", "C) Sezilarli darajada issiq yoki sovuq", "D) Juda issiq (dim) yoki juda sovuq, e'tiborimni bo'lyapti"], diff: "Xona harorati" },
+          { q: "Xonadagi havoning tozaligi va nafas olish qulayligi qanday?", opts: ["A) Havo toza va yengil, yaxshi shamollatilgan", "B) O'rtacha, biroz turib qolgan havo seziladi", "C) Havo og'ir va dim, toza havo yetishmayapti", "D) Juda dim, nafas olish og'ir, boshni siqmoqda"], diff: "Havo sifati" },
+          { q: "Stolingiz yoki ekraningiz ustidagi yorug'lik sizga qulaymi?", opts: ["A) Yorug'lik tekis va yetarli, ko'zga og'irlik tushmayapti", "B) Yaxshi, faqat ozgina soya yoki yaltirash bor", "C) Yorug'lik xira yoki aksincha, ko'zni qamashtiryapti", "D) Yorug'lik noqulay, matnni o'qishda ko'zim tez charchayapti"], diff: "Yorug'lik" },
+          { q: "Xonadagi tovushlar (gap-so'zlar, shovqin, tashqi ovozlar) sizga qanday ta'sir qilyapti?", opts: ["A) Butunlay jimjitlik, hech narsa chalg'itmayapti", "B) Yengil tovushlar bor, lekin diqqatimni ushlab tura olyapman", "C) Tovushlar vaqti-vaqti bilan fikrimni bo'lib qo'ymoqda", "D) Shovqin tufayli savol shartini qayta-qayta o'qishga majburman"], diff: "Shovqin darajasi" },
+          { q: "Xonadagi havo quruqligi yoki namligi qanday sezilyapti?", opts: ["A) Me'yorida, hech qanday noqulaylik yo'q", "B) Ozgina quruqlik bor, lekin e'tiborimni tortmaydi", "C) Tomoq qurishi yoki ko'z achishishi sezilyapti", "D) Kuchli quruqlik tufayli bezovtalik ortyapti"], diff: "Havo namligi" },
+          { q: "Shu xonada o'tirganingiz sayin aqliy tetikligingiz qanday o'zgaryapti?", opts: ["A) Boshidan oxirigacha bir xil tetik va faolman", "B) Deyarli o'zgarish yo'q, odatiy holatdaman", "C) Biroz mudroq bosyapti yoki lanjlik paydo bo'ldi", "D) Havo dimligi sababli fikrlashim sezilarli og'irlashdi"], diff: "Tetiklik darajasi" },
+          { q: "Hozirgi xona sharoiti masalalarni yechish tezligingizga qanday ta'sir ko'rsatyapti?", opts: ["A) Fikrlash tezligim va aniqligim a'lo darajada", "B) Odatdagidek ishlayapman, muhit xalaqit bermayapti", "C) Odatdagidan biroz sekinroq fikrlayotganimni sezyapman", "D) Sharoit noqulay bo'lgani uchun xato qilish ehtimolim ortyapti"], diff: "Fikrlash tezligi" },
+          { q: "Odatda imtihon yoki dars paytida xona havosi isib, dim bo'lib ketsa, sizda nima o'zgaradi?", opts: ["A) Deyarli hech narsa o'zgarmaydi, tez ko'nikaman", "B) O'qish tezligim biroz pasayadi, lekin xato qilmayman", "C) Masala shartini eslab qolish qiyinlashib, qayta o'qiyman", "D) Tezda charchayman, sabrim yetmay shoshilinch javob belgilayman"], diff: "Haroratga ta'sirchanlik" },
+          { q: "Shamollatilmagan xonada 1 soatdan ko'p o'qisangiz, diqqatingiz qanday bo'ladi?", opts: ["A) Uzoq vaqt diqqatimni bir joyga to'play olaman", "B) 40–45 daqiqa yaxshi ishlayman, keyin qisqa tanaffus kerak bo'ladi", "C) 20–30 daqiqadan so'ng xayolim tarqalib, chalg'iy boshlayman", "D) Tezda boshim og'irlashadi va davom ettira olmayman"], diff: "Diqqat bardavomligi" },
+          { q: "Quyidagilardan qaysi biri dars qilish paytida sizga eng ko'p xalaqit beradi?", opts: ["A) Xonaning haddan tashqari issiq va dim bo'lishi", "B) Xonadagi ortiqcha shovqin va begona tovushlar", "C) Yorug'likning xiraligi yoki ekranning yaltirashi", "D) Xonaning juda sovuq yoki yelvizak bo'lishi"], diff: "Eng asosiy xalaqit" }
         ]
       }
     };
@@ -1580,7 +1580,7 @@
       if (qData.type === 'open') {
         answersHTML = `
           <input type="text" id="open-q-input" class="open-input-box" placeholder="${qData.placeholder}" autocomplete="off" autofocus />
-          <button class="btn-action-primary" onclick="submitOpenAnswer()">Javobni Tasdiqlash в†’</button>
+          <button class="btn-action-primary" onclick="submitOpenAnswer()">Javobni Tasdiqlash →</button>
         `;
       } else {
         answersHTML = `
@@ -1601,7 +1601,7 @@
       sheetContent.innerHTML = `
         <div class="test-top-bar">
           <span class="test-mod-tag" style="color:${mod.color};">${mod.title}</span>
-          <button class="btn-action-secondary" style="width:auto; padding:4px 10px; font-size:12px;" onclick="closeTestSheet()">вњ•</button>
+          <button class="btn-action-secondary" style="width:auto; padding:4px 10px; font-size:12px;" onclick="closeTestSheet()">✕</button>
         </div>
 
         <div class="test-progress-bar">
@@ -1660,7 +1660,7 @@
       }
     }
 
-    /* SCIENTIFIC SCORING & EVALUATION ENGINE */
+    /* BAHOLASH VA TAHLIL */
     function finishModuleEvaluation() {
       const key = currentTest.modKey;
       const answers = currentTest.userAnswers;
@@ -1670,27 +1670,26 @@
       let explanation = "";
 
       if (key === 'm1') {
-        // 1-9 Q: A=1, B=2, C=3, D=4
         for (let i = 0; i < 9; i++) {
           score += (answers[i] + 1);
         }
-        const covariate = answers[9]; // 0, 1, 2, 3
+        const covariate = answers[9];
         const covLabels = [
-          "Neytral / tinch (0)",
-          "Stimulyator isteКјmol qilingan (1)",
-          "Tashqi shovqin/chalg'ituvchi omil (2)",
-          "Stimulyator + Tashqi omil (3)"
+          "Tinch muhit, ichimlik ichilmagan",
+          "Choy yoki kofe ichilgan",
+          "Tashqi shovqin xalaqit bergan",
+          "Choy/kofe va shovqin ta'siri"
         ];
 
         if (score <= 15) {
-          band = "Optimal psixologik holat";
-          explanation = "Past xavotir, yaxshi dam olingan va yuqori tiklanish ko'rsatkichi. Kognitiv vazifalarga to'liq tayyor.";
+          band = "A'lo va tetik holat";
+          explanation = "Xavotir past, yaxshi dam olingan va tanada to'liq kuch-quvvat bor. Har qanday murakkab darslarga a'lo darajada tayyor.";
         } else if (score <= 25) {
-          band = "O'rtacha / e'tibor talab etuvchi holat";
-          explanation = "Qisman charchoq yoki joriy hayajon bor. Kognitiv yuklamada tanaffuslar berish tavsiya etiladi.";
+          band = "O'rtacha holat (yengil charchoq)";
+          explanation = "Biroz charchoq yoki joriy hayajon bor. Qisqa tanaffuslar bilan dars qilish va toza havoda sayr qilish foyda beradi.";
         } else {
-          band = "Yuqori xavotir yoki charchoq";
-          explanation = "Kuchli toliqish yoki tashvish mavjud. Bu holat kognitiv test natijalariga salbiy ta'sir ko'rsatishi mumkin.";
+          band = "Yuqori charchoq yoki xavotir";
+          explanation = "Tanada kuchli toliqish yoki ichki xavotir sezilmoqda. Qiyin vazifalardan oldin yaxshilab uxlab, dam olish zarur.";
         }
 
         AppState.modules.m1 = { score, band, covariate, covLabel: covLabels[covariate] };
@@ -1699,16 +1698,11 @@
         const qList = RESEARCH_DATA.m2.questions;
         score = 0;
 
-        // Q1 (1 pt)
         if (answers[0] === qList[0].correct) score += 1;
-        // Q2 (1 pt)
         if (answers[1] === qList[1].correct) score += 1;
-        // Q3 (1 pt)
         if (answers[2] === qList[2].correct) score += 1;
-        // Q4 (2 pt)
         if (answers[3] === qList[3].correct) score += 2;
 
-        // Q5 (open, 2 pt): [31, 18, 9, 4]
         const parseNums = (str) => {
           const m = String(str).match(/-?\d+/g);
           return m ? m.map(Number) : [];
@@ -1719,42 +1713,35 @@
           score += 2;
         }
 
-        // Q6 (open, 2 pt): [15, 11, 13, 13]
         const ans6 = parseNums(answers[5]);
         if (ans6.length === 4 && ans6[0] === 15 && ans6[1] === 11 && ans6[2] === 13 && ans6[3] === 13) {
           score += 2;
         }
 
-        // Q7 (2 pt)
         if (answers[6] === qList[6].correct) score += 2;
-
-        // Q8 (3 pt)
         if (answers[7] === qList[7].correct) score += 3;
 
-        // Q9 (open, 3 pt): [4, 4, -6]
         const ans9 = parseNums(answers[8]);
         if (ans9.length === 3 && ans9[0] === 4 && ans9[1] === 4 && ans9[2] === -6) {
           score += 3;
         }
 
-        // Q10 (3 pt)
         if (answers[9] === qList[9].correct) score += 3;
 
         if (score <= 7) {
-          band = "Boshlang'ich / past ko'rsatkich";
-          explanation = "Mantiqiy va operativ tahlilda qiyinchilik yoki tashqi omillar (stress/muhit) ta'siri sezildi.";
+          band = "Boshlang'ich natija";
+          explanation = "Mantiqiy savollarda biroz shoshilish yoki tashqi charchoq ta'siri bo'lgan. Mashqlar orqali ko'rsatkichni tezda oshirish mumkin.";
         } else if (score <= 14) {
-          band = "Barqaror / o'rtacha ko'rsatkich";
-          explanation = "Asosiy mantiqiy qonuniyatlar va tanqidiy xulosalarni yaxshi anglash salohiyati.";
+          band = "Barqaror va yaxshi natija";
+          explanation = "Mantiqiy qonuniyatlar, hisoblash va diqqatni jamlash qobiliyati mustahkam shakllangan.";
         } else {
-          band = "Yuqori / chuqur tahliliy ko'rsatkich";
-          explanation = "Murakkab tizimli ketma-ketliklar, shartli deduksiya va operativ hisoblash qobiliyati yuqori darajada.";
+          band = "Yuqori tahliliy natija";
+          explanation = "Murakkab ketma-ketliklarni tez payqash, qoidalarni to'g'ri qo'llash va chuqur mantiqiy salohiyat yuqori darajada!";
         }
 
         AppState.modules.m2 = { score, band };
       }
       else if (key === 'm3') {
-        // A=4, B=3, C=2, D=1 (10-40)
         let counts = { A: 0, B: 0, C: 0, D: 0 };
         score = 0;
         answers.forEach(c => {
@@ -1764,7 +1751,6 @@
           else if (c === 3) { score += 1; counts.D++; }
         });
 
-        // Dominant style
         let maxLetter = 'A';
         let maxVal = -1;
         ['A', 'B', 'C', 'D'].forEach(l => {
@@ -1772,67 +1758,60 @@
         });
 
         const styleMap = {
-          A: "Analitik-moslashuvchan uslub (Dalillarga tayanish, noaniqlikda tahliliy barqarorlik)",
-          B: "Amaliy-barqaror uslub (Belgilangan tartib va amaliy natijaga yo'nalgan)",
-          C: "Dinamik / Tezkor-reaktiv uslub (Tez harakatlanish va improvizatsiyaga moyil)",
-          D: "Tashqi tayanchga muhtoj uslub (Qo'llab-quvvatlash va aniq yo'nalish talab etuvchi)"
+          A: "Vazmin va tahlilchi uslub: Harakatdan oldin puxta reja tuzadi, kutilmagan vaziyatda ham sovuqqonlikni saqlaydi.",
+          B: "Amaliyotchi uslub: Aniq tartib va amaliy natijaga qaraydi, tanish va aniq sharoitda juda samarali ishlaydi.",
+          C: "Tezkor va harakatchan uslub: Yangi vaziyatga darhol moslashadi, improvizatsiyani yoqtiradi.",
+          D: "Maslahatga tayanuvchi uslub: Murakkab paytlarda yaqinlarining yo'l-yo'rig'i va qo'llab-quvvatlashiga tayanadi."
         };
 
         if (score >= 31) band = "Yuqori barqarorlik";
-        else if (score >= 21) band = "O'rtacha / moslashuvchan";
-        else band = "Resurs talab etuvchi";
+        else if (score >= 21) band = "O'rtacha moslashuvchanlik";
+        else band = "Qo'llab-quvvatlashga ehtiyoj";
 
         explanation = styleMap[maxLetter];
         AppState.modules.m3 = { score, band, style: styleMap[maxLetter], dominant: maxLetter };
       }
       else if (key === 'm4') {
-        // Q1-7 discomfort index (7-28, A=1, B=2, C=3, D=4)
         let discomfort = 0;
         for (let i = 0; i < 7; i++) {
           discomfort += (answers[i] + 1);
         }
 
-        // Q8-9 sensitivity index (2-8)
         let sensitivity = (answers[7] + 1) + (answers[8] + 1);
 
-        // Q10 barrier
         const barrierMap = [
-          "Termal / havo omili (harorat va dimlik)",
-          "Akustik omil (shovqin va ovozlar)",
-          "Yorug'lik omili (xiralik yoki yaltirash)",
-          "Sovuq yoki yelvizak muhit"
+          "Issiq va dim havo",
+          "Ortiqcha shovqin va begona ovozlar",
+          "Xira yoki ko'zni qamashtiruvchi yorug'lik",
+          "Sovuq yoki yelvizak havo"
         ];
         const barrier = barrierMap[answers[9]];
 
         if (discomfort <= 11) {
-          band = "Qulay / Optimal mikroiqlim";
-          explanation = "Xona sharoiti kognitiv faoliyat uchun ideal. Tashqi muhit 2-modul natijalariga salbiy ta'sir ko'rsatmagan.";
+          band = "Qulay va ideal xona";
+          explanation = "Xona sharoiti juda qulay. Havo harorati va tinchlik aqliy faoliyatga ijobiy ta'sir qilmoqda.";
         } else if (discomfort <= 19) {
-          band = "O'rtacha og'ish";
-          explanation = "Muhitda yengil dimlik yoki shovqin bor. Subyektda yengil toliqish paydo bo'lishi mumkin.";
+          band = "O'rtacha noqulaylik";
+          explanation = "Xonada ozgina dimlik yoki shovqin bor. Bu bolaning biroz tezroq toliqishiga sabab bo'lishi mumkin.";
         } else {
-          band = "Kuchli mikroiqlim bosimi";
-          explanation = "Noqulay harorat yoki yetarli shamollatilmagan havo. Kognitiv ko'rsatkichlar muhit sababli pasaygan bo'lishi ehtimoli yuqori!";
+          band = "Noqulay muhit (havo dim / shovqin)";
+          explanation = "Xonaning dimligi yoki noqulay harorati dars qilishga xalaqit bermoqda. Xonani shamollatish tavsiya etiladi.";
         }
 
         AppState.modules.m4 = { score: discomfort, discomfort, band, sensitivity, barrier };
       }
 
-      // Record attempt
       if (!AppState.attempts[key]) AppState.attempts[key] = [];
       AppState.attempts[key].push(score);
 
-      // Reward XP & Gems
       AppState.xp += 25;
       AppState.gems += 5;
       persistState();
       updateUI();
 
-      // Audio & Confetti
       playChime('success');
       launchConfetti();
 
-      // Render Result Sheet
       renderResultSheet(key, score, band, explanation);
     }
 
@@ -1844,7 +1823,7 @@
       sheetContent.innerHTML = `
         <div class="celebration-wrap">
           <div style="font-size:13px; font-weight:800; color:var(--c-xp); text-transform:uppercase;">
-            рџЋ‰ +25 XP & +5 рџ’Ћ QO'LGA KIRITILDI!
+            🎉 +25 XP & +5 💎 QO'LGA KIRITILDI!
           </div>
 
           <div class="celeb-score" style="color:${mod.color};">
@@ -1856,19 +1835,19 @@
           </div>
 
           <div class="celeb-expl-card">
-            <div style="font-weight:700; color:#fff; margin-bottom:4px;">Ilmiy Xulosa:</div>
+            <div style="font-weight:700; color:#fff; margin-bottom:4px;">Tahlil va Tavsiya:</div>
             ${explanation}
           </div>
 
           <div style="display:flex; flex-direction:column; gap:8px;">
             <button class="btn-action-primary" onclick="openModuleTest(${mod.id})">
-              рџ”„ Modulni Qayta Topshirish
+              🔄 Modulni Qayta Topshirish
             </button>
             <button class="btn-action-secondary" onclick="closeTestSheet(); switchNav('profile');">
-              рџ“Љ Umumiy Xulosani Ko'rish
+              📊 Umumiy Xulosani Ko'rish
             </button>
             <button class="btn-action-secondary" onclick="closeTestSheet();">
-              рџЏ  Bosh Sahifaga Qaytish
+              🏠 Bosh Sahifaga Qaytish
             </button>
           </div>
         </div>
@@ -1876,17 +1855,15 @@
     }
 
     /* ==============================================================
-       MULTI-FACTOR SCIENTIFIC SYNTHESIS ENGINE
+       KO'P FAKTORLI TAHLIL VA FOYDALI TAVSIYALAR
        ============================================================== */
     function updateUI() {
-      // User & Streak
       document.getElementById('user-name-disp').textContent = AppState.user;
       document.getElementById('streak-count').textContent = AppState.streak;
       document.getElementById('gem-count').textContent = AppState.gems;
       document.getElementById('metric-total-xp').textContent = AppState.xp;
       document.getElementById('league-user-xp').textContent = AppState.xp + " XP";
 
-      // Count completed
       let doneCount = 0;
       ['m1', 'm2', 'm3', 'm4'].forEach(k => {
         if (AppState.modules[k]) doneCount++;
@@ -1901,29 +1878,27 @@
       const offset = 251.2 - (251.2 * (pct / 100));
       document.getElementById('gauge-circle').style.strokeDashoffset = offset;
 
-      // Update Home Cards
       if (AppState.modules.m1) {
         document.getElementById('home-score-m1').textContent = AppState.modules.m1.score;
         document.getElementById('home-band-m1').textContent = AppState.modules.m1.band;
-        document.getElementById('list-status-m1').textContent = `Natija: ${AppState.modules.m1.score}/36 вЂў Qayta topshirish в†’`;
+        document.getElementById('list-status-m1').textContent = `Natija: ${AppState.modules.m1.score}/36 • Qayta topshirish →`;
       }
       if (AppState.modules.m2) {
         document.getElementById('home-score-m2').textContent = AppState.modules.m2.score;
         document.getElementById('home-band-m2').textContent = AppState.modules.m2.band;
-        document.getElementById('list-status-m2').textContent = `Natija: ${AppState.modules.m2.score}/20 вЂў Qayta topshirish в†’`;
+        document.getElementById('list-status-m2').textContent = `Natija: ${AppState.modules.m2.score}/20 • Qayta topshirish →`;
       }
       if (AppState.modules.m3) {
         document.getElementById('home-score-m3').textContent = AppState.modules.m3.score;
         document.getElementById('home-band-m3').textContent = AppState.modules.m3.band;
-        document.getElementById('list-status-m3').textContent = `Natija: ${AppState.modules.m3.score}/40 вЂў Qayta topshirish в†’`;
+        document.getElementById('list-status-m3').textContent = `Natija: ${AppState.modules.m3.score}/40 • Qayta topshirish →`;
       }
       if (AppState.modules.m4) {
         document.getElementById('home-score-m4').textContent = AppState.modules.m4.score;
         document.getElementById('home-band-m4').textContent = AppState.modules.m4.band;
-        document.getElementById('list-status-m4').textContent = `Natija: ${AppState.modules.m4.score}/28 вЂў Qayta topshirish в†’`;
+        document.getElementById('list-status-m4').textContent = `Natija: ${AppState.modules.m4.score}/28 • Qayta topshirish →`;
       }
 
-      // Update Profile Report Matrix
       const m1 = AppState.modules.m1;
       const m2 = AppState.modules.m2;
       const m3 = AppState.modules.m3;
@@ -1932,7 +1907,7 @@
       if (m1) {
         document.getElementById('rep-pill-m1').textContent = `${m1.score} / 36`;
         document.getElementById('rep-band-m1').textContent = m1.band;
-        document.getElementById('rep-covariate-txt').textContent = `Kovariat: ${m1.covLabel || m1.covariate}`;
+        document.getElementById('rep-covariate-txt').textContent = `Holat: ${m1.covLabel}`;
       }
       if (m2) {
         document.getElementById('rep-pill-m2').textContent = `${m2.score} / 20`;
@@ -1941,15 +1916,14 @@
       if (m3) {
         document.getElementById('rep-pill-m3').textContent = `${m3.score} / 40`;
         document.getElementById('rep-band-m3').textContent = m3.band;
-        document.getElementById('rep-style-txt').textContent = `Profil: ${m3.dominant}-variant ustun`;
+        document.getElementById('rep-style-txt').textContent = `Uslub: ${m3.dominant}-tur ustun`;
       }
       if (m4) {
         document.getElementById('rep-pill-m4').textContent = `${m4.score} / 28`;
         document.getElementById('rep-band-m4').textContent = m4.band;
-        document.getElementById('rep-barrier-txt').textContent = `Asosiy to'siq: ${m4.barrier}`;
+        document.getElementById('rep-barrier-txt').textContent = `Asosiy xalaqit: ${m4.barrier}`;
       }
 
-      // Multi-factor analytical synthesis
       generateSynthesisReport(m1, m2, m3, m4);
     }
 
@@ -1958,34 +1932,34 @@
       if (!el) return;
 
       if (!m1 || !m2 || !m3 || !m4) {
-        el.innerHTML = `Hozircha 4 ta moduldan <b>${(m1?1:0)+(m2?1:0)+(m3?1:0)+(m4?1:0)} tasi</b> topshirildi. To'liq ilmiy korrelyatsiya va gipotezani ko'rish uchun barcha modullarni bajaring.`;
+        el.innerHTML = `Hozircha 4 ta moduldan <b>${(m1?1:0)+(m2?1:0)+(m3?1:0)+(m4?1:0)} tasi</b> topshirildi. To'liq tahlil va tavsiyalarni ko'rish uchun barcha 4 ta modulni topshiring.`;
         return;
       }
 
       let findings = [];
 
-      // M2 vs M4 (Microclimate effect on cognition)
+      // M2 vs M4
       if (m2.score < 15 && m4.discomfort >= 18) {
-        findings.push(`вљ пёЏ <b>Mikroiqlim ta'siri:</b> 2-modul (kognitiv) natijasi ${m2.score}/20 ball bo'lib, unga xonadagi yuqori noqulaylik (${m4.discomfort}/28 ball) va ${m4.barrier} salbiy ta'sir ko'rsatgan bo'lishi ehtimoli juda yuqori.`);
+        findings.push(`⚠️ <b>Xona muhiti ta'siri:</b> Mantiqiy test natijasi ${m2.score}/20 ball bo'ldi. Bunga intellektual salohiyat emas, balki xonadagi noqulaylik (${m4.barrier}) sabab bo'lgan bo'lishi mumkin. Xonani shamollatib, qayta urinib ko'rish tavsiya etiladi.`);
       } else if (m2.score >= 15 && m4.discomfort <= 12) {
-        findings.push(`вњЁ <b>Optimal sharoit:</b> Qulay auditoriya mikroiqlimi (${m4.discomfort}/28 ball) yuqori kognitiv samaradorlikka (${m2.score}/20 ball) ijobiy zamin yaratgan.`);
+        findings.push(`✨ <b>Qulay muhit samarasi:</b> Xonadagi toza havo va qulay sharoit mantiqiy savollarni a'lo darajada (${m2.score}/20 ball) yechishga yordam berdi.`);
       }
 
-      // M2 vs M1 (Stress / fatigue effect)
+      // M2 vs M1
       if (m1.score >= 24 && m2.score < 15) {
-        findings.push(`рџ§  <b>Psixologik omil:</b> Yuqori charchoq/stress darajasi (${m1.score}/36 ball) diqqat barqarorligini susaytirib, murakkab mantiqiy masalalarda xatolik ko'payishiga sabab bo'lgan bo'lishi mumkin.`);
+        findings.push(`🧠 <b>Charchoq va uyqu omili:</b> Yuqori charchoq (${m1.score}/36 ball) diqqatni jamlashga xalaqit qilgan bo'lishi mumkin. Yetarlicha dam olish mantiqiy natijani yanada oshiradi.`);
       } else if (m1.score <= 16) {
-        findings.push(`рџЊї <b>Tetik psixologik holat:</b> Yaxshi uyqu va past xavotir (${m1.score}/36 ball) aqliy faoliyatning barqaror kechishini ta'minlagan.`);
+        findings.push(`🌿 <b>Yaxshi dam olingan:</b> Tiniq uyqu va past xavotir aqliy faoliyatning bir maromda kechishini ta'minlagan.`);
       }
 
-      // M3 Decision Style
-      findings.push(`рџЋЇ <b>Qaror qabul qilish uslubi:</b> ${m3.style} (${m3.score}/40 ball).`);
+      // M3 Style
+      findings.push(`🎯 <b>Qaror qabul qilish uslubi:</b> ${m3.style}`);
 
-      el.innerHTML = findings.join('<br><br>') + `<br><br><small style="color:var(--text-dim);">Eslatma: Ushbu xulosa pedagogik-psixologik tadqiqot uchun kognitiv va ergonomik omillar korrelyatsiyasini ifodalaydi va tibbiy tashxis hisoblanmaydi.</small>`;
+      el.innerHTML = findings.join('<br><br>') + `<br><br><small style="color:var(--text-dim);">Eslatma: Ushbu xulosa bolaning o'ziga xos tomonlarini tushunish va unga eng qulay o'quv sharoitini yaratish uchun tavsiyaviy hisoblanadi.</small>`;
     }
 
     function resetAllTestData() {
-      if (confirm("Haqiqatan ham barcha test natijalarini tozalab, qayta boshlamoqchimisiz?")) {
+      if (confirm("Haqiqatan ham barcha test natijalarini tozalab, qaytadan boshlamoqchimisiz?")) {
         AppState.modules = { m1: null, m2: null, m3: null, m4: null };
         AppState.attempts = { m1: [], m2: [], m3: [], m4: [] };
         persistState();
@@ -2040,9 +2014,9 @@
 
     function runCamCheck() {
       const res = document.getElementById('cam-result-txt');
-      res.textContent = "10 soniyalik sensor tahlil o'tkazilmoqda...";
+      res.textContent = "10 soniyalik kuzatuv o'tkazilmoqda...";
       setTimeout(() => {
-        res.innerHTML = "вњ… <b>Natija:</b> Nigoh konsentratsiyasi yuqori (89%), ko'z toliqishi belgilari sezilmadi. Aqliy faoliyat uchun optimal holat.";
+        res.innerHTML = "✅ <b>Natija:</b> Diqqat jamlangan (89%), ko'z toliqishi belgilari sezilmadi. Dars qilish uchun qulay holat.";
         AppState.xp += 15;
         persistState();
         updateUI();
@@ -2060,22 +2034,22 @@
     }
 
     function showStreakInfo() {
-      alert(`рџ”Ґ ${AppState.streak} Kunlik Zanjir!\n\nHar kuni kamida bitta modulni topshirib tursangiz, zanjiringiz uzilmaydi!`);
+      alert(`🔥 ${AppState.streak} Kunlik Zanjir!\n\nHar kuni kamida bitta modul topshirib tursangiz, mashqlar zanjiri uzilmaydi!`);
     }
 
     function showGemInfo() {
-      alert(`рџ’Ћ Sizda ${AppState.gems} ta kristall mavjud!\n\nModullarni a'lo bahoga yakunlash orqali yangi kristallar to'plang.`);
+      alert(`💎 Sizda ${AppState.gems} ta kristall bor!\n\nModullarni yaxshi bahoga yakunlash orqali yangi kristallar to'plang.`);
     }
 
     function showHeartInfo() {
-      alert(`вќ¤пёЏ Jonlar: 5/5 to'liq!\n\nBarcha testlarni xohlagancha bepul qayta topshirishingiz mumkin.`);
+      alert(`❤️ Jonlar: 5/5 to'liq!\n\nBarcha testlarni xohlagancha bepul qayta topshirishingiz mumkin.`);
     }
 
     const MASCOT_QUOTES = [
-      "Miya xuddi mushakka o'xshaydi: qancha ko'p mashq qilsang, shuncha kuchayadi! рџ§ ",
-      "Bugun 4 ta ilmiy modul orqali o'z profilingni to'liq shakllantir! вљЎ",
-      "Kognitiv moslashuvchanlik вЂ” zamonaviy dunyoning eng muhim qobiliyatidir! рџЋЇ",
-      "Auditoriya havosi dim bo'lsa, xonani shamollatishni unutmang! рџЊЎпёЏ"
+      "Miya xuddi mushakka o'xshaydi: qancha ko'p mashq qilsang, shuncha kuchayadi! 🧠",
+      "Bugun 4 ta modulni topshirib, o'z qobiliyatlaringni to'liq bilib ol! ⚡",
+      "Moslashuvchanlik va xotirjamlik har qanday qiyin vaziyatda yordam beradi! 🎯",
+      "Xona havosi dim bo'lsa, derazani ochib shamollatishni unutmang! 🌡️"
     ];
 
     function pokeMascot() {
