@@ -3,6 +3,7 @@ window.App = {
   currentRole: 'participant', // 'participant' | 'analyst' | 'admin'
   currentView: 'home', // 'home' | 'assessment' | 'profile' | 'results' | 'history' | 'analystOverview' | 'adminOverview'
   lang: 'uz',
+  theme: 'light', // 'light' | 'dark'
   user: null,
 
   // Assessment Engine State
@@ -22,6 +23,8 @@ window.App = {
 
   init: function() {
     this.lang = CognitiveStore.getLanguage();
+    this.theme = CognitiveStore.getTheme();
+    this.applyTheme(this.theme);
     this.user = CognitiveStore.getCurrentUser();
     this.currentRole = this.user ? this.user.role : 'participant';
     this.updateLanguageHeader();
@@ -29,6 +32,35 @@ window.App = {
     this.updateAuthNav();
     this.navigateHome();
     lucide.createIcons();
+  },
+
+  // ================= THEME CONTROLS (LIGHT & DARK) =================
+  toggleTheme: function() {
+    const newTheme = this.theme === 'dark' ? 'light' : 'dark';
+    this.theme = newTheme;
+    CognitiveStore.setTheme(newTheme);
+    this.applyTheme(newTheme);
+    this.showToast('info', newTheme === 'dark' ? 'Tungi rejim yoqildi (Dark mode)' : 'Kunduzgi rejim yoqildi (Light mode)');
+    this.renderCurrentView();
+  },
+
+  applyTheme: function(theme) {
+    const html = document.documentElement;
+    const sunIcon = document.getElementById('themeIconSun');
+    const moonIcon = document.getElementById('themeIconMoon');
+    const btn = document.getElementById('themeToggleBtn');
+
+    if (theme === 'dark') {
+      html.classList.add('dark');
+      if (sunIcon) sunIcon.classList.add('hidden');
+      if (moonIcon) moonIcon.classList.remove('hidden');
+      if (btn) btn.setAttribute('title', 'Kunduzgi rejim / Light mode');
+    } else {
+      html.classList.remove('dark');
+      if (sunIcon) sunIcon.classList.remove('hidden');
+      if (moonIcon) moonIcon.classList.add('hidden');
+      if (btn) btn.setAttribute('title', 'Tungi rejim / Dark mode');
+    }
   },
 
   // ================= LANGUAGE CONTROLS =================
@@ -1007,6 +1039,11 @@ window.App = {
   initRadarChart: function(canvasId, dimensions) {
     const ctx = document.getElementById(canvasId);
     if (!ctx) return;
+    const isDark = this.theme === 'dark';
+    const gridColor = isDark ? 'rgba(71, 85, 105, 0.4)' : 'rgba(226, 232, 240, 0.8)';
+    const textColor = isDark ? '#F1F3F7' : '#1E293B';
+    const legendColor = isDark ? '#A0A8B8' : '#64748B';
+
     new Chart(ctx, {
       type: 'radar',
       data: {
@@ -1028,7 +1065,7 @@ window.App = {
             dimensions.decisionStability,
             dimensions.environmentalComfort
           ],
-          backgroundColor: 'rgba(109, 93, 251, 0.2)',
+          backgroundColor: isDark ? 'rgba(109, 93, 251, 0.35)' : 'rgba(109, 93, 251, 0.2)',
           borderColor: 'rgba(109, 93, 251, 1)',
           pointBackgroundColor: 'rgba(109, 93, 251, 1)',
           pointRadius: 4,
@@ -1036,8 +1073,8 @@ window.App = {
         }, {
           label: 'Populyatsiya Normasi (Mean)',
           data: [70, 68, 72, 70, 68, 70],
-          backgroundColor: 'rgba(148, 163, 184, 0.08)',
-          borderColor: 'rgba(148, 163, 184, 0.7)',
+          backgroundColor: isDark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(148, 163, 184, 0.08)',
+          borderColor: isDark ? 'rgba(148, 163, 184, 0.9)' : 'rgba(148, 163, 184, 0.7)',
           borderDash: [4, 4],
           pointRadius: 2,
           borderWidth: 1.5
@@ -1050,18 +1087,24 @@ window.App = {
           r: {
             suggestedMin: 30,
             suggestedMax: 100,
-            grid: { color: 'rgba(226, 232, 240, 0.8)' },
+            grid: { color: gridColor },
+            angleLines: { color: gridColor },
+            pointLabels: { color: textColor, font: { size: 10, weight: '600' } },
             ticks: { display: false }
           }
         },
         plugins: {
-          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+          legend: { position: 'bottom', labels: { boxWidth: 12, color: legendColor, font: { size: 10 } } }
         }
       }
     });
   },
 
   initAnalystCharts: function(selectedSession) {
+    const isDark = this.theme === 'dark';
+    const gridColor = isDark ? 'rgba(71, 85, 105, 0.35)' : 'rgba(226, 232, 240, 0.6)';
+    const textColor = isDark ? '#A0A8B8' : '#64748B';
+
     const c1 = document.getElementById('analystCohortChart');
     if (c1) {
       new Chart(c1, {
@@ -1071,7 +1114,7 @@ window.App = {
           datasets: [{
             label: 'Ishtirokchilar soni',
             data: [4, 12, 38, 28, 14],
-            backgroundColor: 'rgba(99, 102, 241, 0.8)',
+            backgroundColor: isDark ? 'rgba(129, 140, 248, 0.85)' : 'rgba(99, 102, 241, 0.8)',
             borderRadius: 6
           }]
         },
@@ -1080,8 +1123,8 @@ window.App = {
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            y: { grid: { color: 'rgba(226, 232, 240, 0.6)' }, ticks: { font: { size: 10 } } },
-            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+            y: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { color: textColor, font: { size: 10 } } }
           }
         }
       });
@@ -1104,7 +1147,7 @@ window.App = {
               selectedSession.dimensions.environmentalComfort
             ],
             borderColor: 'rgba(109, 93, 251, 1)',
-            backgroundColor: 'rgba(109, 93, 251, 0.1)',
+            backgroundColor: isDark ? 'rgba(109, 93, 251, 0.2)' : 'rgba(109, 93, 251, 0.1)',
             fill: true,
             tension: 0.3,
             borderWidth: 2,
@@ -1112,10 +1155,25 @@ window.App = {
           }, {
             label: 'Kohorta Normasi',
             data: [72, 70, 71, 70, 68, 72],
-            borderColor: 'rgba(16, 185, 129, 0.8)',
+            borderColor: isDark ? 'rgba(52, 211, 153, 0.9)' : 'rgba(16, 185, 129, 0.8)',
             borderDash: [5, 5],
             fill: false,
             borderWidth: 1.5,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: textColor, font: { size: 10 } } } },
+          scales: {
+            y: { suggestedMin: 40, suggestedMax: 100, grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { color: textColor, font: { size: 10 } } }
+          }
+        }
+      });
+    }
+  },
             pointRadius: 3
           }]
         },

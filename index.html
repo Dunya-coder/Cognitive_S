@@ -51,30 +51,130 @@
   </script>
 
   <style>
+    :root {
+      --bg-main: #FAFAFF;
+      --bg-card: #FFFFFF;
+      --bg-surface: #F5F7FA;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border-color: rgba(226, 232, 240, 0.8);
+      --glass-nav: rgba(255, 255, 255, 0.92);
+    }
+    html.dark {
+      --bg-main: #12141A;
+      --bg-card: #1E222D;
+      --bg-surface: #252A36;
+      --text-main: #F1F3F7;
+      --text-muted: #A0A8B8;
+      --border-color: #303644;
+      --glass-nav: rgba(25, 28, 36, 0.94);
+    }
+    html.dark body {
+      background-color: var(--bg-main) !important;
+      color: var(--text-main) !important;
+    }
+    html.dark .glass-card {
+      background-color: var(--bg-card) !important;
+      border-color: var(--border-color) !important;
+      color: var(--text-main) !important;
+    }
+    html.dark .glass-nav {
+      background-color: var(--glass-nav) !important;
+      border-color: var(--border-color) !important;
+    }
+    html.dark footer {
+      background-color: #191C24 !important;
+      border-color: #303644 !important;
+      color: #A0A8B8 !important;
+    }
+    html.dark footer .text-slate-800 {
+      color: #F1F3F7 !important;
+    }
+    html.dark .text-slate-900 {
+      color: #F1F3F7 !important;
+    }
+    html.dark .text-slate-800 {
+      color: #E2E8F0 !important;
+    }
+    html.dark .text-slate-700 {
+      color: #CBD5E1 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #94A3B8 !important;
+    }
+    html.dark .text-slate-500 {
+      color: #94A3B8 !important;
+    }
+    html.dark .bg-white {
+      background-color: #1E222D !important;
+    }
+    html.dark .bg-slate-50 {
+      background-color: #191C24 !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #252A36 !important;
+      color: #CBD5E1 !important;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-300 {
+      border-color: #303644 !important;
+    }
+    html.dark input,
+    html.dark select,
+    html.dark textarea {
+      background-color: #191C24 !important;
+      color: #F1F3F7 !important;
+      border-color: #303644 !important;
+    }
+    html.dark input::placeholder {
+      color: #64748B !important;
+    }
+    html.dark #langDropdownMenu {
+      background-color: #1E222D !important;
+      border-color: #303644 !important;
+    }
+    html.dark #langDropdownMenu button {
+      color: #E2E8F0 !important;
+    }
+    html.dark #langDropdownMenu button:hover {
+      background-color: #252A36 !important;
+    }
+    html.dark #authModal .bg-white {
+      background-color: #1E222D !important;
+      border-color: #303644 !important;
+    }
+    html.dark #authModal .bg-slate-50\/50 {
+      background-color: #191C24 !important;
+    }
     body {
-      background-color: #FAFAFF;
-      color: #1E293B;
+      background-color: var(--bg-main);
+      color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--glass-nav);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      border-bottom: 1px solid var(--border-color);
     }
     .glass-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      box-shadow: 0 4px 20px -2px rgba(109, 93, 251, 0.04);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
     .card-hover:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px -3px rgba(109, 93, 251, 0.08);
+      box-shadow: 0 10px 25px -3px rgba(109, 93, 251, 0.12);
       transition: all 0.2s ease-in-out;
     }
     /* Subtle custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    html.dark ::-webkit-scrollbar-thumb { background: #475569; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-violet selection:text-white">
@@ -99,8 +199,18 @@
         <!-- Rendered dynamically -->
       </div>
 
-      <!-- Right Action Controls (Language Selector, Role Switcher & Auth) -->
-      <div class="flex items-center space-x-3">
+      <!-- Right Action Controls (Theme Switcher, Language Selector, Role Switcher & Auth) -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+
+        <!-- Theme Mode Switcher Toggle (Light & Dark Mode) -->
+        <button id="themeToggleBtn" onclick="App.toggleTheme()" class="relative p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-violet/20" title="Mavzuni almashtirish / Toggle Theme" aria-label="Toggle theme">
+          <span id="themeIconSun" class="block dark:hidden">
+            <i data-lucide="sun" class="w-4 h-4 text-amber-500"></i>
+          </span>
+          <span id="themeIconMoon" class="hidden dark:block">
+            <i data-lucide="moon" class="w-4 h-4 text-indigo-400"></i>
+          </span>
+        </button>
         
         <!-- Language Switcher Dropdown (Globe Icon as specified) -->
         <div class="relative">

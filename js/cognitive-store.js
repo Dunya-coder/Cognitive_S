@@ -3,6 +3,7 @@
   const STORAGE_KEYS = {
     USER: 'cognitive_user_session',
     LANG: 'cognitive_language',
+    THEME: 'cognitive_theme',
     SESSIONS: 'cognitive_assessment_sessions',
     USERS_LIST: 'cognitive_registered_users',
     ADMIN_TESTS: 'cognitive_custom_tests'
@@ -115,6 +116,12 @@
     },
     setLanguage: function(lang) {
       localStorage.setItem(STORAGE_KEYS.LANG, lang);
+    },
+    getTheme: function() {
+      return localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+    },
+    setTheme: function(theme) {
+      localStorage.setItem(STORAGE_KEYS.THEME, theme);
     },
     getCurrentUser: function() {
       const data = localStorage.getItem(STORAGE_KEYS.USER);
