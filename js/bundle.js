@@ -1030,7 +1030,8 @@ window.calculateCognitiveAssessmentScores = function(answers) {
     timestamp: new Date().toISOString()
   };
 };
-  
+
+;
 // COGNITIVE PLATFORM - LOCAL STORAGE PERSISTENCE & MULTI-ROLE DATA STORE
 (function() {
   const STORAGE_KEYS = {
@@ -1158,8 +1159,8 @@ window.calculateCognitiveAssessmentScores = function(answers) {
     },
     getCurrentUser: function() {
       const data = localStorage.getItem(STORAGE_KEYS.USER);
-      if (!data) return DEFAULT_USERS[0]; // Default to student demo
-      try { return JSON.parse(data); } catch(e) { return DEFAULT_USERS[0]; }
+      if (!data) return null; // Guest: nobody is signed in yet
+      try { return JSON.parse(data); } catch(e) { return null; }
     },
     setCurrentUser: function(user) {
       localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
@@ -1201,7 +1202,8 @@ window.calculateCognitiveAssessmentScores = function(answers) {
     }
   };
 })();
-  
+
+;
 // MASTER APPLICATION CONTROLLER & 3-ROLE VIEW ENGINE
 window.App = {
   currentRole: 'participant', // 'participant' | 'analyst' | 'admin'
@@ -1305,6 +1307,7 @@ window.App = {
 
   // ================= ROLE & ACCESS CONTROLS (RBAC) =================
   switchRole: function(role) {
+    if (!this.user) { this.openAuthModal('login'); return; }
     this.currentRole = role;
     if (this.user) {
       this.user.role = role;
@@ -1335,7 +1338,7 @@ window.App = {
         analyst: '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 flex items-center space-x-1"><i data-lucide="activity" class="w-3.5 h-3.5 mr-1"></i>Mutaxassis Paneli</span>',
         admin: '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 flex items-center space-x-1"><i data-lucide="shield-alert" class="w-3.5 h-3.5 mr-1"></i>Administrator Paneli</span>'
       };
-      badge.innerHTML = roleBadges[this.currentRole] || '';
+      badge.innerHTML = this.user ? (roleBadges[this.currentRole] || '') : '';
       if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
     }
   },
@@ -1384,7 +1387,8 @@ window.App = {
     const root = document.getElementById('appRoot');
     if (!root) return;
 
-    if (this.currentView === 'home') this.renderStudentHome(root);
+    if (!this.user) this.renderGuestLanding(root);
+    else if (this.currentView === 'home') this.renderStudentHome(root);
     else if (this.currentView === 'assessment') this.renderAssessmentEngine(root);
     else if (this.currentView === 'results') this.renderResultsPage(root);
     else if (this.currentView === 'profile') this.renderStudentProfile(root);
@@ -1393,6 +1397,25 @@ window.App = {
     else if (this.currentView === 'adminOverview') this.renderAdminDashboard(root);
 
     if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
+  },
+
+  // ================= VIEW: GUEST LANDING (before sign-in) =================
+  renderGuestLanding: function(container) {
+    container.innerHTML = `
+      <div class="max-w-3xl mx-auto py-12 text-center space-y-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-violet to-brand-indigo text-white mx-auto flex items-center justify-center shadow-lg">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">COGNITIVE platformasiga xush kelibsiz</h1>
+        <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+          Kognitiv qobiliyatlar, psixologik tayyorgarlik, qaror qabul qilish uslubi va atrof-muhit ta'sirini baholovchi 4 modulli, 40 savollik platforma. Davom etish uchun tizimga kiring yoki ro‘yxatdan o‘ting.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="App.openAuthModal('login')" class="px-6 py-3 bg-brand-violet hover:bg-brand-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-brand-violet/25 transition">Kirish</button>
+          <button onclick="App.openAuthModal('register')" class="px-6 py-3 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold rounded-2xl shadow-sm transition">Ro‘yxatdan o‘tish</button>
+        </div>
+      </div>
+    `;
   },
 
   // ================= VIEW: STUDENT HOME (PREMIUM UX) =================
@@ -1525,6 +1548,7 @@ window.App = {
 
   // ================= VIEW: 4-MODULE 40-QUESTION TEST RUNNER =================
   startAssessmentFlow: function(targetModuleIdx = 0) {
+    if (!this.user) { this.openAuthModal('login'); return; }
     this.testSession = {
       active: true,
       currentModuleIdx: targetModuleIdx,

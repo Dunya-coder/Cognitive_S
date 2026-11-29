@@ -125,8 +125,8 @@
     },
     getCurrentUser: function() {
       const data = localStorage.getItem(STORAGE_KEYS.USER);
-      if (!data) return DEFAULT_USERS[0]; // Default to student demo
-      try { return JSON.parse(data); } catch(e) { return DEFAULT_USERS[0]; }
+      if (!data) return null; // Guest: nobody is signed in yet
+      try { return JSON.parse(data); } catch(e) { return null; }
     },
     setCurrentUser: function(user) {
       localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
