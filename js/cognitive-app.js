@@ -31,7 +31,7 @@ window.App = {
     this.updateRoleHeader();
     this.updateAuthNav();
     this.navigateHome();
-    lucide.createIcons();
+    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
   },
 
   // ================= THEME CONTROLS (LIGHT & DARK) =================
@@ -132,7 +132,7 @@ window.App = {
         admin: '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 flex items-center space-x-1"><i data-lucide="shield-alert" class="w-3.5 h-3.5 mr-1"></i>Administrator Paneli</span>'
       };
       badge.innerHTML = roleBadges[this.currentRole] || '';
-      lucide.createIcons();
+      if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
     }
   },
 
@@ -162,7 +162,7 @@ window.App = {
         </button>
       `;
     }
-    lucide.createIcons();
+    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
   },
 
   navigateHome: function() {
@@ -188,7 +188,7 @@ window.App = {
     else if (this.currentView === 'analystOverview') this.renderAnalystDashboard(root);
     else if (this.currentView === 'adminOverview') this.renderAdminDashboard(root);
 
-    lucide.createIcons();
+    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
   },
 
   // ================= VIEW: STUDENT HOME (PREMIUM UX) =================
@@ -931,7 +931,7 @@ window.App = {
     const out = document.getElementById('aiAssistantOutput');
     if (!out) return;
     out.innerHTML = `<div class="flex items-center text-indigo-600 py-4"><i data-lucide="loader-2" class="w-5 h-5 mr-2 animate-spin"></i> Neyropsixologik model asosida 4 ta modul kesishmasi sintezlanmoqda...</div>`;
-    lucide.createIcons();
+    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
 
     setTimeout(() => {
       const sess = CognitiveStore.getSessions().find(s => s.sessionId === sessionId) || CognitiveStore.getSessions()[0];
@@ -1035,16 +1035,22 @@ window.App = {
     `;
   },
 
+  // Chart instances registry
+  chartInstances: {},
+
   // ================= CHARTS INITIALIZERS =================
   initRadarChart: function(canvasId, dimensions) {
     const ctx = document.getElementById(canvasId);
     if (!ctx) return;
+    if (this.chartInstances[canvasId]) {
+      try { this.chartInstances[canvasId].destroy(); } catch(e){}
+    }
     const isDark = this.theme === 'dark';
     const gridColor = isDark ? 'rgba(71, 85, 105, 0.4)' : 'rgba(226, 232, 240, 0.8)';
     const textColor = isDark ? '#F1F3F7' : '#1E293B';
     const legendColor = isDark ? '#A0A8B8' : '#64748B';
 
-    new Chart(ctx, {
+    this.chartInstances[canvasId] = new Chart(ctx, {
       type: 'radar',
       data: {
         labels: [
@@ -1107,7 +1113,10 @@ window.App = {
 
     const c1 = document.getElementById('analystCohortChart');
     if (c1) {
-      new Chart(c1, {
+      if (this.chartInstances['analystCohortChart']) {
+        try { this.chartInstances['analystCohortChart'].destroy(); } catch(e){}
+      }
+      this.chartInstances['analystCohortChart'] = new Chart(c1, {
         type: 'bar',
         data: {
           labels: ['< 8 ball', '8 - 11 ball', '12 - 14 ball', '15 - 17 ball', '18 - 20 ball'],
@@ -1132,7 +1141,10 @@ window.App = {
 
     const c2 = document.getElementById('analystComparativeChart');
     if (c2) {
-      new Chart(c2, {
+      if (this.chartInstances['analystComparativeChart']) {
+        try { this.chartInstances['analystComparativeChart'].destroy(); } catch(e){}
+      }
+      this.chartInstances['analystComparativeChart'] = new Chart(c2, {
         type: 'line',
         data: {
           labels: ['Mantiq', 'Xotira', 'Diqqat', 'Moslashuv', 'Barqarorlik', 'Muhit'],
@@ -1195,7 +1207,7 @@ window.App = {
     const modal = document.getElementById('authModal');
     if (modal) modal.classList.remove('hidden');
     this.switchAuthTab(tab);
-    lucide.createIcons();
+    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
   },
 
   closeAuthModal: function() {
@@ -1220,7 +1232,7 @@ window.App = {
       tabR.className = "flex-1 py-3 text-xs font-bold text-brand-violet border-b-2 border-brand-violet focus:outline-none transition";
       tabL.className = "flex-1 py-3 text-xs font-semibold text-slate-500 hover:text-slate-700 focus:outline-none transition";
     }
-    lucide.createIcons();
+    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
   },
 
   togglePassword: function(id) {
@@ -1339,7 +1351,7 @@ window.App = {
     }
 
     msg.textContent = message;
-    lucide.createIcons();
+    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
 
     toast.classList.remove('translate-y-20', 'opacity-0');
     toast.classList.add('translate-y-0', 'opacity-100');
@@ -1351,6 +1363,8 @@ window.App = {
   }
 };
 
-window.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', () => { App.init(); });
+} else {
   App.init();
-});
+}
