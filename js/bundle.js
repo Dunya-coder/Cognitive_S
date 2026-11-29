@@ -2390,21 +2390,6 @@ window.App = {
       });
     }
   },
-            pointRadius: 3
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } },
-          scales: {
-            y: { suggestedMin: 40, suggestedMax: 100, grid: { color: 'rgba(226, 232, 240, 0.6)' }, ticks: { font: { size: 10 } } },
-            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
-          }
-        }
-      });
-    }
-  },
 
   // ================= AUTH MODAL & FORM HANDLERS =================
   openAuthModal: function(tab = 'login') {
