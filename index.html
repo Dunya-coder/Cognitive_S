@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>COGNITIVE — AI-Powered Cognitive Assessment & Clinical Analytics Platform</title>
-  
-  <!-- Modern Font & Tailwind CSS -->
+  <title>COGNITIVE — Cognitive Assessment Platform</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Apply saved theme before first paint (prevents flash) -->
+  <script>
+    try { if (localStorage.getItem('cognitive_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Lucide Icons & Chart.js with CDN fallbacks -->
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
 
-  <!-- Tailored Palette matching Section 4 UX specs -->
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -23,22 +24,9 @@
         extend: {
           colors: {
             brand: {
-              lavender: '#EDE9FE',
-              violet: '#6D5DFB',
-              indigo: '#312E81',
-              softblue: '#E0F2FE',
-              cyan: '#38BDF8',
-              mint: '#D1FAE5',
-              green: '#16A34A',
-              bgwarm: '#FAFAFF',
-              textmain: '#1E293B',
-              50: '#f5f3ff',
-              100: '#ede9fe',
-              500: '#6d5dfb',
-              600: '#5b47fb',
-              700: '#4c35e6',
-              800: '#3c27b9',
-              900: '#312e81'
+              lavender: '#EDE9FE', violet: '#6D5DFB', indigo: '#312E81', softblue: '#E0F2FE',
+              cyan: '#38BDF8', mint: '#D1FAE5', green: '#16A34A', bgwarm: '#FAFAFF', textmain: '#1E293B',
+              50: '#f5f3ff', 100: '#ede9fe', 500: '#6d5dfb', 600: '#5b47fb', 700: '#4c35e6', 800: '#3c27b9', 900: '#312e81'
             }
           },
           fontFamily: {
@@ -59,6 +47,8 @@
       --text-muted: #64748B;
       --border-color: rgba(226, 232, 240, 0.8);
       --glass-nav: rgba(255, 255, 255, 0.92);
+      --grad-a: #FFFFFF;
+      --grad-b: #EDE9FE;
     }
     html.dark {
       --bg-main: #12141A;
@@ -68,84 +58,8 @@
       --text-muted: #A0A8B8;
       --border-color: #303644;
       --glass-nav: rgba(25, 28, 36, 0.94);
-    }
-    html.dark body {
-      background-color: var(--bg-main) !important;
-      color: var(--text-main) !important;
-    }
-    html.dark .glass-card {
-      background-color: var(--bg-card) !important;
-      border-color: var(--border-color) !important;
-      color: var(--text-main) !important;
-    }
-    html.dark .glass-nav {
-      background-color: var(--glass-nav) !important;
-      border-color: var(--border-color) !important;
-    }
-    html.dark footer {
-      background-color: #191C24 !important;
-      border-color: #303644 !important;
-      color: #A0A8B8 !important;
-    }
-    html.dark footer .text-slate-800 {
-      color: #F1F3F7 !important;
-    }
-    html.dark .text-slate-900 {
-      color: #F1F3F7 !important;
-    }
-    html.dark .text-slate-800 {
-      color: #E2E8F0 !important;
-    }
-    html.dark .text-slate-700 {
-      color: #CBD5E1 !important;
-    }
-    html.dark .text-slate-600 {
-      color: #94A3B8 !important;
-    }
-    html.dark .text-slate-500 {
-      color: #94A3B8 !important;
-    }
-    html.dark .bg-white {
-      background-color: #1E222D !important;
-    }
-    html.dark .bg-slate-50 {
-      background-color: #191C24 !important;
-    }
-    html.dark .bg-slate-100 {
-      background-color: #252A36 !important;
-      color: #CBD5E1 !important;
-    }
-    html.dark .border-slate-100,
-    html.dark .border-slate-200,
-    html.dark .border-slate-300 {
-      border-color: #303644 !important;
-    }
-    html.dark input,
-    html.dark select,
-    html.dark textarea {
-      background-color: #191C24 !important;
-      color: #F1F3F7 !important;
-      border-color: #303644 !important;
-    }
-    html.dark input::placeholder {
-      color: #64748B !important;
-    }
-    html.dark #langDropdownMenu {
-      background-color: #1E222D !important;
-      border-color: #303644 !important;
-    }
-    html.dark #langDropdownMenu button {
-      color: #E2E8F0 !important;
-    }
-    html.dark #langDropdownMenu button:hover {
-      background-color: #252A36 !important;
-    }
-    html.dark #authModal .bg-white {
-      background-color: #1E222D !important;
-      border-color: #303644 !important;
-    }
-    html.dark #authModal .bg-slate-50\/50 {
-      background-color: #191C24 !important;
+      --grad-a: #1E222D;
+      --grad-b: #2A2F55;
     }
     body {
       background-color: var(--bg-main);
@@ -153,28 +67,38 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .glass-nav {
-      background: var(--glass-nav);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-color);
-    }
-    .glass-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .card-hover:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -3px rgba(109, 93, 251, 0.12);
-      transition: all 0.2s ease-in-out;
-    }
-    /* Subtle custom scrollbar */
+    .glass-nav { background: var(--glass-nav); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); transition: background-color 0.2s ease; }
+    .glass-card { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); box-shadow: 0 4px 20px -2px rgba(0,0,0,0.05); transition: background-color 0.2s ease, border-color 0.2s ease; }
+    .surface-grad { background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -3px rgba(109, 93, 251, 0.12); transition: all 0.2s ease-in-out; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-main); }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
     html.dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+    /* ---- dark theme overrides for utility classes used by the app ---- */
+    html.dark .text-slate-900 { color: #F1F3F7 !important; }
+    html.dark .text-slate-800 { color: #E2E8F0 !important; }
+    html.dark .text-slate-700 { color: #CBD5E1 !important; }
+    html.dark .text-slate-600, html.dark .text-slate-500 { color: #A0A8B8 !important; }
+    html.dark .bg-white { background-color: #1E222D !important; }
+    html.dark .bg-slate-50 { background-color: #191C24 !important; }
+    html.dark .bg-slate-100 { background-color: #252A36 !important; color: #CBD5E1 !important; }
+    html.dark .hover\:bg-slate-50:hover { background-color: #252A36 !important; }
+    html.dark .hover\:bg-slate-200:hover { background-color: #303644 !important; }
+    html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-300 { border-color: #303644 !important; }
+    html.dark .bg-indigo-50, html.dark .bg-indigo-50\/60, html.dark .hover\:bg-indigo-50\/40:hover { background-color: #252A46 !important; }
+    html.dark .bg-brand-lavender { background-color: #2E2A5C !important; color: #C4BCFF !important; }
+    html.dark .bg-emerald-100 { background-color: #12372B !important; color: #6EE7B7 !important; }
+    html.dark .bg-emerald-50 { background-color: #12372B !important; color: #6EE7B7 !important; }
+    html.dark .bg-amber-100 { background-color: #3B2F12 !important; color: #FCD34D !important; }
+    html.dark .bg-indigo-100 { background-color: #25295A !important; color: #A5B4FC !important; }
+    html.dark input, html.dark select, html.dark textarea { background-color: #191C24 !important; color: #F1F3F7 !important; border-color: #303644 !important; }
+    html.dark input::placeholder { color: #64748B !important; }
+    html.dark footer { background-color: #191C24 !important; border-color: #303644 !important; }
+    html.dark #langDropdownMenu { background-color: #1E222D !important; border-color: #303644 !important; }
+    html.dark #langDropdownMenu button { color: #E2E8F0 !important; }
+    html.dark #langDropdownMenu button:hover { background-color: #252A36 !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-violet selection:text-white">
@@ -182,242 +106,176 @@
   <!-- ================= TOP NAVIGATION BAR ================= -->
   <header class="sticky top-0 z-40 glass-nav shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      
-      <!-- Brand Logo -->
+
       <div class="flex items-center space-x-3 cursor-pointer" onclick="App.navigateHome()">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-violet to-brand-indigo flex items-center justify-center text-white shadow-md shadow-brand-violet/25">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
         </div>
-        <div>
-          <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-brand-violet via-indigo-700 to-sky-600 bg-clip-text text-transparent">COGNITIVE</span>
-          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase bg-brand-lavender text-brand-violet border border-brand-violet/20 rounded-full">v4.0 Enterprise</span>
-        </div>
+        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-brand-violet via-indigo-700 to-sky-600 bg-clip-text text-transparent">COGNITIVE</span>
       </div>
 
-      <!-- Center Role Badge / Active Context -->
-      <div id="roleHeaderBadge" class="hidden md:flex items-center space-x-2">
-        <!-- Rendered dynamically -->
-      </div>
+      <div id="roleHeaderBadge" class="hidden md:flex items-center space-x-2"></div>
 
-      <!-- Right Action Controls (Theme Switcher, Language Selector, Role Switcher & Auth) -->
       <div class="flex items-center space-x-2 sm:space-x-3">
 
-        <!-- Theme Mode Switcher Toggle (Light & Dark Mode) -->
-        <button id="themeToggleBtn" onclick="App.toggleTheme()" class="relative p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-violet/20" title="Mavzuni almashtirish / Toggle Theme" aria-label="Toggle theme">
-          <span id="themeIconSun" class="block dark:hidden">
+        <!-- Theme toggle -->
+        <button id="themeToggleBtn" onclick="App.toggleTheme()" class="relative p-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-violet/20" aria-label="Toggle theme">
+          <span class="block dark:hidden">
             <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           </span>
-          <span id="themeIconMoon" class="hidden dark:block">
+          <span class="hidden dark:block">
             <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           </span>
         </button>
-        
-        <!-- Language Switcher Dropdown (Globe Icon as specified) -->
+
+        <!-- Language switcher -->
         <div class="relative">
           <button id="langDropdownBtn" onclick="App.toggleLangDropdown()" class="flex items-center space-x-2 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition shadow-sm">
             <svg class="w-4 h-4 text-brand-violet" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
             <span id="currentLangLabel">O‘zbekcha</span>
             <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          
           <div id="langDropdownMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-2xl border border-slate-100 py-1.5 z-50">
             <button onclick="App.setLanguage('uz')" class="w-full flex items-center justify-between px-3.5 py-2.5 text-xs text-slate-700 hover:bg-brand-lavender hover:text-brand-violet transition">
-              <span class="flex items-center space-x-2">
-                <span class="text-base">🇺🇿</span>
-                <span class="font-medium">O‘zbekcha</span>
-              </span>
-              <span id="check-uz" class="text-brand-violet font-bold"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+              <span class="flex items-center space-x-2"><span class="text-base">🇺🇿</span><span class="font-medium">O‘zbekcha</span></span>
+              <span id="check-uz" class="text-brand-violet font-bold">✓</span>
             </button>
             <button onclick="App.setLanguage('en')" class="w-full flex items-center justify-between px-3.5 py-2.5 text-xs text-slate-700 hover:bg-brand-lavender hover:text-brand-violet transition">
-              <span class="flex items-center space-x-2">
-                <span class="text-base">🇬🇧</span>
-                <span class="font-medium">English</span>
-              </span>
-              <span id="check-en" class="text-brand-violet font-bold hidden"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+              <span class="flex items-center space-x-2"><span class="text-base">🇬🇧</span><span class="font-medium">English</span></span>
+              <span id="check-en" class="text-brand-violet font-bold hidden">✓</span>
             </button>
             <button onclick="App.setLanguage('ru')" class="w-full flex items-center justify-between px-3.5 py-2.5 text-xs text-slate-700 hover:bg-brand-lavender hover:text-brand-violet transition">
-              <span class="flex items-center space-x-2">
-                <span class="text-base">🇷🇺</span>
-                <span class="font-medium">Русский</span>
-              </span>
-              <span id="check-ru" class="text-brand-violet font-bold hidden"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+              <span class="flex items-center space-x-2"><span class="text-base">🇷🇺</span><span class="font-medium">Русский</span></span>
+              <span id="check-ru" class="text-brand-violet font-bold hidden">✓</span>
             </button>
           </div>
         </div>
 
-        <!-- 3 Role Quick Switcher (Strict RBAC testing) -->
+        <!-- Role switcher -->
         <div class="hidden lg:flex items-center space-x-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
-          <button onclick="App.switchRole('participant')" id="roleBtn-participant" class="px-2.5 py-1 rounded-lg text-slate-600 font-semibold transition" title="Student / Participant Panel">
-            Talaba
-          </button>
-          <button onclick="App.switchRole('analyst')" id="roleBtn-analyst" class="px-2.5 py-1 rounded-lg text-slate-600 font-semibold transition" title="Specialist / Cognitive Analyst Panel">
-            Mutaxassis
-          </button>
-          <button onclick="App.switchRole('admin')" id="roleBtn-admin" class="px-2.5 py-1 rounded-lg text-slate-600 font-semibold transition" title="Administrator Console">
-            Admin
-          </button>
+          <button onclick="App.switchRole('participant')" id="roleBtn-participant" class="px-2.5 py-1 rounded-lg text-slate-600 font-semibold transition" data-i18n="role.participant">Talaba</button>
+          <button onclick="App.switchRole('analyst')" id="roleBtn-analyst" class="px-2.5 py-1 rounded-lg text-slate-600 font-semibold transition" data-i18n="role.analyst">Mutaxassis</button>
+          <button onclick="App.switchRole('admin')" id="roleBtn-admin" class="px-2.5 py-1 rounded-lg text-slate-600 font-semibold transition" data-i18n="role.admin">Admin</button>
         </div>
 
-        <!-- User Profile Dropdown or Sign In -->
-        <div id="authNavControls" class="flex items-center space-x-2">
-          <!-- Rendered dynamically -->
-        </div>
-
+        <div id="authNavControls" class="flex items-center space-x-2"></div>
       </div>
-
     </div>
   </header>
 
-  <!-- ================= NOTIFICATION TOAST ================= -->
-  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center space-x-3 px-4 py-3 bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700">
-    <div id="toastIcon" class="text-brand-cyan">
-      <i data-lucide="check-circle" class="w-5 h-5"></i>
-    </div>
-    <div>
-      <h5 id="toastTitle" class="text-xs font-bold text-white">Xabar</h5>
-      <p id="toastMessage" class="text-xs text-slate-300">Amaliyot muvaffaqiyatli bajarildi.</p>
-    </div>
+  <!-- ================= TOAST ================= -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none px-4 py-3 bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 max-w-xs">
+    <h5 id="toastTitle" class="text-xs font-bold text-white"></h5>
+    <p id="toastMessage" class="text-xs text-slate-300"></p>
   </div>
 
-  <!-- ================= MAIN VIEW ROOT ================= -->
-  <main id="appRoot" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <!-- Active view is dynamically rendered here -->
-  </main>
+  <!-- ================= MAIN ================= -->
+  <main id="appRoot" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
 
-  <!-- ================= AUTH MODAL (Login & Register) ================= -->
-  <div id="authModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden animate-in fade-in duration-200">
+  <!-- ================= AUTH MODAL ================= -->
+  <div id="authModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden overflow-y-auto">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden mx-4 my-8">
-      
       <div class="px-6 py-4 bg-gradient-to-r from-brand-violet to-brand-indigo text-white flex items-center justify-between">
-        <div class="flex items-center space-x-2">
-          <i data-lucide="shield-check" class="w-5 h-5"></i>
-          <h3 id="authModalTitle" class="font-bold text-base tracking-wide">Avtorizatsiya portali</h3>
-        </div>
-        <button onclick="App.closeAuthModal()" class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <h3 class="font-bold text-base tracking-wide" data-i18n="auth.portal">Avtorizatsiya</h3>
+        <button onclick="App.closeAuthModal()" class="text-white/80 hover:text-white px-2 py-1 rounded-lg hover:bg-white/10 transition" aria-label="Close">✕</button>
       </div>
 
-      <div class="flex border-b border-slate-100 bg-slate-50/50">
-        <button id="authTabLogin" onclick="App.switchAuthTab('login')" class="flex-1 py-3 text-xs font-bold text-brand-violet border-b-2 border-brand-violet focus:outline-none transition">
-          Kirish
-        </button>
-        <button id="authTabRegister" onclick="App.switchAuthTab('register')" class="flex-1 py-3 text-xs font-semibold text-slate-500 hover:text-slate-700 focus:outline-none transition">
-          Ro‘yxatdan o‘tish
-        </button>
+      <div class="flex border-b border-slate-100 bg-slate-50">
+        <button id="authTabLogin" onclick="App.switchAuthTab('login')" class="flex-1 py-3 text-xs font-bold text-brand-violet border-b-2 border-brand-violet focus:outline-none transition" data-i18n="auth.tabLogin">Kirish</button>
+        <button id="authTabRegister" onclick="App.switchAuthTab('register')" class="flex-1 py-3 text-xs font-semibold text-slate-500 hover:text-slate-700 focus:outline-none transition" data-i18n="auth.tabRegister">Ro‘yxatdan o‘tish</button>
       </div>
 
       <div class="p-6">
-        <!-- Login Form -->
+        <!-- Login -->
         <form id="formLogin" onsubmit="App.handleLogin(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Email yoki foydalanuvchi nomi</label>
-            <input type="text" id="loginIdentifier" required placeholder="name@institution.edu" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
+            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.identifier">Email yoki foydalanuvchi nomi</label>
+            <input type="text" id="loginIdentifier" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
           </div>
-
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label class="block text-xs font-semibold text-slate-700">Parol</label>
-              <a href="#" onclick="App.showToast('info', 'Parolni tiklash yo\'riqnomasi yuborildi'); return false;" class="text-[11px] text-brand-violet hover:underline">Unutdingizmi?</a>
+              <label class="block text-xs font-semibold text-slate-700" data-i18n="auth.password">Parol</label>
+              <a href="#" onclick="App.showToast('info', t('toast.forgot')); return false;" class="text-[11px] text-brand-violet hover:underline" data-i18n="auth.forgot">Unutdingizmi?</a>
             </div>
             <div class="relative">
-              <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-3.5 pr-10 py-2.5 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
-              <button type="button" onclick="App.togglePassword('loginPassword')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
-                <i data-lucide="eye" class="w-4 h-4"></i>
+              <input type="password" id="loginPassword" required class="w-full px-3.5 pr-10 py-2.5 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
+              <button type="button" onclick="App.togglePassword('loginPassword')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600" aria-label="Show password">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
               </button>
             </div>
           </div>
-
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Tizimdagi rol</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.role">Tizimdagi rol</label>
             <select id="loginRole" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition bg-white">
-              <option value="participant">Talaba / Ishtirokchi (Participant)</option>
-              <option value="analyst">Kognitiv Mutaxassis (Analyst)</option>
-              <option value="admin">Administrator</option>
+              <option value="participant" data-i18n="role.participantFull">Talaba / Ishtirokchi</option>
+              <option value="analyst" data-i18n="role.analystFull">Kognitiv mutaxassis</option>
+              <option value="admin" data-i18n="role.adminFull">Administrator</option>
             </select>
           </div>
-
           <div class="flex items-center">
             <input type="checkbox" id="rememberMe" checked class="w-4 h-4 rounded text-brand-violet focus:ring-brand-violet border-slate-300">
-            <label for="rememberMe" class="ml-2 text-xs text-slate-600">Meni eslab qolish</label>
+            <label for="rememberMe" class="ml-2 text-xs text-slate-600" data-i18n="auth.remember">Meni eslab qolish</label>
           </div>
-
-          <button type="submit" class="w-full py-3 bg-brand-violet hover:bg-brand-700 active:scale-98 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-violet/25 transition flex items-center justify-center space-x-1.5">
-            <i data-lucide="log-in" class="w-4 h-4"></i>
-            <span>Tizimga kirish</span>
-          </button>
+          <button type="submit" class="w-full py-3 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-violet/25 transition" data-i18n="auth.submitLogin">Tizimga kirish</button>
         </form>
 
-        <!-- Register Form -->
+        <!-- Register -->
         <form id="formRegister" onsubmit="App.handleRegister(event)" class="space-y-3 hidden">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">To‘liq ism-familiya</label>
-            <input type="text" id="regFullName" required placeholder="Ism Familiya" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
+            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.fullName">To‘liq ism-familiya</label>
+            <input type="text" id="regFullName" required data-i18n-ph="auth.fullNamePh" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
           </div>
-
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Foydalanuvchi nomi</label>
-              <input type="text" id="regUsername" required placeholder="username" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.username">Foydalanuvchi nomi</label>
+              <input type="text" id="regUsername" required data-i18n-ph="auth.usernamePh" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Tug‘ilgan sana</label>
-              <input type="date" id="regDob" value="2002-04-12" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.dob">Tug‘ilgan sana</label>
+              <input type="date" id="regDob" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
             </div>
           </div>
-
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.email">Email</label>
               <input type="email" id="regEmail" required placeholder="name@example.com" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Jinsi (Tadqiqot uchun)</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.gender">Jinsi</label>
               <select id="regGender" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition bg-white">
-                <option value="Male">Erkak</option>
-                <option value="Female">Ayol</option>
-                <option value="Other">Ko'rsatilmagan</option>
+                <option value="Other" data-i18n="auth.other">Ko‘rsatmayman</option>
+                <option value="Male" data-i18n="auth.male">Erkak</option>
+                <option value="Female" data-i18n="auth.female">Ayol</option>
               </select>
             </div>
           </div>
-
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Hisob turi (Rol)</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.accountType">Hisob turi</label>
             <select id="regRole" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition bg-white">
-              <option value="participant">Talaba / Ishtirokchi</option>
-              <option value="analyst">Kognitiv Mutaxassis</option>
-              <option value="admin">Administrator</option>
+              <option value="participant" data-i18n="role.participantFull">Talaba / Ishtirokchi</option>
+              <option value="analyst" data-i18n="role.analystFull">Kognitiv mutaxassis</option>
+              <option value="admin" data-i18n="role.adminFull">Administrator</option>
             </select>
           </div>
-
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Parol</label>
-              <input type="password" id="regPassword" required placeholder="••••••••" oninput="App.checkStrength(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.password">Parol</label>
+              <input type="password" id="regPassword" required minlength="8" oninput="App.checkStrength(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Tasdiqlash</label>
-              <input type="password" id="regPasswordConfirm" required placeholder="••••••••" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.confirm">Tasdiqlash</label>
+              <input type="password" id="regPasswordConfirm" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
             </div>
           </div>
-
-          <!-- Password strength bar -->
           <div>
-            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-              <div id="passwordStrengthBar" class="h-full w-0 bg-red-500 transition-all duration-300"></div>
-            </div>
-            <p id="passwordStrengthText" class="text-[10px] text-slate-400 mt-1">Kamida 8 ta belgi</p>
+            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden"><div id="passwordStrengthBar" class="h-full w-0 bg-red-500 transition-all duration-300"></div></div>
+            <p id="passwordStrengthText" class="text-[10px] text-slate-400 mt-1" data-i18n="auth.pwHint">Kamida 8 ta belgi</p>
           </div>
-
           <div class="flex items-start">
             <input type="checkbox" id="regTerms" required class="w-4 h-4 mt-0.5 rounded text-brand-violet focus:ring-brand-violet border-slate-300">
-            <label for="regTerms" class="ml-2 text-[11px] text-slate-600">Maxfiylik siyosati va etik tadqiqot qoidalariga roziman</label>
+            <label for="regTerms" class="ml-2 text-[11px] text-slate-600" data-i18n="auth.agree">Maxfiylik siyosati va tadqiqot etikasi qoidalariga roziman</label>
           </div>
-
-          <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center justify-center space-x-1.5">
-            <i data-lucide="user-plus" class="w-4 h-4"></i>
-            <span>Hisob yaratish</span>
-          </button>
+          <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition" data-i18n="auth.submitRegister">Hisob yaratish</button>
         </form>
       </div>
     </div>
@@ -427,20 +285,17 @@
   <footer class="mt-auto border-t border-slate-200 bg-white py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 space-y-4 md:space-y-0">
       <div class="flex items-center space-x-2">
-        <i data-lucide="brain-circuit" class="w-4 h-4 text-brand-violet"></i>
         <span class="font-bold text-slate-800">COGNITIVE Platform</span>
-        <span>— © 2026 Barcha huquqlar himoyalangan.</span>
+        <span data-i18n="footer.rights">© 2026 Barcha huquqlar himoyalangan.</span>
       </div>
       <div class="flex items-center space-x-6">
-        
-        <a href="#" onclick="App.showToast('info', 'Foydalanish shartlari'); return false;" class="hover:text-brand-violet transition">Shartlar</a>
-        <a href="#" onclick="App.showToast('info', 'Maxfiylik siyosati'); return false;" class="hover:text-brand-violet transition">Maxfiylik</a>
-        <a href="#" onclick="App.showToast('info', 'Ilmiy metodologiya'); return false;" class="hover:text-brand-violet transition">Metodologiya</a>
+        <a href="#" onclick="App.showToast('info', t('toast.terms')); return false;" class="hover:text-brand-violet transition" data-i18n="footer.terms">Shartlar</a>
+        <a href="#" onclick="App.showToast('info', t('toast.privacy')); return false;" class="hover:text-brand-violet transition" data-i18n="footer.privacy">Maxfiylik</a>
+        <a href="#" onclick="App.showToast('info', t('toast.method')); return false;" class="hover:text-brand-violet transition" data-i18n="footer.method">Metodologiya</a>
       </div>
     </div>
   </footer>
 
-  <!-- Core Unified Bundle with Cache Buster -->
-  <script src="./js/bundle.js?v=20261129090724"></script>
+  <script src="./js/bundle.js?v=20261129144155"></script>
 </body>
 </html>

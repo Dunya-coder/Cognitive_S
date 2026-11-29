@@ -1204,358 +1204,1087 @@ window.calculateCognitiveAssessmentScores = function(answers) {
 })();
 
 ;
-// MASTER APPLICATION CONTROLLER & 3-ROLE VIEW ENGINE
+// COGNITIVE PLATFORM - CENTRAL TRANSLATION DICTIONARIES (uz / en / ru)
+// All interface text lives here. Use t('key', {param: value}) in code and
+// data-i18n / data-i18n-ph / data-i18n-title attributes in static HTML.
+window.I18N = {
+  uz: {
+    'lang.changed': "Til o‘zgartirildi: {lang}",
+    'theme.toDark': "Tungi rejim",
+    'theme.toLight': "Kunduzgi rejim",
+    'theme.darkOn': "Tungi rejim yoqildi",
+    'theme.lightOn': "Kunduzgi rejim yoqildi",
+
+    'role.participant': "Talaba",
+    'role.analyst': "Mutaxassis",
+    'role.admin': "Admin",
+    'role.participantFull': "Talaba / Ishtirokchi",
+    'role.analystFull': "Kognitiv mutaxassis",
+    'role.adminFull': "Administrator",
+    'badge.participant': "Talaba paneli",
+    'badge.analyst': "Mutaxassis paneli",
+    'badge.admin': "Administrator paneli",
+    'role.switched': "Rol almashtirildi: {role}",
+
+    'nav.signIn': "Kirish",
+    'nav.logout': "Chiqish",
+    'nav.profile': "Profil",
+
+    'toast.info': "Ma’lumot",
+    'toast.success': "Muvaffaqiyat",
+    'toast.error': "Xatolik",
+    'toast.loggedOut': "Tizimdan chiqildi.",
+    'toast.welcome': "Xush kelibsiz, {name}!",
+    'toast.registered': "Hisob yaratildi! Xush kelibsiz, {name}!",
+    'toast.pwMismatch': "Parollar bir-biriga mos kelmadi!",
+    'toast.assessmentDone': "Baholash yakunlandi!",
+    'toast.csvDone': "CSV fayl yuklab olindi.",
+    'toast.aiDone': "Tahlil yangilandi.",
+    'toast.achievements': "Yutuqlar haqiqiy faoliyatingiz asosida beriladi.",
+    'toast.forgot': "Parolni tiklash funksiyasi hozircha mavjud emas.",
+    'toast.terms': "Foydalanish shartlari sahifasi tayyorlanmoqda.",
+    'toast.privacy': "Maxfiylik siyosati sahifasi tayyorlanmoqda.",
+    'toast.method': "Metodologiya sahifasi tayyorlanmoqda.",
+    'toast.builderSoon': "Test konstruktori keyingi versiyada qo‘shiladi.",
+    'toast.permChecked': "{name} ruxsatlari ko‘rib chiqildi.",
+
+    'guest.title': "COGNITIVE platformasiga xush kelibsiz",
+    'guest.desc': "Kognitiv qobiliyatlar, psixologik tayyorgarlik, qaror qabul qilish uslubi va atrof-muhit ta’sirini baholovchi 4 modulli, 40 savollik platforma. Davom etish uchun tizimga kiring yoki ro‘yxatdan o‘ting.",
+    'guest.login': "Kirish",
+    'guest.register': "Ro‘yxatdan o‘tish",
+
+    'student.phase': "Kognitiv rivojlanish bosqichi",
+    'student.welcome': "Xush kelibsiz, {name}!",
+    'student.sub': "Aqliy qobiliyatlaringiz qanday ishlashini kashf eting. Har bir baholash fikrlash uslubingizni chuqurroq anglashga yordam beradi.",
+    'student.start': "Kognitiv baholashni boshlash (40 savol)",
+    'student.profileBtn': "Mening kognitiv profilim",
+    'student.cardTests': "Tugallangan testlar",
+    'student.sessions': "{n} ta sessiya",
+    'student.fourModules': "4 ta modul",
+    'student.cardFlex': "Kognitiv moslashuvchanlik",
+    'student.cardLogic': "Mantiqiy unumdorlik",
+    'student.cardPsych': "Psixologik tayyorgarlik",
+    'student.noData': "Hali ma’lumot yo‘q",
+    'student.lastResult': "So‘nggi natija",
+    'student.journey': "Sizning kognitiv sayohatingiz",
+    'student.journeySub': "Baholash 4 ta modul va 40 ta savoldan iborat.",
+    'student.badge40': "40 savol",
+    'student.minutes': "~{n} daqiqa",
+    'student.tenQ': "10 ta savol",
+    'student.startModule': "Modulni boshlash",
+    'student.achTitle': "Kognitiv izlanuvchi",
+    'student.achQuote': "O‘sish mukammallikdan emas, o‘z fikrlash jarayonlaringizni tushunishdan boshlanadi.",
+    'student.details': "Batafsil",
+
+    'test.moduleOf': "Savol {n} / {total} (modul bo‘yicha {m} / 10)",
+    'test.answered': "Javob berildi: {n} / {total}",
+    'test.stop': "To‘xtatish",
+    'test.done': "Bajarildi",
+    'test.current': "Jarayonda",
+    'test.waiting': "Kutilmoqda",
+    'test.difficulty': "Qiyinchilik: {d}",
+    'test.inputLabel': "Javobingizni kiriting",
+    'test.inputHint': "Javoblarni vergul bilan ajrating.",
+    'test.inputPh': "Javobingiz...",
+    'test.prev': "Oldingi",
+    'test.next': "Keyingisi",
+    'test.reviewFinish': "Ko‘rib chiqish va yakunlash",
+    'test.cancelConfirm': "Rostdan ham baholashni to‘xtatmoqchimisiz? Natijalar saqlanmaydi.",
+    'diff.easy': "OSON",
+    'diff.medium': "O‘RTA",
+    'diff.hard': "QIYIN",
+
+    'review.title': "Yakunlashdan oldin tekshiruv",
+    'review.desc': "Barcha savollar holatini ko‘ring. Javobsiz savollarga qaytishingiz mumkin.",
+    'review.answered': "Javob berilgan",
+    'review.skipped': "Qoldirilgan",
+    'review.count': "{n} ta",
+    'review.allQ': "Barcha savollar holati:",
+    'review.back': "Savollarga qaytish",
+    'review.submit': "Yakunlash va natijani hisoblash",
+    'review.confirm': "{n} ta savol javobsiz qoldi. Baribir yakunlaysizmi?",
+
+    'results.title': "Kognitiv baholashingiz yakunlandi!",
+    'results.desc': "Bu natijalar doimiy qobiliyatingizni emas, ayni paytdagi holatingiz va fikrlash uslubingizni aks ettiradi.",
+    'results.session': "Sessiya",
+    'results.m1': "1-modul: Psixologik holat",
+    'results.m2': "2-modul: Kognitiv qobiliyatlar",
+    'results.m3': "3-modul: Moslashuvchanlik",
+    'results.m4': "4-modul: Atrof-muhit ta’siri",
+    'results.range': "Oraliq: {a}–{b}",
+    'results.max': "Maksimum: {n}",
+    'results.points': "ball",
+    'results.discomfort': "noqulaylik",
+    'results.covariate': "Stimulyator/chalg‘ituvchi omillar (alohida kovariat): {n} / 3",
+    'results.correct': "To‘g‘ri javoblar: {n} / 10",
+    'results.dominantStyle': "Yetakchi uslub: {s}",
+    'results.dominantFactor': "Asosiy ta’sir omili: {f}",
+    'results.sensitivity': "Sezgirlik: {n} / 8 — {s}",
+    'results.radarTitle': "Kognitiv profil (radar)",
+    'results.radarSub': "Har bir o‘lchov alohida aspektni ko‘rsatadi",
+    'results.print': "Chop etish / PDF",
+    'results.home': "Bosh sahifaga qaytish",
+    'results.disclaimer': "Natijalar tibbiy tashxis emas va aqliy qobiliyatingizning to‘liq yoki doimiy o‘lchovi hisoblanmaydi.",
+
+    'dim.logicalReasoning': "Mantiqiy tafakkur",
+    'dim.workingMemory': "Ishchi xotira",
+    'dim.attentionFocus': "Diqqat",
+    'dim.cognitiveFlexibility': "Kognitiv moslashuvchanlik",
+    'dim.decisionStability': "Qaror barqarorligi",
+    'dim.environmentalComfort': "Muhit qulayligi",
+    'chart.self': "Shaxsiy ko‘rsatkich",
+    'chart.norm': "Namuna o‘rtachasi",
+    'chart.cohortNorm': "Kohorta o‘rtachasi",
+    'chart.count': "Ishtirokchilar soni",
+    'chart.selected': "{name} (tanlangan)",
+    'chart.range': "{a}–{b} ball",
+
+    'profile.id': "ID: {id}",
+    'profile.dob': "Tug‘ilgan sana: {d}",
+    'profile.active': "Faol ishtirokchi",
+    'profile.newTest': "Yangi test topshirish",
+    'profile.title': "Shaxsiy kognitiv profil",
+    'profile.dims': "O‘lchovlar",
+    'profile.empty': "Profil hosil bo‘lishi uchun avval baholashni topshiring.",
+
+    'analyst.title': "Mutaxassis va tadqiqotchi konsoli",
+    'analyst.sub': "4 modul tahlili, kohorta statistikasi va avtomatik xulosa",
+    'analyst.runSummary': "Avtomatik xulosa",
+    'analyst.csv': "CSV yuklash",
+    'analyst.cardParticipants': "Ishtirokchilar",
+    'analyst.cardSessions': "Baholash sessiyalari",
+    'analyst.cardM2': "2-modul o‘rtachasi",
+    'analyst.cardM4': "Muhit noqulayligi o‘rtachasi",
+    'analyst.people': "{n} nafar",
+    'analyst.times': "{n} ta",
+    'analyst.chartDist': "2-modul ballari taqsimoti",
+    'analyst.chartCmp': "Taqqoslash: ishtirokchi va kohorta",
+    'analyst.aiTitle': "Ma’lumotlarga asoslangan xulosa",
+    'analyst.aiTarget': "Tahlil obyekti: {name} ({id})",
+    'analyst.aiNote': "Bu qoidalarga asoslangan avtomatik xulosa. Tashqi AI xizmati ulanmagan; tibbiy tashxis emas.",
+    'analyst.aiBusy': "Xulosa tayyorlanmoqda...",
+    'analyst.tableTitle': "Ishtirokchilar va sessiyalar",
+    'analyst.total': "Jami: {n} ta natija",
+    'analyst.colPart': "Ishtirokchi / sessiya",
+    'analyst.colM1': "M1 (stress)",
+    'analyst.colM2': "M2 (mantiq)",
+    'analyst.colM3': "M3 (moslashuv)",
+    'analyst.colM4': "M4 (muhit)",
+    'analyst.colDate': "Sana",
+    'analyst.colAction': "Amal",
+    'analyst.summaryBtn': "Xulosa",
+    'analyst.empty': "Hozircha sessiyalar yo‘q.",
+    'analyst.s1': "1. Umumiy ko‘rinish: ishtirokchi 40 savollik batareyani {min} daqiqada yakunlagan.",
+    'analyst.s2': "2. Kognitiv ko‘rsatkich (M2): {score} / 20 — {interp}.",
+    'analyst.s3': "3. Psixologik tayyorgarlik (M1): {score} / 36 — {interp}. Stimulyator/chalg‘ituvchi kovariat: {cov} / 3 (umumiy ballga kirmaydi).",
+    'analyst.s4': "4. Moslashuvchanlik (M3): {score} / 40 — {interp}. Yetakchi uslub: {style}.",
+    'analyst.s5': "5. Atrof-muhit (M4): noqulaylik {score} / 28 — {interp}; sezgirlik {sens} / 8. Eng ta’sirli omil: {factor}.",
+    'analyst.s6': "6. Cheklov: bu bitta sessiya asosidagi tavsifiy xulosa. Modullar orasidagi bog‘liqlik sababiyatni isbotlamaydi; natijalar doimiy qobiliyatni bildirmaydi.",
+
+    'admin.title': "Administrator boshqaruv markazi",
+    'admin.sub': "Foydalanuvchilar, rollar va tizim sozlamalari",
+    'admin.newTest': "Yangi test / modul yaratish",
+    'admin.usersTitle': "Foydalanuvchilar va rollar",
+    'admin.total': "Jami: {n} nafar",
+    'admin.colName': "Ism / login",
+    'admin.colEmail': "Email",
+    'admin.colRole': "Rol",
+    'admin.colOrg': "Muassasa",
+    'admin.colAction': "Amal",
+    'admin.edit': "Tahrirlash",
+    'admin.noOrg': "Ko‘rsatilmagan",
+
+    'auth.portal': "Avtorizatsiya",
+    'auth.tabLogin': "Kirish",
+    'auth.tabRegister': "Ro‘yxatdan o‘tish",
+    'auth.identifier': "Email yoki foydalanuvchi nomi",
+    'auth.password': "Parol",
+    'auth.forgot': "Unutdingizmi?",
+    'auth.role': "Tizimdagi rol",
+    'auth.remember': "Meni eslab qolish",
+    'auth.submitLogin': "Tizimga kirish",
+    'auth.fullName': "To‘liq ism-familiya",
+    'auth.fullNamePh': "Ism Familiya",
+    'auth.username': "Foydalanuvchi nomi",
+    'auth.usernamePh': "foydalanuvchi",
+    'auth.dob': "Tug‘ilgan sana",
+    'auth.email': "Email",
+    'auth.gender': "Jinsi (ixtiyoriy)",
+    'auth.male': "Erkak",
+    'auth.female': "Ayol",
+    'auth.other': "Ko‘rsatmayman",
+    'auth.accountType': "Hisob turi",
+    'auth.confirm': "Tasdiqlash",
+    'auth.pwHint': "Kamida 8 ta belgi",
+    'auth.pwWeak': "Zaif parol",
+    'auth.pwMedium': "O‘rtacha mustahkamlik",
+    'auth.pwStrong': "Kuchli parol",
+    'auth.agree': "Maxfiylik siyosati va tadqiqot etikasi qoidalariga roziman",
+    'auth.submitRegister': "Hisob yaratish",
+
+    'footer.rights': "© 2026 Barcha huquqlar himoyalangan.",
+    'footer.terms': "Shartlar",
+    'footer.privacy': "Maxfiylik",
+    'footer.method': "Metodologiya",
+
+    'interp.m1_opt': "Optimal subyektiv holat",
+    'interp.m1_mod': "O‘rtacha holat; e’tibor talab qilinishi mumkin",
+    'interp.m1_high': "Yuqori stress, charchoq yoki noqulaylik",
+    'interp.m2_high': "Yuqori o‘lchangan analitik natija",
+    'interp.m2_mid': "O‘rta darajadagi natija",
+    'interp.m2_low': "Boshlang‘ich / past o‘lchangan natija",
+    'interp.m3_high': "Analitik-moslashuvchan yo‘nalish",
+    'interp.m3_mid': "O‘rta / amaliy yoki dinamik yo‘nalish",
+    'interp.m3_low': "Qo‘shimcha tuzilma yoki qo‘llab-quvvatlash foydali bo‘lishi mumkin",
+    'interp.m4_ok': "Qulay deb baholangan muhit",
+    'interp.m4_mod': "O‘rtacha muhit noqulayligi",
+    'interp.m4_high': "Yuqori muhit noqulayligi",
+    'interp.s_low': "Past o‘z-o‘zini baholagan sezgirlik",
+    'interp.s_mid': "O‘rtacha sezgirlik",
+    'interp.s_high': "Yuqori sezgirlik",
+    'style.A': "Analitik-moslashuvchan",
+    'style.B': "Amaliy-barqaror",
+    'style.C': "Dinamik-reaktiv",
+    'style.D': "Tuzilma/qo‘llab-quvvatlashga yo‘nalgan",
+    'factor.heat': "Issiqlik / havo",
+    'factor.noise': "Shovqin",
+    'factor.light': "Yoritish / yaltirash",
+    'factor.cold': "Sovuq / shamol"
+  },
+
+  en: {
+    'lang.changed': "Language changed: {lang}",
+    'theme.toDark': "Dark mode",
+    'theme.toLight': "Light mode",
+    'theme.darkOn': "Dark mode enabled",
+    'theme.lightOn': "Light mode enabled",
+
+    'role.participant': "Student",
+    'role.analyst': "Analyst",
+    'role.admin': "Admin",
+    'role.participantFull': "Student / Participant",
+    'role.analystFull': "Cognitive Analyst",
+    'role.adminFull': "Administrator",
+    'badge.participant': "Student panel",
+    'badge.analyst': "Analyst panel",
+    'badge.admin': "Administrator panel",
+    'role.switched': "Role switched: {role}",
+
+    'nav.signIn': "Sign in",
+    'nav.logout': "Sign out",
+    'nav.profile': "Profile",
+
+    'toast.info': "Info",
+    'toast.success': "Success",
+    'toast.error': "Error",
+    'toast.loggedOut': "You have been signed out.",
+    'toast.welcome': "Welcome, {name}!",
+    'toast.registered': "Account created! Welcome, {name}!",
+    'toast.pwMismatch': "Passwords do not match!",
+    'toast.assessmentDone': "Assessment completed!",
+    'toast.csvDone': "CSV file downloaded.",
+    'toast.aiDone': "Summary updated.",
+    'toast.achievements': "Achievements are based on your real activity.",
+    'toast.forgot': "Password recovery is not available yet.",
+    'toast.terms': "The terms page is being prepared.",
+    'toast.privacy': "The privacy policy page is being prepared.",
+    'toast.method': "The methodology page is being prepared.",
+    'toast.builderSoon': "The test builder will be added in a future version.",
+    'toast.permChecked': "Permissions for {name} reviewed.",
+
+    'guest.title': "Welcome to COGNITIVE",
+    'guest.desc': "A 4-module, 40-question platform that assesses cognitive abilities, psychological readiness, decision-making style and the effect of the environment. Sign in or register to continue.",
+    'guest.login': "Sign in",
+    'guest.register': "Register",
+
+    'student.phase': "Cognitive journey",
+    'student.welcome': "Welcome back, {name}!",
+    'student.sub': "Discover how your mind works. Every assessment helps you understand your thinking better.",
+    'student.start': "Start cognitive assessment (40 questions)",
+    'student.profileBtn': "My cognitive profile",
+    'student.cardTests': "Completed assessments",
+    'student.sessions': "{n} sessions",
+    'student.fourModules': "4 modules",
+    'student.cardFlex': "Cognitive flexibility",
+    'student.cardLogic': "Logical performance",
+    'student.cardPsych': "Psychological readiness",
+    'student.noData': "No data yet",
+    'student.lastResult': "Latest result",
+    'student.journey': "Your cognitive journey",
+    'student.journeySub': "The assessment has 4 modules and 40 questions.",
+    'student.badge40': "40 questions",
+    'student.minutes': "~{n} min",
+    'student.tenQ': "10 questions",
+    'student.startModule': "Start module",
+    'student.achTitle': "Cognitive explorer",
+    'student.achQuote': "Progress comes from understanding your own thinking, not from perfection.",
+    'student.details': "Details",
+
+    'test.moduleOf': "Question {n} / {total} (module {m} / 10)",
+    'test.answered': "Answered: {n} / {total}",
+    'test.stop': "Stop",
+    'test.done': "Done",
+    'test.current': "In progress",
+    'test.waiting': "Pending",
+    'test.difficulty': "Difficulty: {d}",
+    'test.inputLabel': "Enter your answer",
+    'test.inputHint': "Separate answers with commas.",
+    'test.inputPh': "Your answer...",
+    'test.prev': "Previous",
+    'test.next': "Next",
+    'test.reviewFinish': "Review and finish",
+    'test.cancelConfirm': "Do you really want to stop the assessment? Results will not be saved.",
+    'diff.easy': "EASY",
+    'diff.medium': "MEDIUM",
+    'diff.hard': "HARD",
+
+    'review.title': "Review before submitting",
+    'review.desc': "Check the status of all questions. You can go back to unanswered ones.",
+    'review.answered': "Answered",
+    'review.skipped': "Unanswered",
+    'review.count': "{n}",
+    'review.allQ': "Status of all questions:",
+    'review.back': "Back to questions",
+    'review.submit': "Submit and calculate results",
+    'review.confirm': "{n} question(s) are unanswered. Submit anyway?",
+
+    'results.title': "Your cognitive assessment is complete!",
+    'results.desc': "These results describe your performance during this assessment, not your permanent ability.",
+    'results.session': "Session",
+    'results.m1': "Module 1: Psychological state",
+    'results.m2': "Module 2: Cognitive abilities",
+    'results.m3': "Module 3: Flexibility",
+    'results.m4': "Module 4: Environmental impact",
+    'results.range': "Range: {a}–{b}",
+    'results.max': "Maximum: {n}",
+    'results.points': "points",
+    'results.discomfort': "discomfort",
+    'results.covariate': "Stimulants/distractions (separate covariate): {n} / 3",
+    'results.correct': "Correct answers: {n} / 10",
+    'results.dominantStyle': "Dominant style: {s}",
+    'results.dominantFactor': "Main influencing factor: {f}",
+    'results.sensitivity': "Sensitivity: {n} / 8 — {s}",
+    'results.radarTitle': "Cognitive profile (radar)",
+    'results.radarSub': "Each dimension shows a different aspect of your thinking",
+    'results.print': "Print / PDF",
+    'results.home': "Back to home",
+    'results.disclaimer': "Results are not a medical diagnosis and are not a complete or permanent measure of your abilities.",
+
+    'dim.logicalReasoning': "Logical reasoning",
+    'dim.workingMemory': "Working memory",
+    'dim.attentionFocus': "Attention",
+    'dim.cognitiveFlexibility': "Cognitive flexibility",
+    'dim.decisionStability': "Decision stability",
+    'dim.environmentalComfort': "Environmental comfort",
+    'chart.self': "Your score",
+    'chart.norm': "Sample average",
+    'chart.cohortNorm': "Cohort average",
+    'chart.count': "Participants",
+    'chart.selected': "{name} (selected)",
+    'chart.range': "{a}–{b} pts",
+
+    'profile.id': "ID: {id}",
+    'profile.dob': "Date of birth: {d}",
+    'profile.active': "Active participant",
+    'profile.newTest': "Take a new test",
+    'profile.title': "Personal cognitive profile",
+    'profile.dims': "Dimensions",
+    'profile.empty': "Complete an assessment first to generate your profile.",
+
+    'analyst.title': "Analyst & research console",
+    'analyst.sub': "4-module analysis, cohort statistics and automatic summary",
+    'analyst.runSummary': "Automatic summary",
+    'analyst.csv': "Download CSV",
+    'analyst.cardParticipants': "Participants",
+    'analyst.cardSessions': "Assessment sessions",
+    'analyst.cardM2': "Module 2 average",
+    'analyst.cardM4': "Environmental discomfort average",
+    'analyst.people': "{n} people",
+    'analyst.times': "{n}",
+    'analyst.chartDist': "Module 2 score distribution",
+    'analyst.chartCmp': "Comparison: participant vs cohort",
+    'analyst.aiTitle': "Data-driven summary",
+    'analyst.aiTarget': "Subject: {name} ({id})",
+    'analyst.aiNote': "This is a rule-based automatic summary. No external AI service is connected; it is not a medical diagnosis.",
+    'analyst.aiBusy': "Preparing summary...",
+    'analyst.tableTitle': "Participants and sessions",
+    'analyst.total': "Total: {n} results",
+    'analyst.colPart': "Participant / session",
+    'analyst.colM1': "M1 (stress)",
+    'analyst.colM2': "M2 (logic)",
+    'analyst.colM3': "M3 (flexibility)",
+    'analyst.colM4': "M4 (environment)",
+    'analyst.colDate': "Date",
+    'analyst.colAction': "Action",
+    'analyst.summaryBtn': "Summary",
+    'analyst.empty': "No sessions yet.",
+    'analyst.s1': "1. Overview: the participant completed the 40-question battery in {min} min.",
+    'analyst.s2': "2. Cognitive performance (M2): {score} / 20 — {interp}.",
+    'analyst.s3': "3. Psychological readiness (M1): {score} / 36 — {interp}. Stimulant/distraction covariate: {cov} / 3 (not included in the main score).",
+    'analyst.s4': "4. Flexibility (M3): {score} / 40 — {interp}. Dominant style: {style}.",
+    'analyst.s5': "5. Environment (M4): discomfort {score} / 28 — {interp}; sensitivity {sens} / 8. Most influential factor: {factor}.",
+    'analyst.s6': "6. Limitation: this is a descriptive summary of a single session. Associations between modules do not prove causation; results do not represent permanent ability.",
+
+    'admin.title': "Administrator control center",
+    'admin.sub': "Users, roles and system settings",
+    'admin.newTest': "Create new test / module",
+    'admin.usersTitle': "Users and roles",
+    'admin.total': "Total: {n} users",
+    'admin.colName': "Name / login",
+    'admin.colEmail': "Email",
+    'admin.colRole': "Role",
+    'admin.colOrg': "Institution",
+    'admin.colAction': "Action",
+    'admin.edit': "Edit",
+    'admin.noOrg': "Not specified",
+
+    'auth.portal': "Authentication",
+    'auth.tabLogin': "Sign in",
+    'auth.tabRegister': "Register",
+    'auth.identifier': "Email or username",
+    'auth.password': "Password",
+    'auth.forgot': "Forgot?",
+    'auth.role': "Account role",
+    'auth.remember': "Remember me",
+    'auth.submitLogin': "Sign in",
+    'auth.fullName': "Full name",
+    'auth.fullNamePh': "First Last",
+    'auth.username': "Username",
+    'auth.usernamePh': "username",
+    'auth.dob': "Date of birth",
+    'auth.email': "Email",
+    'auth.gender': "Gender (optional)",
+    'auth.male': "Male",
+    'auth.female': "Female",
+    'auth.other': "Prefer not to say",
+    'auth.accountType': "Account type",
+    'auth.confirm': "Confirm",
+    'auth.pwHint': "At least 8 characters",
+    'auth.pwWeak': "Weak password",
+    'auth.pwMedium': "Medium strength",
+    'auth.pwStrong': "Strong password",
+    'auth.agree': "I agree to the privacy policy and research ethics rules",
+    'auth.submitRegister': "Create account",
+
+    'footer.rights': "© 2026 All rights reserved.",
+    'footer.terms': "Terms",
+    'footer.privacy': "Privacy",
+    'footer.method': "Methodology",
+
+    'interp.m1_opt': "Optimal subjective state",
+    'interp.m1_mod': "Moderate state; attention may be required",
+    'interp.m1_high': "Elevated stress, fatigue or discomfort",
+    'interp.m2_high': "High measured analytical performance",
+    'interp.m2_mid': "Intermediate performance",
+    'interp.m2_low': "Initial / low measured performance",
+    'interp.m3_high': "Analytical-flexible tendency",
+    'interp.m3_mid': "Intermediate / practical or dynamic tendency",
+    'interp.m3_low': "May benefit from additional structure or support",
+    'interp.m4_ok': "Comfortable perceived environment",
+    'interp.m4_mod': "Moderate environmental discomfort",
+    'interp.m4_high': "Elevated environmental discomfort",
+    'interp.s_low': "Lower self-reported sensitivity",
+    'interp.s_mid': "Moderate self-reported sensitivity",
+    'interp.s_high': "Higher self-reported sensitivity",
+    'style.A': "Analytical-flexible",
+    'style.B': "Practical-stable",
+    'style.C': "Dynamic / reactive",
+    'style.D': "Structure / support-oriented",
+    'factor.heat': "Heat / air",
+    'factor.noise': "Noise",
+    'factor.light': "Lighting / glare",
+    'factor.cold': "Cold / drafts"
+  },
+
+  ru: {
+    'lang.changed': "Язык изменён: {lang}",
+    'theme.toDark': "Тёмная тема",
+    'theme.toLight': "Светлая тема",
+    'theme.darkOn': "Тёмная тема включена",
+    'theme.lightOn': "Светлая тема включена",
+
+    'role.participant': "Студент",
+    'role.analyst': "Аналитик",
+    'role.admin': "Админ",
+    'role.participantFull': "Студент / Участник",
+    'role.analystFull': "Когнитивный аналитик",
+    'role.adminFull': "Администратор",
+    'badge.participant': "Панель студента",
+    'badge.analyst': "Панель аналитика",
+    'badge.admin': "Панель администратора",
+    'role.switched': "Роль изменена: {role}",
+
+    'nav.signIn': "Войти",
+    'nav.logout': "Выйти",
+    'nav.profile': "Профиль",
+
+    'toast.info': "Информация",
+    'toast.success': "Успешно",
+    'toast.error': "Ошибка",
+    'toast.loggedOut': "Вы вышли из системы.",
+    'toast.welcome': "Добро пожаловать, {name}!",
+    'toast.registered': "Аккаунт создан! Добро пожаловать, {name}!",
+    'toast.pwMismatch': "Пароли не совпадают!",
+    'toast.assessmentDone': "Оценка завершена!",
+    'toast.csvDone': "CSV-файл загружен.",
+    'toast.aiDone': "Сводка обновлена.",
+    'toast.achievements': "Достижения основаны на вашей реальной активности.",
+    'toast.forgot': "Восстановление пароля пока недоступно.",
+    'toast.terms': "Страница условий готовится.",
+    'toast.privacy': "Страница политики конфиденциальности готовится.",
+    'toast.method': "Страница методологии готовится.",
+    'toast.builderSoon': "Конструктор тестов появится в следующей версии.",
+    'toast.permChecked': "Права пользователя {name} проверены.",
+
+    'guest.title': "Добро пожаловать в COGNITIVE",
+    'guest.desc': "Платформа из 4 модулей и 40 вопросов для оценки когнитивных способностей, психологической готовности, стиля принятия решений и влияния среды. Войдите или зарегистрируйтесь, чтобы продолжить.",
+    'guest.login': "Войти",
+    'guest.register': "Регистрация",
+
+    'student.phase': "Когнитивный путь",
+    'student.welcome': "С возвращением, {name}!",
+    'student.sub': "Узнайте, как работает ваше мышление. Каждая оценка помогает лучше понять себя.",
+    'student.start': "Начать когнитивную оценку (40 вопросов)",
+    'student.profileBtn': "Мой когнитивный профиль",
+    'student.cardTests': "Завершённые оценки",
+    'student.sessions': "Сессий: {n}",
+    'student.fourModules': "4 модуля",
+    'student.cardFlex': "Когнитивная гибкость",
+    'student.cardLogic': "Логическая результативность",
+    'student.cardPsych': "Психологическая готовность",
+    'student.noData': "Данных пока нет",
+    'student.lastResult': "Последний результат",
+    'student.journey': "Ваш когнитивный путь",
+    'student.journeySub': "Оценка состоит из 4 модулей и 40 вопросов.",
+    'student.badge40': "40 вопросов",
+    'student.minutes': "~{n} мин",
+    'student.tenQ': "10 вопросов",
+    'student.startModule': "Начать модуль",
+    'student.achTitle': "Когнитивный исследователь",
+    'student.achQuote': "Прогресс — это понимание собственного мышления, а не совершенство.",
+    'student.details': "Подробнее",
+
+    'test.moduleOf': "Вопрос {n} / {total} (в модуле {m} / 10)",
+    'test.answered': "Отвечено: {n} / {total}",
+    'test.stop': "Прервать",
+    'test.done': "Готово",
+    'test.current': "В процессе",
+    'test.waiting': "Ожидает",
+    'test.difficulty': "Сложность: {d}",
+    'test.inputLabel': "Введите ваш ответ",
+    'test.inputHint': "Разделяйте ответы запятыми.",
+    'test.inputPh': "Ваш ответ...",
+    'test.prev': "Назад",
+    'test.next': "Далее",
+    'test.reviewFinish': "Проверить и завершить",
+    'test.cancelConfirm': "Вы действительно хотите прервать оценку? Результаты не сохранятся.",
+    'diff.easy': "ЛЁГКИЙ",
+    'diff.medium': "СРЕДНИЙ",
+    'diff.hard': "СЛОЖНЫЙ",
+
+    'review.title': "Проверка перед завершением",
+    'review.desc': "Посмотрите статус всех вопросов. Можно вернуться к пропущенным.",
+    'review.answered': "Отвечено",
+    'review.skipped': "Пропущено",
+    'review.count': "{n}",
+    'review.allQ': "Статус всех вопросов:",
+    'review.back': "Вернуться к вопросам",
+    'review.submit': "Завершить и рассчитать результат",
+    'review.confirm': "Без ответа осталось вопросов: {n}. Всё равно завершить?",
+
+    'results.title': "Ваша когнитивная оценка завершена!",
+    'results.desc': "Эти результаты описывают вашу работу во время этой оценки, а не ваши постоянные способности.",
+    'results.session': "Сессия",
+    'results.m1': "Модуль 1: Психологическое состояние",
+    'results.m2': "Модуль 2: Когнитивные способности",
+    'results.m3': "Модуль 3: Гибкость",
+    'results.m4': "Модуль 4: Влияние среды",
+    'results.range': "Диапазон: {a}–{b}",
+    'results.max': "Максимум: {n}",
+    'results.points': "баллов",
+    'results.discomfort': "дискомфорт",
+    'results.covariate': "Стимуляторы/отвлечения (отдельная ковариата): {n} / 3",
+    'results.correct': "Правильных ответов: {n} / 10",
+    'results.dominantStyle': "Ведущий стиль: {s}",
+    'results.dominantFactor': "Главный фактор влияния: {f}",
+    'results.sensitivity': "Чувствительность: {n} / 8 — {s}",
+    'results.radarTitle': "Когнитивный профиль (радар)",
+    'results.radarSub': "Каждое измерение показывает отдельный аспект мышления",
+    'results.print': "Печать / PDF",
+    'results.home': "На главную",
+    'results.disclaimer': "Результаты не являются медицинским диагнозом и не служат полной или постоянной мерой ваших способностей.",
+
+    'dim.logicalReasoning': "Логическое мышление",
+    'dim.workingMemory': "Рабочая память",
+    'dim.attentionFocus': "Внимание",
+    'dim.cognitiveFlexibility': "Когнитивная гибкость",
+    'dim.decisionStability': "Устойчивость решений",
+    'dim.environmentalComfort': "Комфорт среды",
+    'chart.self': "Ваш показатель",
+    'chart.norm': "Среднее по выборке",
+    'chart.cohortNorm': "Среднее по когорте",
+    'chart.count': "Число участников",
+    'chart.selected': "{name} (выбран)",
+    'chart.range': "{a}–{b} баллов",
+
+    'profile.id': "ID: {id}",
+    'profile.dob': "Дата рождения: {d}",
+    'profile.active': "Активный участник",
+    'profile.newTest': "Пройти новый тест",
+    'profile.title': "Личный когнитивный профиль",
+    'profile.dims': "Измерения",
+    'profile.empty': "Пройдите оценку, чтобы сформировать профиль.",
+
+    'analyst.title': "Консоль аналитика и исследователя",
+    'analyst.sub': "Анализ 4 модулей, статистика когорты и автоматическая сводка",
+    'analyst.runSummary': "Автоматическая сводка",
+    'analyst.csv': "Скачать CSV",
+    'analyst.cardParticipants': "Участники",
+    'analyst.cardSessions': "Сессии оценки",
+    'analyst.cardM2': "Среднее по модулю 2",
+    'analyst.cardM4': "Среднее неудобство среды",
+    'analyst.people': "{n} чел.",
+    'analyst.times': "{n}",
+    'analyst.chartDist': "Распределение баллов модуля 2",
+    'analyst.chartCmp': "Сравнение: участник и когорта",
+    'analyst.aiTitle': "Сводка на основе данных",
+    'analyst.aiTarget': "Объект анализа: {name} ({id})",
+    'analyst.aiNote': "Это автоматическая сводка по правилам. Внешний ИИ-сервис не подключён; это не медицинский диагноз.",
+    'analyst.aiBusy': "Готовится сводка...",
+    'analyst.tableTitle': "Участники и сессии",
+    'analyst.total': "Всего: {n} результатов",
+    'analyst.colPart': "Участник / сессия",
+    'analyst.colM1': "М1 (стресс)",
+    'analyst.colM2': "М2 (логика)",
+    'analyst.colM3': "М3 (гибкость)",
+    'analyst.colM4': "М4 (среда)",
+    'analyst.colDate': "Дата",
+    'analyst.colAction': "Действие",
+    'analyst.summaryBtn': "Сводка",
+    'analyst.empty': "Сессий пока нет.",
+    'analyst.s1': "1. Обзор: участник завершил батарею из 40 вопросов за {min} мин.",
+    'analyst.s2': "2. Когнитивный результат (М2): {score} / 20 — {interp}.",
+    'analyst.s3': "3. Психологическая готовность (М1): {score} / 36 — {interp}. Ковариата стимуляторы/отвлечения: {cov} / 3 (не входит в основной балл).",
+    'analyst.s4': "4. Гибкость (М3): {score} / 40 — {interp}. Ведущий стиль: {style}.",
+    'analyst.s5': "5. Среда (М4): неудобство {score} / 28 — {interp}; чувствительность {sens} / 8. Наиболее влиятельный фактор: {factor}.",
+    'analyst.s6': "6. Ограничение: это описательная сводка по одной сессии. Связи между модулями не доказывают причинность; результаты не отражают постоянные способности.",
+
+    'admin.title': "Центр управления администратора",
+    'admin.sub': "Пользователи, роли и системные настройки",
+    'admin.newTest': "Создать новый тест / модуль",
+    'admin.usersTitle': "Пользователи и роли",
+    'admin.total': "Всего: {n} пользователей",
+    'admin.colName': "Имя / логин",
+    'admin.colEmail': "Email",
+    'admin.colRole': "Роль",
+    'admin.colOrg': "Учреждение",
+    'admin.colAction': "Действие",
+    'admin.edit': "Изменить",
+    'admin.noOrg': "Не указано",
+
+    'auth.portal': "Авторизация",
+    'auth.tabLogin': "Вход",
+    'auth.tabRegister': "Регистрация",
+    'auth.identifier': "Email или имя пользователя",
+    'auth.password': "Пароль",
+    'auth.forgot': "Забыли?",
+    'auth.role': "Роль в системе",
+    'auth.remember': "Запомнить меня",
+    'auth.submitLogin': "Войти",
+    'auth.fullName': "Полное имя",
+    'auth.fullNamePh': "Имя Фамилия",
+    'auth.username': "Имя пользователя",
+    'auth.usernamePh': "username",
+    'auth.dob': "Дата рождения",
+    'auth.email': "Email",
+    'auth.gender': "Пол (необязательно)",
+    'auth.male': "Мужской",
+    'auth.female': "Женский",
+    'auth.other': "Не указывать",
+    'auth.accountType': "Тип аккаунта",
+    'auth.confirm': "Подтверждение",
+    'auth.pwHint': "Не менее 8 символов",
+    'auth.pwWeak': "Слабый пароль",
+    'auth.pwMedium': "Средняя надёжность",
+    'auth.pwStrong': "Надёжный пароль",
+    'auth.agree': "Согласен с политикой конфиденциальности и правилами этики исследований",
+    'auth.submitRegister': "Создать аккаунт",
+
+    'footer.rights': "© 2026 Все права защищены.",
+    'footer.terms': "Условия",
+    'footer.privacy': "Конфиденциальность",
+    'footer.method': "Методология",
+
+    'interp.m1_opt': "Оптимальное субъективное состояние",
+    'interp.m1_mod': "Умеренное состояние; может потребоваться внимание",
+    'interp.m1_high': "Повышенный стресс, утомление или дискомфорт",
+    'interp.m2_high': "Высокий измеренный аналитический результат",
+    'interp.m2_mid': "Результат среднего уровня",
+    'interp.m2_low': "Начальный / низкий измеренный результат",
+    'interp.m3_high': "Аналитико-гибкая тенденция",
+    'interp.m3_mid': "Промежуточная / практическая или динамичная тенденция",
+    'interp.m3_low': "Может быть полезна дополнительная структура или поддержка",
+    'interp.m4_ok': "Комфортная воспринимаемая среда",
+    'interp.m4_mod': "Умеренный дискомфорт среды",
+    'interp.m4_high': "Повышенный дискомфорт среды",
+    'interp.s_low': "Низкая самооценённая чувствительность",
+    'interp.s_mid': "Умеренная чувствительность",
+    'interp.s_high': "Высокая чувствительность",
+    'style.A': "Аналитико-гибкий",
+    'style.B': "Практично-стабильный",
+    'style.C': "Динамично-реактивный",
+    'style.D': "Ориентированный на структуру/поддержку",
+    'factor.heat': "Жара / воздух",
+    'factor.noise': "Шум",
+    'factor.light': "Освещение / блики",
+    'factor.cold': "Холод / сквозняк"
+  }
+};
+
+window.I18N_LOCALES = { uz: 'uz-UZ', en: 'en-GB', ru: 'ru-RU' };
+
+window.t = function(key, params) {
+  var lang = (window.App && window.App.lang) || (window.CognitiveStore && CognitiveStore.getLanguage()) || 'uz';
+  var dict = window.I18N[lang] || window.I18N.uz;
+  var s = dict[key];
+  if (s === undefined) s = window.I18N.en[key];
+  if (s === undefined) s = window.I18N.uz[key];
+  if (s === undefined) return key;
+  if (params) {
+    Object.keys(params).forEach(function(k) {
+      s = s.split('{' + k + '}').join(params[k]);
+    });
+  }
+  return s;
+};
+
+// Apply translations to static HTML (index.html)
+window.applyStaticI18n = function() {
+  document.querySelectorAll('[data-i18n]').forEach(function(el) { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+  document.querySelectorAll('[data-i18n-title]').forEach(function(el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
+  document.documentElement.setAttribute('lang', (window.App && App.lang) || 'uz');
+};
+
+;
+// MASTER APPLICATION CONTROLLER & 3-ROLE VIEW ENGINE (fully localized via t())
 window.App = {
   currentRole: 'participant', // 'participant' | 'analyst' | 'admin'
-  currentView: 'home', // 'home' | 'assessment' | 'profile' | 'results' | 'history' | 'analystOverview' | 'adminOverview'
+  currentView: 'home', // 'home' | 'assessment' | 'profile' | 'results' | 'analystOverview' | 'adminOverview'
   lang: 'uz',
-  theme: 'light', // 'light' | 'dark'
+  theme: 'light',
   user: null,
+  chartInstances: {},
+  lastResultSession: null,
 
-  // Assessment Engine State
   testSession: {
     active: false,
     currentModuleIdx: 0,
     currentQuestionIdx: 0,
     answers: {},
     startTime: null,
-    moduleStartTimes: [null, null, null, null],
     reviewMode: false
   },
 
-  // Analyst workspace state
   selectedParticipantId: null,
-  comparativeParticipantId: null,
+  selectedSessionId: null,
+
+  // ---------- helpers ----------
+  esc: function(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  },
+  icons: function() {
+    if (window.lucide && window.lucide.createIcons) { try { window.lucide.createIcons(); } catch (e) {} }
+  },
+  fmtDate: function(iso, withTime) {
+    var d = new Date(iso);
+    var loc = (window.I18N_LOCALES || {})[this.lang] || 'en-GB';
+    return withTime ? d.toLocaleString(loc) : d.toLocaleDateString(loc);
+  },
+  roleLabel: function(r) { return t('role.' + r + 'Full'); },
+  interp: function(text) {
+    var map = {
+      'Optimal Psychological Readiness': 'interp.m1_opt',
+      'Moderate / Attention Needed': 'interp.m1_mod',
+      'Elevated Stress / Fatigue': 'interp.m1_high',
+      'High Measured Analytical Performance': 'interp.m2_high',
+      'Intermediate Analytical Performance': 'interp.m2_mid',
+      'Initial / Low Measured Performance': 'interp.m2_low',
+      'Analytical-Flexible Tendency': 'interp.m3_high',
+      'Intermediate / Practical & Dynamic': 'interp.m3_mid',
+      'Structured Support May Be Beneficial': 'interp.m3_low',
+      'Comfortable Perceived Environment': 'interp.m4_ok',
+      'Moderate Environmental Discomfort': 'interp.m4_mod',
+      'Elevated Environmental Discomfort': 'interp.m4_high',
+      'Lower Self-Reported Sensitivity': 'interp.s_low',
+      'Moderate Self-Reported Sensitivity': 'interp.s_mid',
+      'Higher Self-Reported Sensitivity': 'interp.s_high'
+    };
+    return map[text] ? t(map[text]) : text;
+  },
+  factor: function(text) {
+    var map = { 'Heat / Air': 'factor.heat', 'Acoustic / Noise': 'factor.noise', 'Lighting / Glare': 'factor.light', 'Cold / Drafts': 'factor.cold' };
+    return map[text] ? t(map[text]) : text;
+  },
+  niceName: function(raw) {
+    var base = String(raw || '').split('@')[0].replace(/[._-]+/g, ' ').trim();
+    return base.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+  },
 
   init: function() {
     this.lang = CognitiveStore.getLanguage();
     this.theme = CognitiveStore.getTheme();
-    this.applyTheme(this.theme);
     this.user = CognitiveStore.getCurrentUser();
     this.currentRole = this.user ? this.user.role : 'participant';
+    this.applyTheme(this.theme);
+    this.refreshChrome();
+    this.navigateHome();
+  },
+
+  // Re-render everything that depends on language / user
+  refreshChrome: function() {
+    window.applyStaticI18n();
     this.updateLanguageHeader();
     this.updateRoleHeader();
     this.updateAuthNav();
-    this.navigateHome();
-    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
+    this.applyTheme(this.theme);
   },
 
-  // ================= THEME CONTROLS (LIGHT & DARK) =================
+  // ================= THEME =================
   toggleTheme: function() {
-    const newTheme = this.theme === 'dark' ? 'light' : 'dark';
-    this.theme = newTheme;
-    CognitiveStore.setTheme(newTheme);
-    this.applyTheme(newTheme);
-    this.showToast('info', newTheme === 'dark' ? 'Tungi rejim yoqildi (Dark mode)' : 'Kunduzgi rejim yoqildi (Light mode)');
+    this.theme = this.theme === 'dark' ? 'light' : 'dark';
+    CognitiveStore.setTheme(this.theme);
+    this.applyTheme(this.theme);
+    this.showToast('info', this.theme === 'dark' ? t('theme.darkOn') : t('theme.lightOn'));
     this.renderCurrentView();
   },
 
   applyTheme: function(theme) {
-    const html = document.documentElement;
-    const sunIcon = document.getElementById('themeIconSun');
-    const moonIcon = document.getElementById('themeIconMoon');
-    const btn = document.getElementById('themeToggleBtn');
-
-    if (theme === 'dark') {
-      html.classList.add('dark');
-      if (sunIcon) sunIcon.classList.add('hidden');
-      if (moonIcon) moonIcon.classList.remove('hidden');
-      if (btn) btn.setAttribute('title', 'Kunduzgi rejim / Light mode');
-    } else {
-      html.classList.remove('dark');
-      if (sunIcon) sunIcon.classList.remove('hidden');
-      if (moonIcon) moonIcon.classList.add('hidden');
-      if (btn) btn.setAttribute('title', 'Tungi rejim / Dark mode');
-    }
+    var html = document.documentElement;
+    var btn = document.getElementById('themeToggleBtn');
+    if (theme === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
+    if (btn) btn.setAttribute('title', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
   },
 
-  // ================= LANGUAGE CONTROLS =================
+  // ================= LANGUAGE =================
   setLanguage: function(newLang) {
+    if (!window.I18N[newLang]) return;
     this.lang = newLang;
     CognitiveStore.setLanguage(newLang);
-    this.updateLanguageHeader();
     this.toggleLangDropdown(false);
+    this.refreshChrome();
     this.renderCurrentView();
-    this.showToast('info', `Til o'zgartirildi: ${newLang.toUpperCase()}`);
+    var names = { uz: 'O‘zbekcha', en: 'English', ru: 'Русский' };
+    this.showToast('info', t('lang.changed', { lang: names[newLang] }));
   },
 
-  toggleLangDropdown: function(forceState) {
-    const menu = document.getElementById('langDropdownMenu');
+  toggleLangDropdown: function(force) {
+    var menu = document.getElementById('langDropdownMenu');
     if (!menu) return;
-    if (forceState !== undefined) {
-      if (forceState) menu.classList.remove('hidden');
-      else menu.classList.add('hidden');
-    } else {
-      menu.classList.toggle('hidden');
-    }
+    if (force === undefined) menu.classList.toggle('hidden');
+    else if (force) menu.classList.remove('hidden'); else menu.classList.add('hidden');
   },
 
   updateLanguageHeader: function() {
-    const label = document.getElementById('currentLangLabel');
-    if (label) {
-      const names = { uz: "O‘zbekcha", en: "English", ru: "Русский" };
-      label.textContent = names[this.lang] || "O‘zbekcha";
-    }
-    ['uz', 'en', 'ru'].forEach(l => {
-      const chk = document.getElementById(`check-${l}`);
-      if (chk) {
-        if (l === this.lang) chk.classList.remove('hidden');
-        else chk.classList.add('hidden');
-      }
+    var label = document.getElementById('currentLangLabel');
+    var names = { uz: 'O‘zbekcha', en: 'English', ru: 'Русский' };
+    if (label) label.textContent = names[this.lang] || names.uz;
+    var self = this;
+    ['uz', 'en', 'ru'].forEach(function(l) {
+      var chk = document.getElementById('check-' + l);
+      if (chk) { if (l === self.lang) chk.classList.remove('hidden'); else chk.classList.add('hidden'); }
     });
   },
 
-  // ================= ROLE & ACCESS CONTROLS (RBAC) =================
+  // ================= ROLES =================
   switchRole: function(role) {
     if (!this.user) { this.openAuthModal('login'); return; }
     this.currentRole = role;
-    if (this.user) {
-      this.user.role = role;
-      CognitiveStore.setCurrentUser(this.user);
-    }
-    this.updateRoleHeader();
-    this.updateAuthNav();
+    this.user.role = role;
+    CognitiveStore.setCurrentUser(this.user);
+    this.refreshChrome();
     this.navigateHome();
-    this.showToast('info', `Rol almashtirildi: ${role.toUpperCase()}`);
+    this.showToast('info', t('role.switched', { role: t('role.' + role) }));
   },
 
   updateRoleHeader: function() {
-    ['participant', 'analyst', 'admin'].forEach(r => {
-      const btn = document.getElementById(`roleBtn-${r}`);
+    var self = this;
+    ['participant', 'analyst', 'admin'].forEach(function(r) {
+      var btn = document.getElementById('roleBtn-' + r);
       if (btn) {
-        if (r === this.currentRole) {
-          btn.className = "px-2.5 py-1 rounded-lg bg-brand-violet text-white font-bold transition shadow-sm";
-        } else {
-          btn.className = "px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-semibold transition";
-        }
+        btn.className = (r === self.currentRole && self.user)
+          ? 'px-2.5 py-1 rounded-lg bg-brand-violet text-white font-bold transition shadow-sm'
+          : 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-semibold transition';
       }
     });
-
-    const badge = document.getElementById('roleHeaderBadge');
+    var badge = document.getElementById('roleHeaderBadge');
     if (badge) {
-      const roleBadges = {
-        participant: '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-lavender text-brand-violet border border-brand-violet/20 flex items-center space-x-1"><i data-lucide="user" class="w-3.5 h-3.5 mr-1"></i>Talaba Paneli</span>',
-        analyst: '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 flex items-center space-x-1"><i data-lucide="activity" class="w-3.5 h-3.5 mr-1"></i>Mutaxassis Paneli</span>',
-        admin: '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 flex items-center space-x-1"><i data-lucide="shield-alert" class="w-3.5 h-3.5 mr-1"></i>Administrator Paneli</span>'
+      if (!this.user) { badge.innerHTML = ''; return; }
+      var styles = {
+        participant: 'bg-brand-lavender text-brand-violet border-brand-violet/20',
+        analyst: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        admin: 'bg-amber-100 text-amber-800 border-amber-200'
       };
-      badge.innerHTML = this.user ? (roleBadges[this.currentRole] || '') : '';
-      if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
+      badge.innerHTML = '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ' + styles[this.currentRole] + '">' + t('badge.' + this.currentRole) + '</span>';
     }
   },
 
   updateAuthNav: function() {
-    const c = document.getElementById('authNavControls');
+    var c = document.getElementById('authNavControls');
     if (!c) return;
     if (this.user) {
-      c.innerHTML = `
-        <div class="flex items-center space-x-2 pl-2">
-          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-violet to-brand-indigo text-white flex items-center justify-center font-bold text-xs shadow-sm">
-            ${this.user.name.charAt(0)}
-          </div>
-          <div class="hidden sm:block text-left cursor-pointer" onclick="App.openProfile()">
-            <div class="text-xs font-bold text-slate-800 leading-tight">${this.user.name}</div>
-            <div class="text-[10px] text-slate-400 capitalize">${this.currentRole}</div>
-          </div>
-          <button onclick="App.handleLogout()" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Chiqish">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-          </button>
-        </div>
-      `;
+      c.innerHTML =
+        '<div class="flex items-center space-x-2 pl-2">' +
+          '<div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-violet to-brand-indigo text-white flex items-center justify-center font-bold text-xs shadow-sm">' + this.esc(this.user.name.charAt(0).toUpperCase()) + '</div>' +
+          '<div class="hidden sm:block text-left cursor-pointer" onclick="App.openProfile()">' +
+            '<div class="text-xs font-bold text-slate-800 leading-tight">' + this.esc(this.user.name) + '</div>' +
+            '<div class="text-[10px] text-slate-400">' + t('role.' + this.currentRole) + '</div>' +
+          '</div>' +
+          '<button onclick="App.handleLogout()" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="' + t('nav.logout') + '">' +
+            '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>' +
+          '</button>' +
+        '</div>';
     } else {
-      c.innerHTML = `
-        <button onclick="App.openAuthModal('login')" class="px-3.5 py-1.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center space-x-1.5">
-          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-          <span>Kirish</span>
-        </button>
-      `;
+      c.innerHTML =
+        '<button onclick="App.openAuthModal(\'login\')" class="px-3.5 py-1.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition">' + t('nav.signIn') + '</button>';
     }
-    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
   },
 
   navigateHome: function() {
-    if (this.currentRole === 'analyst') {
-      this.currentView = 'analystOverview';
-    } else if (this.currentRole === 'admin') {
-      this.currentView = 'adminOverview';
-    } else {
-      this.currentView = 'home';
-    }
+    if (this.currentRole === 'analyst') this.currentView = 'analystOverview';
+    else if (this.currentRole === 'admin') this.currentView = 'adminOverview';
+    else this.currentView = 'home';
     this.renderCurrentView();
   },
 
-  renderCurrentView: function() {
-    const root = document.getElementById('appRoot');
-    if (!root) return;
+  destroyCharts: function() {
+    var self = this;
+    Object.keys(this.chartInstances).forEach(function(k) {
+      try { self.chartInstances[k].destroy(); } catch (e) {}
+    });
+    this.chartInstances = {};
+  },
 
+  renderCurrentView: function() {
+    var root = document.getElementById('appRoot');
+    if (!root) return;
+    this.destroyCharts();
+    // role guard: a view must match the active role
     if (!this.user) this.renderGuestLanding(root);
-    else if (this.currentView === 'home') this.renderStudentHome(root);
     else if (this.currentView === 'assessment') this.renderAssessmentEngine(root);
     else if (this.currentView === 'results') this.renderResultsPage(root);
     else if (this.currentView === 'profile') this.renderStudentProfile(root);
-    else if (this.currentView === 'history') this.renderStudentHistory(root);
     else if (this.currentView === 'analystOverview') this.renderAnalystDashboard(root);
     else if (this.currentView === 'adminOverview') this.renderAdminDashboard(root);
-
-    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
+    else this.renderStudentHome(root);
+    this.icons();
+    window.scrollTo(0, 0);
   },
 
-  // ================= VIEW: GUEST LANDING (before sign-in) =================
+  // ================= GUEST =================
   renderGuestLanding: function(container) {
-    container.innerHTML = `
-      <div class="max-w-3xl mx-auto py-12 text-center space-y-6">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-violet to-brand-indigo text-white mx-auto flex items-center justify-center shadow-lg">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">COGNITIVE platformasiga xush kelibsiz</h1>
-        <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-          Kognitiv qobiliyatlar, psixologik tayyorgarlik, qaror qabul qilish uslubi va atrof-muhit ta'sirini baholovchi 4 modulli, 40 savollik platforma. Davom etish uchun tizimga kiring yoki ro‘yxatdan o‘ting.
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button onclick="App.openAuthModal('login')" class="px-6 py-3 bg-brand-violet hover:bg-brand-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-brand-violet/25 transition">Kirish</button>
-          <button onclick="App.openAuthModal('register')" class="px-6 py-3 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold rounded-2xl shadow-sm transition">Ro‘yxatdan o‘tish</button>
-        </div>
-      </div>
-    `;
+    container.innerHTML =
+      '<div class="max-w-3xl mx-auto py-12 text-center space-y-6">' +
+        '<div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-violet to-brand-indigo text-white mx-auto flex items-center justify-center shadow-lg">' +
+          '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>' +
+        '</div>' +
+        '<h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">' + t('guest.title') + '</h1>' +
+        '<p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">' + t('guest.desc') + '</p>' +
+        '<div class="flex flex-wrap items-center justify-center gap-3 pt-2">' +
+          '<button onclick="App.openAuthModal(\'login\')" class="px-6 py-3 bg-brand-violet hover:bg-brand-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-brand-violet/25 transition">' + t('guest.login') + '</button>' +
+          '<button onclick="App.openAuthModal(\'register\')" class="px-6 py-3 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold rounded-2xl shadow-sm transition">' + t('guest.register') + '</button>' +
+        '</div>' +
+      '</div>';
   },
 
-  // ================= VIEW: STUDENT HOME (PREMIUM UX) =================
+  // ================= STUDENT HOME =================
   renderStudentHome: function(container) {
-    const u = this.user || { name: "Jasur Rahimov" };
-    const sessions = CognitiveStore.getUserSessions(u.id || "USR-001");
-    const lastSession = sessions.length > 0 ? sessions[0] : null;
+    var self = this;
+    var u = this.user;
+    var sessions = CognitiveStore.getUserSessions(u.id);
+    var last = sessions.length ? sessions[0] : null;
+    var dash = t('student.noData');
 
-    container.innerHTML = `
-      <div class="space-y-8 animate-in fade-in duration-200">
-        
-        <!-- Welcome Hero Banner -->
-        <div class="glass-card p-6 sm:p-8 rounded-3xl relative overflow-hidden bg-gradient-to-br from-white via-brand-50/50 to-brand-lavender/30 border border-brand-violet/10">
-          <div class="max-w-2xl space-y-3 relative z-10">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-lavender text-brand-violet text-xs font-bold">
-              <span class="w-2 h-2 rounded-full bg-brand-violet animate-pulse"></span>
-              <span>Kognitiv Rivojlanish Fazasi</span>
-            </div>
-            
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Xush kelibsiz, ${u.name}!
-            </h1>
-            
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Aqliy qobiliyatlaringiz qanday ishlashini kashf eting. Har bir baholash o'z fikrlash uslubingiz va aqliy salohiyatingizni chuqurroq anglashga yordam beradi.
-            </p>
+    function metric(title, value, max, note, color) {
+      return '<div class="glass-card p-5 rounded-2xl border-l-4 ' + color + '">' +
+        '<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">' + title + '</div>' +
+        (value === null
+          ? '<div class="text-base font-bold text-slate-400 mt-2">' + dash + '</div>'
+          : '<div class="text-2xl font-black text-slate-900 mt-1">' + value + ' <span class="text-xs font-normal text-slate-400">/ ' + max + '</span></div>') +
+        '<div class="text-[11px] text-slate-500 font-semibold mt-1">' + note + '</div></div>';
+    }
 
-            <div class="flex flex-wrap items-center gap-3 pt-4">
-              <button onclick="App.startAssessmentFlow()" class="px-6 py-3.5 bg-brand-violet hover:bg-brand-700 active:scale-98 text-white text-xs sm:text-sm font-bold rounded-2xl shadow-xl shadow-brand-violet/25 transition flex items-center space-x-2">
-                <i data-lucide="play" class="w-4 h-4 fill-white"></i>
-                <span>Kognitiv baholashni boshlash (40 savol)</span>
-              </button>
-              
-              <button onclick="App.openProfile()" class="px-5 py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-2xl shadow-sm transition flex items-center space-x-2">
-                <i data-lucide="user-check" class="w-4 h-4 text-brand-violet"></i>
-                <span>Mening kognitiv profilim</span>
-              </button>
-            </div>
-          </div>
+    var modulesHtml = window.COGNITIVE_MODULES.map(function(m) {
+      return '<div class="glass-card p-6 rounded-2xl card-hover flex flex-col justify-between space-y-4">' +
+        '<div class="flex items-start space-x-4">' +
+          '<div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ' + m.color + ' text-white flex items-center justify-center shadow-md shrink-0 font-black">M' + m.id + '</div>' +
+          '<div>' +
+            '<div class="flex items-center space-x-2">' +
+              '<span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">' + m.code + '</span>' +
+              '<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">' + t('student.minutes', { n: m.estimatedMinutes }) + '</span>' +
+            '</div>' +
+            '<h4 class="text-sm font-bold text-slate-900 mt-0.5">' + m.name[self.lang] + '</h4>' +
+            '<p class="text-xs text-slate-500 mt-1 leading-relaxed">' + m.desc[self.lang] + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">' +
+          '<span class="text-slate-400 font-medium">' + t('student.tenQ') + '</span>' +
+          '<button onclick="App.startAssessmentFlow(' + (m.id - 1) + ')" class="px-3.5 py-1.5 bg-slate-100 hover:bg-brand-violet hover:text-white rounded-xl font-bold transition">' + t('student.startModule') + '</button>' +
+        '</div></div>';
+    }).join('');
 
-          <!-- Decorative Vector Glow -->
-          <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-gradient-to-tr from-brand-violet/10 to-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
-        </div>
+    container.innerHTML =
+      '<div class="space-y-8">' +
+        '<div class="glass-card surface-grad p-6 sm:p-8 rounded-3xl relative overflow-hidden">' +
+          '<div class="max-w-2xl space-y-3 relative z-10">' +
+            '<div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-lavender text-brand-violet text-xs font-bold"><span class="w-2 h-2 rounded-full bg-brand-violet animate-pulse"></span><span>' + t('student.phase') + '</span></div>' +
+            '<h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">' + t('student.welcome', { name: this.esc(u.name) }) + '</h1>' +
+            '<p class="text-sm sm:text-base text-slate-600 leading-relaxed">' + t('student.sub') + '</p>' +
+            '<div class="flex flex-wrap items-center gap-3 pt-4">' +
+              '<button onclick="App.startAssessmentFlow()" class="px-6 py-3.5 bg-brand-violet hover:bg-brand-700 text-white text-xs sm:text-sm font-bold rounded-2xl shadow-xl shadow-brand-violet/25 transition">' + t('student.start') + '</button>' +
+              '<button onclick="App.openProfile()" class="px-5 py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-2xl shadow-sm transition">' + t('student.profileBtn') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
 
-        <!-- Quick Summary Metrics -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="glass-card p-5 rounded-2xl border-l-4 border-l-brand-violet">
-            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tugallangan testlar</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">${sessions.length} ta sessiya</div>
-            <div class="text-[11px] text-brand-violet font-semibold mt-1">To'liq 4 ta modul</div>
-          </div>
+        '<div class="grid grid-cols-2 md:grid-cols-4 gap-4">' +
+          '<div class="glass-card p-5 rounded-2xl border-l-4 border-l-brand-violet">' +
+            '<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">' + t('student.cardTests') + '</div>' +
+            '<div class="text-2xl font-black text-slate-900 mt-1">' + t('student.sessions', { n: sessions.length }) + '</div>' +
+            '<div class="text-[11px] text-brand-violet font-semibold mt-1">' + t('student.fourModules') + '</div>' +
+          '</div>' +
+          metric(t('student.cardFlex'), last ? last.module3.score : null, 40, last ? t('student.lastResult') : '', 'border-l-teal-500') +
+          metric(t('student.cardLogic'), last ? last.module2.score : null, 20, last ? t('student.lastResult') : '', 'border-l-sky-500') +
+          metric(t('student.cardPsych'), last ? last.module1.score : null, 36, last ? t('student.lastResult') : '', 'border-l-pink-500') +
+        '</div>' +
 
-          <div class="glass-card p-5 rounded-2xl border-l-4 border-l-teal-500">
-            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Kognitiv Moslashuv</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">${lastSession ? lastSession.module3.score : 34} <span class="text-xs font-normal text-slate-400">/ 40</span></div>
-            <div class="text-[11px] text-emerald-600 font-semibold mt-1">Analitik-moslashuvchan</div>
-          </div>
+        '<div class="space-y-4">' +
+          '<div class="flex items-center justify-between">' +
+            '<div><h3 class="text-lg font-bold text-slate-900">' + t('student.journey') + '</h3><p class="text-xs text-slate-500">' + t('student.journeySub') + '</p></div>' +
+            '<span class="text-xs font-mono text-brand-violet bg-brand-lavender px-3 py-1 rounded-full font-bold">' + t('student.badge40') + '</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + modulesHtml + '</div>' +
+        '</div>' +
 
-          <div class="glass-card p-5 rounded-2xl border-l-4 border-l-sky-500">
-            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mantiqiy Unumdorlik</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">${lastSession ? lastSession.module2.score : 17} <span class="text-xs font-normal text-slate-400">/ 20</span></div>
-            <div class="text-[11px] text-sky-600 font-semibold mt-1">Yuqori analitik qobiliyat</div>
-          </div>
-
-          <div class="glass-card p-5 rounded-2xl border-l-4 border-l-pink-500">
-            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Psixologik Tayyorgarlik</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">${lastSession ? lastSession.module1.score : 12} <span class="text-xs font-normal text-slate-400">/ 36</span></div>
-            <div class="text-[11px] text-emerald-600 font-semibold mt-1">Optimal holat</div>
-          </div>
-        </div>
-
-        <!-- SECTION: Your Cognitive Journey (4 Modules Visual Cards) -->
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-lg font-bold text-slate-900">Sizning Kognitiv Sayohatingiz (4 Modul)</h3>
-              <p class="text-xs text-slate-500">Baholash 4 ta ilmiy modul va 40 ta savoldan iborat.</p>
-            </div>
-            <span class="text-xs font-mono text-brand-violet bg-brand-lavender px-3 py-1 rounded-full font-bold">40 Ta Savol</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${window.COGNITIVE_MODULES.map(m => `
-              <div class="glass-card p-6 rounded-2xl card-hover flex flex-col justify-between space-y-4 border border-slate-200">
-                <div class="flex items-start space-x-4">
-                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${m.color} text-white flex items-center justify-center shadow-md shrink-0">
-                    <i data-lucide="${m.icon}" class="w-6 h-6"></i>
-                  </div>
-                  <div>
-                    <div class="flex items-center space-x-2">
-                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">${m.code}</span>
-                      <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">~${m.estimatedMinutes} daqiqa</span>
-                    </div>
-                    <h4 class="text-sm font-bold text-slate-900 mt-0.5">${m.name[this.lang]}</h4>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">${m.desc[this.lang]}</p>
-                  </div>
-                </div>
-
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span class="text-slate-400 font-medium">10 ta savol</span>
-                  <button onclick="App.startAssessmentFlow(${m.id - 1})" class="px-3.5 py-1.5 bg-slate-100 hover:bg-brand-violet hover:text-white rounded-xl font-bold transition flex items-center space-x-1">
-                    <span>Modulni boshlash</span>
-                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- Supportive Motivation System (Non-competitive) -->
-        <div class="glass-card p-6 rounded-2xl bg-gradient-to-r from-brand-lavender/40 via-white to-emerald-50/40 flex items-center justify-between border border-brand-violet/10">
-          <div class="flex items-center space-x-4">
-            <div class="w-12 h-12 rounded-2xl bg-brand-violet/10 text-brand-violet flex items-center justify-center shrink-0">
-              <i data-lucide="sparkles" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <h4 class="text-xs font-bold text-brand-violet uppercase tracking-wider">Kognitiv Izlanuvchi Yutug'i</h4>
-              <p class="text-xs text-slate-700 font-medium mt-0.5">"O'sish mukammallikdan emas, o'z fikrlash jarayonlaringizni tushunishdan boshlanadi."</p>
-            </div>
-          </div>
-          <button onclick="App.showToast('info', 'Yutuqlar real empirik faolligingiz asosida belgilanadi.')" class="hidden sm:inline-block px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-50 transition">
-            Batafsil
-          </button>
-        </div>
-
-      </div>
-    `;
+        '<div class="glass-card surface-grad p-6 rounded-2xl flex items-center justify-between">' +
+          '<div><h4 class="text-xs font-bold text-brand-violet uppercase tracking-wider">' + t('student.achTitle') + '</h4>' +
+          '<p class="text-xs text-slate-700 font-medium mt-1">“' + t('student.achQuote') + '”</p></div>' +
+          '<button onclick="App.showToast(\'info\', t(\'toast.achievements\'))" class="hidden sm:inline-block px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-50 transition">' + t('student.details') + '</button>' +
+        '</div>' +
+      '</div>';
   },
 
-  // ================= VIEW: 4-MODULE 40-QUESTION TEST RUNNER =================
-  startAssessmentFlow: function(targetModuleIdx = 0) {
+  // ================= ASSESSMENT =================
+  startAssessmentFlow: function(moduleIdx) {
     if (!this.user) { this.openAuthModal('login'); return; }
+    moduleIdx = moduleIdx || 0;
     this.testSession = {
       active: true,
-      currentModuleIdx: targetModuleIdx,
-      currentQuestionIdx: targetModuleIdx * 10,
+      currentModuleIdx: moduleIdx,
+      currentQuestionIdx: moduleIdx * 10,
       answers: {},
       startTime: Date.now(),
-      moduleStartTimes: [Date.now(), null, null, null],
       reviewMode: false
     };
     this.currentView = 'assessment';
@@ -1563,1021 +2292,556 @@ window.App = {
   },
 
   renderAssessmentEngine: function(container) {
-    const s = this.testSession;
-    const currentQ = window.COGNITIVE_QUESTIONS[s.currentQuestionIdx];
-    const currentMod = window.COGNITIVE_MODULES[currentQ.moduleId - 1];
-    const totalQ = window.COGNITIVE_QUESTIONS.length;
-    const answeredCount = Object.keys(s.answers).length;
-    const progressPercent = Math.round((answeredCount / totalQ) * 100);
+    var self = this;
+    var s = this.testSession;
+    if (s.reviewMode) { this.renderReviewScreen(container); return; }
 
-    // If review mode before submit
-    if (s.reviewMode) {
-      this.renderReviewScreen(container);
-      return;
+    var q = window.COGNITIVE_QUESTIONS[s.currentQuestionIdx];
+    var mod = window.COGNITIVE_MODULES[q.moduleId - 1];
+    var total = window.COGNITIVE_QUESTIONS.length;
+    var answered = Object.keys(s.answers).filter(function(k) { return s.answers[k] !== '' && s.answers[k] !== undefined; }).length;
+    var pct = Math.round((answered / total) * 100);
+
+    var steps = window.COGNITIVE_MODULES.map(function(m, idx) {
+      var isCurrent = s.currentModuleIdx === idx;
+      var isDone = s.currentQuestionIdx > (idx + 1) * 10 - 1;
+      var cls = isCurrent ? 'bg-brand-violet text-white border-brand-violet' : (isDone ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-400 border-slate-200');
+      var label = isDone ? '✓ ' + t('test.done') : (isCurrent ? '● ' + t('test.current') : t('test.waiting'));
+      return '<div class="py-2 rounded-xl border ' + cls + '"><span class="block">M' + m.id + '</span><span class="text-[9px] font-medium hidden sm:inline-block">' + label + '</span></div>';
+    }).join('');
+
+    var body;
+    if (q.type === 'choice') {
+      body = '<div class="space-y-2.5">' + q.options.map(function(opt, i) {
+        var sel = s.answers[q.id] === i;
+        return '<button onclick="App.selectChoiceAnswer(' + q.id + ',' + i + ')" class="w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-semibold transition flex items-center justify-between group focus:outline-none ' +
+          (sel ? 'border-brand-violet bg-brand-lavender/50 text-brand-violet shadow-sm' : 'border-slate-200 hover:border-brand-violet/50 hover:bg-slate-50 text-slate-800') + '">' +
+          '<span class="flex items-center space-x-3"><span class="w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs ' + (sel ? 'bg-brand-violet text-white' : 'bg-slate-100 text-slate-600') + '">' + String.fromCharCode(65 + i) + '</span><span>' + self.esc(opt.text[self.lang]) + '</span></span>' +
+          (sel ? '<span class="text-brand-violet font-bold">✓</span>' : '') + '</button>';
+      }).join('') + '</div>';
+    } else {
+      body = '<div class="space-y-3"><label class="block text-xs font-semibold text-slate-600">' + t('test.inputLabel') + '</label>' +
+        '<input type="text" id="textAnswerInput" value="' + this.esc(s.answers[q.id] || '') + '" oninput="App.saveTextAnswer(' + q.id + ', this.value)" placeholder="' + t('test.inputPh') + '" class="w-full p-4 text-sm font-mono rounded-2xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">' +
+        '<p class="text-[11px] text-slate-400">' + t('test.inputHint') + '</p></div>';
     }
 
-    container.innerHTML = `
-      <div class="max-w-3xl mx-auto space-y-6 animate-in fade-in duration-150">
-        
-        <!-- Module Progress Header -->
-        <div class="glass-card p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-slate-200 shadow-sm">
-          <div>
-            <div class="flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-brand-violet animate-pulse"></span>
-              <span class="text-[11px] font-bold text-brand-violet uppercase tracking-wider font-mono">${currentMod.name[this.lang]}</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-800 mt-0.5">Savol: ${s.currentQuestionIdx + 1} / 40 (Modul bo'yicha ${((s.currentQuestionIdx % 10) + 1)} / 10)</h3>
-          </div>
-
-          <div class="flex items-center space-x-3 text-xs font-semibold">
-            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">Javob berildi: ${answeredCount} / 40</span>
-            <button onclick="App.cancelAssessment()" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="To'xtatish">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- 4 Modules Step Indicator -->
-        <div class="grid grid-cols-4 gap-2 text-center text-[10px] font-bold">
-          ${window.COGNITIVE_MODULES.map((m, idx) => {
-            const isDone = s.currentQuestionIdx > (idx + 1) * 10 - 1;
-            const isCurrent = s.currentModuleIdx === idx;
-            return `
-              <div class="py-2 rounded-xl transition border ${isCurrent ? 'bg-brand-violet text-white border-brand-violet' : isDone ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-400 border-slate-200'}">
-                <span class="block">${m.code.split('_')[0]}</span>
-                <span class="text-[9px] font-medium hidden sm:inline-block">${isDone ? '✓ Bajarildi' : isCurrent ? '● Jarayonda' : 'Kutilmoqda'}</span>
-              </div>
-            `;
-          }).join('')}
-        </div>
-
-        <!-- Overall Progress Bar -->
-        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-          <div class="bg-brand-violet h-full transition-all duration-300" style="width: ${progressPercent}%"></div>
-        </div>
-
-        <!-- Question Card -->
-        <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6 border border-slate-200 shadow-sm">
-          
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs text-slate-400">
-              <span class="font-semibold uppercase tracking-wider text-brand-violet">Qiyinchilik: ${currentQ.difficulty.toUpperCase()}</span>
-              <span>ID: #${currentQ.id}</span>
-            </div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug whitespace-pre-line">
-              ${currentQ.text[this.lang]}
-            </h2>
-          </div>
-
-          <!-- Question Body: Options or Input -->
-          <div class="space-y-3 pt-2">
-            ${currentQ.type === 'choice' ? `
-              <div class="space-y-2.5">
-                ${currentQ.options.map((opt, optIdx) => {
-                  const isSelected = s.answers[currentQ.id] === optIdx;
-                  return `
-                    <button onclick="App.selectChoiceAnswer(${currentQ.id}, ${optIdx})" class="w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-semibold transition flex items-center justify-between group focus:outline-none ${isSelected ? 'border-brand-violet bg-brand-lavender/50 text-brand-violet shadow-sm' : 'border-slate-200 hover:border-brand-violet/50 hover:bg-slate-50 text-slate-800'}">
-                      <div class="flex items-center space-x-3">
-                        <span class="w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs transition ${isSelected ? 'bg-brand-violet text-white' : 'bg-slate-100 text-slate-600 group-hover:bg-brand-violet group-hover:text-white'}">
-                          ${String.fromCharCode(65 + optIdx)}
-                        </span>
-                        <span>${opt.text[this.lang]}</span>
-                      </div>
-                      ${isSelected ? '<i data-lucide="check" class="w-4 h-4 text-brand-violet font-bold"></i>' : ''}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            ` : `
-              <div class="space-y-3">
-                <label class="block text-xs font-semibold text-slate-600">Javobingizni quyidagi maydonga kiriting (vergul bilan):</label>
-                <input type="text" id="textAnswerInput" value="${s.answers[currentQ.id] || ''}" oninput="App.saveTextAnswer(${currentQ.id}, this.value)" placeholder="${currentQ.placeholder || 'Javobingizni kiriting...'}" class="w-full p-4 text-sm font-mono rounded-2xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition">
-                <p class="text-[11px] text-slate-400">Masalan: 31, 18, 9, 4</p>
-              </div>
-            `}
-          </div>
-
-          <!-- Navigation Footer inside Card -->
-          <div class="pt-6 border-t border-slate-100 flex items-center justify-between">
-            <button onclick="App.prevQuestion()" ${s.currentQuestionIdx === 0 ? 'disabled' : ''} class="px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 disabled:opacity-30 disabled:pointer-events-none transition flex items-center space-x-1">
-              <i data-lucide="chevron-left" class="w-4 h-4"></i>
-              <span>Oldingi</span>
-            </button>
-
-            ${s.currentQuestionIdx < totalQ - 1 ? `
-              <button onclick="App.nextQuestion()" class="px-5 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center space-x-1.5">
-                <span>Keyingisi</span>
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </button>
-            ` : `
-              <button onclick="App.openReviewScreen()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center space-x-1.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                <span>Ko‘rib chiqish & Yakunlash</span>
-              </button>
-            `}
-          </div>
-
-        </div>
-
-      </div>
-    `;
+    var isLast = s.currentQuestionIdx === total - 1;
+    container.innerHTML =
+      '<div class="max-w-3xl mx-auto space-y-6">' +
+        '<div class="glass-card p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+          '<div><div class="flex items-center space-x-2"><span class="w-2 h-2 rounded-full bg-brand-violet animate-pulse"></span><span class="text-[11px] font-bold text-brand-violet uppercase tracking-wider">' + mod.name[this.lang] + '</span></div>' +
+          '<h3 class="text-sm font-bold text-slate-800 mt-0.5">' + t('test.moduleOf', { n: s.currentQuestionIdx + 1, total: total, m: (s.currentQuestionIdx % 10) + 1 }) + '</h3></div>' +
+          '<div class="flex items-center space-x-3 text-xs font-semibold"><span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">' + t('test.answered', { n: answered, total: total }) + '</span>' +
+          '<button onclick="App.cancelAssessment()" class="px-2.5 py-1 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">' + t('test.stop') + '</button></div>' +
+        '</div>' +
+        '<div class="grid grid-cols-4 gap-2 text-center text-[10px] font-bold">' + steps + '</div>' +
+        '<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-brand-violet h-full transition-all duration-300" style="width:' + pct + '%"></div></div>' +
+        '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6">' +
+          '<div class="space-y-2"><div class="flex items-center justify-between text-xs text-slate-400"><span class="font-semibold uppercase tracking-wider text-brand-violet">' + t('test.difficulty', { d: t('diff.' + q.difficulty) }) + '</span></div>' +
+          '<h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug whitespace-pre-line">' + this.esc(q.text[this.lang]) + '</h2></div>' +
+          '<div class="pt-2">' + body + '</div>' +
+          '<div class="pt-6 border-t border-slate-100 flex items-center justify-between">' +
+            '<button onclick="App.prevQuestion()" ' + (s.currentQuestionIdx === 0 ? 'disabled' : '') + ' class="px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 disabled:opacity-30 disabled:pointer-events-none transition">← ' + t('test.prev') + '</button>' +
+            (isLast
+              ? '<button onclick="App.openReviewScreen()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition">' + t('test.reviewFinish') + '</button>'
+              : '<button onclick="App.nextQuestion()" class="px-5 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition">' + t('test.next') + ' →</button>') +
+          '</div>' +
+        '</div>' +
+      '</div>';
   },
 
   selectChoiceAnswer: function(qId, optIdx) {
     this.testSession.answers[qId] = optIdx;
-    // Auto advance smoothly
-    setTimeout(() => {
-      this.nextQuestion();
-    }, 220);
+    var self = this;
+    setTimeout(function() { self.nextQuestion(); }, 220);
   },
-
-  saveTextAnswer: function(qId, val) {
-    this.testSession.answers[qId] = val;
-  },
-
+  saveTextAnswer: function(qId, val) { this.testSession.answers[qId] = val; },
   prevQuestion: function() {
-    if (this.testSession.currentQuestionIdx > 0) {
-      this.testSession.currentQuestionIdx--;
-      this.testSession.currentModuleIdx = Math.floor(this.testSession.currentQuestionIdx / 10);
-      this.renderCurrentView();
-    }
+    var s = this.testSession;
+    if (s.currentQuestionIdx > 0) { s.currentQuestionIdx--; s.currentModuleIdx = Math.floor(s.currentQuestionIdx / 10); this.renderCurrentView(); }
   },
-
   nextQuestion: function() {
-    if (this.testSession.currentQuestionIdx < window.COGNITIVE_QUESTIONS.length - 1) {
-      this.testSession.currentQuestionIdx++;
-      this.testSession.currentModuleIdx = Math.floor(this.testSession.currentQuestionIdx / 10);
-      this.renderCurrentView();
-    } else {
-      this.openReviewScreen();
-    }
+    var s = this.testSession;
+    if (s.currentQuestionIdx < window.COGNITIVE_QUESTIONS.length - 1) {
+      s.currentQuestionIdx++; s.currentModuleIdx = Math.floor(s.currentQuestionIdx / 10); this.renderCurrentView();
+    } else { this.openReviewScreen(); }
   },
+  openReviewScreen: function() { this.testSession.reviewMode = true; this.renderCurrentView(); },
+  closeReview: function() { this.testSession.reviewMode = false; this.renderCurrentView(); },
 
-  openReviewScreen: function() {
-    this.testSession.reviewMode = true;
-    this.renderCurrentView();
+  answeredCount: function() {
+    var s = this.testSession;
+    return window.COGNITIVE_QUESTIONS.filter(function(q) { return s.answers[q.id] !== undefined && s.answers[q.id] !== ''; }).length;
   },
 
   renderReviewScreen: function(container) {
-    const s = this.testSession;
-    const totalQ = window.COGNITIVE_QUESTIONS.length;
-    const answeredCount = Object.keys(s.answers).length;
-    const unansweredCount = totalQ - answeredCount;
-
-    container.innerHTML = `
-      <div class="max-w-2xl mx-auto space-y-6 animate-in fade-in duration-200">
-        
-        <div class="glass-card p-6 sm:p-8 rounded-3xl text-center space-y-4 border border-slate-200 shadow-sm">
-          <div class="w-16 h-16 rounded-2xl bg-brand-lavender text-brand-violet mx-auto flex items-center justify-center">
-            <i data-lucide="clipboard-check" class="w-8 h-8"></i>
-          </div>
-
-          <h2 class="text-xl font-bold text-slate-900">Baholashni yakunlashdan oldin tekshiruv</h2>
-          <p class="text-xs text-slate-500 max-w-md mx-auto">
-            Siz barcha 4 ta modul bo'yicha savollarni ko'rib chiqdingiz. Belgilanmagan savollarga qaytishingiz mumkin.
-          </p>
-
-          <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto text-center pt-2">
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
-              <span class="text-[10px] font-bold text-slate-400 block uppercase">Javob berilgan</span>
-              <span class="text-xl font-black text-emerald-600">${answeredCount} / 40</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
-              <span class="text-[10px] font-bold text-slate-400 block uppercase">Qoldirilgan</span>
-              <span class="text-xl font-black ${unansweredCount > 0 ? 'text-amber-600' : 'text-slate-400'}">${unansweredCount} ta</span>
-            </div>
-          </div>
-
-          <!-- 40 Questions Grid Indicator -->
-          <div class="pt-4 border-t border-slate-100">
-            <h4 class="text-xs font-bold text-slate-700 mb-3 text-left">Barcha savollar holati:</h4>
-            <div class="grid grid-cols-10 gap-1.5">
-              ${window.COGNITIVE_QUESTIONS.map((q, idx) => {
-                const hasAnswer = s.answers[q.id] !== undefined && s.answers[q.id] !== '';
-                return `
-                  <button onclick="App.jumpToQuestion(${idx})" class="w-7 h-7 rounded-lg text-[10px] font-bold flex items-center justify-center transition ${hasAnswer ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-400 hover:bg-brand-lavender'}">
-                    ${idx + 1}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <!-- Submission Actions -->
-          <div class="flex items-center justify-center space-x-3 pt-6">
-            <button onclick="App.testSession.reviewMode = false; App.renderCurrentView();" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
-              Savollarga qaytish
-            </button>
-            <button onclick="App.finalizeAssessment()" class="px-6 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-violet/25 transition flex items-center space-x-2">
-              <i data-lucide="check" class="w-4 h-4"></i>
-              <span>Yakunlash va Natijalarni hisoblash</span>
-            </button>
-          </div>
-
-        </div>
-
-      </div>
-    `;
+    var s = this.testSession;
+    var total = window.COGNITIVE_QUESTIONS.length;
+    var answered = this.answeredCount();
+    var grid = window.COGNITIVE_QUESTIONS.map(function(q, idx) {
+      var has = s.answers[q.id] !== undefined && s.answers[q.id] !== '';
+      return '<button onclick="App.jumpToQuestion(' + idx + ')" class="w-7 h-7 rounded-lg text-[10px] font-bold flex items-center justify-center transition ' + (has ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-400 hover:bg-brand-lavender') + '">' + (idx + 1) + '</button>';
+    }).join('');
+    container.innerHTML =
+      '<div class="max-w-2xl mx-auto space-y-6"><div class="glass-card p-6 sm:p-8 rounded-3xl text-center space-y-4">' +
+        '<h2 class="text-xl font-bold text-slate-900">' + t('review.title') + '</h2>' +
+        '<p class="text-xs text-slate-500 max-w-md mx-auto">' + t('review.desc') + '</p>' +
+        '<div class="grid grid-cols-2 gap-4 max-w-sm mx-auto text-center pt-2">' +
+          '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-100"><span class="text-[10px] font-bold text-slate-400 block uppercase">' + t('review.answered') + '</span><span class="text-xl font-black text-emerald-600">' + answered + ' / ' + total + '</span></div>' +
+          '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-100"><span class="text-[10px] font-bold text-slate-400 block uppercase">' + t('review.skipped') + '</span><span class="text-xl font-black ' + (total - answered > 0 ? 'text-amber-600' : 'text-slate-400') + '">' + t('review.count', { n: total - answered }) + '</span></div>' +
+        '</div>' +
+        '<div class="pt-4 border-t border-slate-100"><h4 class="text-xs font-bold text-slate-700 mb-3 text-left">' + t('review.allQ') + '</h4><div class="grid grid-cols-10 gap-1.5">' + grid + '</div></div>' +
+        '<div class="flex items-center justify-center space-x-3 pt-6">' +
+          '<button onclick="App.closeReview()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">' + t('review.back') + '</button>' +
+          '<button onclick="App.finalizeAssessment()" class="px-6 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-violet/25 transition">' + t('review.submit') + '</button>' +
+        '</div></div></div>';
   },
 
   jumpToQuestion: function(idx) {
-    this.testSession.reviewMode = false;
-    this.testSession.currentQuestionIdx = idx;
-    this.testSession.currentModuleIdx = Math.floor(idx / 10);
+    var s = this.testSession;
+    s.reviewMode = false; s.currentQuestionIdx = idx; s.currentModuleIdx = Math.floor(idx / 10);
     this.renderCurrentView();
   },
 
   cancelAssessment: function() {
-    if (confirm("Rostdan ham baholash jarayonini to'xtatmoqchimisiz? Natijalar saqlanmaydi.")) {
-      this.testSession.active = false;
-      this.navigateHome();
-    }
+    if (confirm(t('test.cancelConfirm'))) { this.testSession.active = false; this.navigateHome(); }
   },
 
   finalizeAssessment: function() {
-    const s = this.testSession;
-    const scores = window.calculateCognitiveAssessmentScores(s.answers);
-    const u = this.user || { id: "USR-001", name: "Jasur Rahimov" };
-
-    const newSession = {
-      sessionId: "SESS-" + Math.floor(1000 + Math.random() * 9000),
+    var s = this.testSession;
+    var missing = window.COGNITIVE_QUESTIONS.length - this.answeredCount();
+    if (missing > 0 && !confirm(t('review.confirm', { n: missing }))) return;
+    var scores = window.calculateCognitiveAssessmentScores(s.answers);
+    var u = this.user;
+    var session = {
+      sessionId: 'SESS-' + Date.now().toString(36).toUpperCase(),
       userId: u.id,
       participantName: u.name,
       completedAt: new Date().toISOString(),
-      module1: scores.module1,
-      module2: scores.module2,
-      module3: scores.module3,
-      module4: scores.module4,
+      module1: scores.module1, module2: scores.module2, module3: scores.module3, module4: scores.module4,
       dimensions: scores.dimensions,
       durationSeconds: Math.round((Date.now() - s.startTime) / 1000)
     };
-
-    CognitiveStore.saveSession(newSession);
-    this.testSession.active = false;
-    this.lastResultSession = newSession;
+    CognitiveStore.saveSession(session);
+    s.active = false;
+    this.lastResultSession = session;
     this.currentView = 'results';
     this.renderCurrentView();
-    this.showToast('success', 'Kognitiv baholash muvaffaqiyatli yakunlandi!');
+    this.showToast('success', t('toast.assessmentDone'));
   },
 
-  // ================= VIEW: ASSESSMENT RESULTS SCREEN =================
+  // ================= RESULTS =================
   renderResultsPage: function(container) {
-    const res = this.lastResultSession || CognitiveStore.getSessions()[0];
+    var res = this.lastResultSession || CognitiveStore.getUserSessions(this.user.id)[0];
+    if (!res) { this.currentView = 'home'; this.renderStudentHome(container); return; }
+    var m1 = res.module1, m2 = res.module2, m3 = res.module3, m4 = res.module4;
 
-    container.innerHTML = `
-      <div class="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-200">
-        
-        <!-- Result Header -->
-        <div class="glass-card p-6 sm:p-8 rounded-3xl text-center space-y-3 bg-gradient-to-br from-white via-brand-50/50 to-brand-lavender/30 border border-brand-violet/10 shadow-sm">
-          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center shadow-lg shadow-emerald-500/10">
-            <i data-lucide="award" class="w-8 h-8"></i>
-          </div>
+    function card(color, title, range, big, bigUnit, interpText, lines) {
+      return '<div class="glass-card p-6 rounded-2xl border-l-4 ' + color + ' space-y-3">' +
+        '<div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">' + title + '</span><span class="text-xs font-bold text-slate-400">' + range + '</span></div>' +
+        '<div class="text-2xl font-black text-slate-900">' + big + ' <span class="text-xs font-normal text-slate-400">' + bigUnit + '</span></div>' +
+        '<p class="text-xs font-semibold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200">' + interpText + '</p>' +
+        lines.map(function(l) { return '<p class="text-[11px] text-slate-500">' + l + '</p>'; }).join('') + '</div>';
+    }
 
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Sizning kognitiv baholashingiz yakunlandi!</h2>
-          <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-            Ushbu natijalar sizning doimiy qobiliyatingizni emas, balki ayni paytdagi kognitiv holatingiz va fikrlash uslubingizni aks ettiradi.
-          </p>
-          <div class="text-[11px] font-mono text-slate-400">Sessiya ID: ${res.sessionId} — ${new Date(res.completedAt).toLocaleString()}</div>
-        </div>
-
-        <!-- 4 Distinct Research Modules Results Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          
-          <!-- Module 1 -->
-          <div class="glass-card p-6 rounded-2xl border-l-4 border-l-rose-500 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono font-bold text-rose-600 uppercase">1-Modul: Psixologik Holat</span>
-              <span class="text-xs font-bold text-slate-400">9 - 36 oraliq</span>
-            </div>
-            <div class="text-2xl font-black text-slate-900">${res.module1.score} <span class="text-xs font-normal text-slate-400">ball</span></div>
-            <p class="text-xs font-semibold text-rose-700 bg-rose-50 p-2.5 rounded-xl border border-rose-200">
-              ${res.module1.interpretation}
-            </p>
-            <p class="text-[11px] text-slate-500">Kofein/tashqi chalg'ituvchilar kovariati: Daraja ${res.module1.covariateStimulant} / 3</p>
-          </div>
-
-          <!-- Module 2 -->
-          <div class="glass-card p-6 rounded-2xl border-l-4 border-l-brand-violet space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono font-bold text-brand-violet uppercase">2-Modul: Kognitiv Qobiliyatlar</span>
-              <span class="text-xs font-bold text-slate-400">Max: 20 ball</span>
-            </div>
-            <div class="text-2xl font-black text-brand-violet">${res.module2.score} <span class="text-xs font-normal text-slate-400">/ 20</span></div>
-            <p class="text-xs font-semibold text-brand-violet bg-brand-lavender/60 p-2.5 rounded-xl border border-brand-violet/20">
-              ${res.module2.interpretation}
-            </p>
-            <p class="text-[11px] text-slate-500">To'g'ri javoblar: ${res.module2.correctCount} / 10 ta savol</p>
-          </div>
-
-          <!-- Module 3 -->
-          <div class="glass-card p-6 rounded-2xl border-l-4 border-l-teal-500 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono font-bold text-teal-600 uppercase">3-Modul: Moslashuvchanlik</span>
-              <span class="text-xs font-bold text-slate-400">10 - 40 oraliq</span>
-            </div>
-            <div class="text-2xl font-black text-teal-700">${res.module3.score} <span class="text-xs font-normal text-slate-400">ball</span></div>
-            <p class="text-xs font-semibold text-teal-800 bg-teal-50 p-2.5 rounded-xl border border-teal-200">
-              Yetakchi uslub: ${res.module3.dominantStyleName}
-            </p>
-            <p class="text-[11px] text-slate-500">Holat: ${res.module3.interpretation}</p>
-          </div>
-
-          <!-- Module 4 -->
-          <div class="glass-card p-6 rounded-2xl border-l-4 border-l-sky-500 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono font-bold text-sky-600 uppercase">4-Modul: Atrof-muhit ta'siri</span>
-              <span class="text-xs font-bold text-slate-400">7 - 28 oraliq</span>
-            </div>
-            <div class="text-2xl font-black text-sky-800">${res.module4.discomfortScore} <span class="text-xs font-normal text-slate-400">diskomfort</span></div>
-            <p class="text-xs font-semibold text-sky-800 bg-sky-50 p-2.5 rounded-xl border border-sky-200">
-              ${res.module4.discomfortInterp}
-            </p>
-            <p class="text-[11px] text-slate-500">Asosiy sezgir omil: ${res.module4.dominantFactor}</p>
-          </div>
-
-        </div>
-
-        <!-- Radar Visualization & Action Toolbar -->
-        <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Ko‘p o‘lchovli Kognitiv Radar Profili</h3>
-              <p class="text-xs text-slate-500">Neyropsixologik o'lchovlar bo'yicha ko'rsatkichlar</p>
-            </div>
-            <button onclick="window.print()" class="px-4 py-2 bg-slate-100 hover:bg-brand-violet hover:text-white rounded-xl text-xs font-bold transition flex items-center space-x-1.5">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span>Chop etish / PDF</span>
-            </button>
-          </div>
-
-          <div class="relative h-80 w-full flex items-center justify-center">
-            <canvas id="resultsRadarChart"></canvas>
-          </div>
-        </div>
-
-        <!-- Return Actions -->
-        <div class="flex items-center justify-center space-x-4">
-          <button onclick="App.navigateHome()" class="px-6 py-3 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-2xl shadow-lg transition">
-            Bosh sahifaga qaytish
-          </button>
-          <button onclick="App.switchRole('analyst')" class="px-6 py-3 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold rounded-2xl shadow-sm transition">
-            Mutaxassis tahlilida ko'rish
-          </button>
-        </div>
-
-      </div>
-    `;
-
-    setTimeout(() => {
-      this.initRadarChart('resultsRadarChart', res.dimensions);
-    }, 60);
+    container.innerHTML =
+      '<div class="max-w-4xl mx-auto space-y-8">' +
+        '<div class="glass-card surface-grad p-6 sm:p-8 rounded-3xl text-center space-y-3">' +
+          '<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">' + t('results.title') + '</h2>' +
+          '<p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">' + t('results.desc') + '</p>' +
+          '<div class="text-[11px] font-mono text-slate-400">' + t('results.session') + ': ' + this.esc(res.sessionId) + ' — ' + this.fmtDate(res.completedAt, true) + '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+          card('border-l-rose-500', t('results.m1'), t('results.range', { a: 9, b: 36 }), m1.score, t('results.points'), this.interp(m1.interpretation), [t('results.covariate', { n: m1.covariateStimulant })]) +
+          card('border-l-brand-violet', t('results.m2'), t('results.max', { n: 20 }), m2.score, '/ 20', this.interp(m2.interpretation), [t('results.correct', { n: m2.correctCount })]) +
+          card('border-l-teal-500', t('results.m3'), t('results.range', { a: 10, b: 40 }), m3.score, t('results.points'), this.interp(m3.interpretation), [t('results.dominantStyle', { s: t('style.' + m3.dominantStyle) })]) +
+          card('border-l-sky-500', t('results.m4'), t('results.range', { a: 7, b: 28 }), m4.discomfortScore, t('results.discomfort'), this.interp(m4.discomfortInterp), [t('results.sensitivity', { n: m4.sensitivityScore, s: this.interp(m4.sensitivityInterp) }), t('results.dominantFactor', { f: this.factor(m4.dominantFactor) })]) +
+        '</div>' +
+        '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6">' +
+          '<div class="flex items-center justify-between"><div><h3 class="text-base font-bold text-slate-900">' + t('results.radarTitle') + '</h3><p class="text-xs text-slate-500">' + t('results.radarSub') + '</p></div>' +
+          '<button onclick="window.print()" class="px-4 py-2 bg-slate-100 hover:bg-brand-violet hover:text-white rounded-xl text-xs font-bold transition">' + t('results.print') + '</button></div>' +
+          '<div class="relative h-80 w-full"><canvas id="resultsRadarChart"></canvas></div>' +
+          '<p class="text-[11px] text-slate-400 text-center">' + t('results.disclaimer') + '</p>' +
+        '</div>' +
+        '<div class="flex items-center justify-center"><button onclick="App.navigateHome()" class="px-6 py-3 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-2xl shadow-lg transition">' + t('results.home') + '</button></div>' +
+      '</div>';
+    var dims = res.dimensions;
+    var self = this;
+    setTimeout(function() { self.initRadarChart('resultsRadarChart', dims); }, 30);
   },
 
-  // ================= VIEW: STUDENT COGNITIVE PROFILE =================
+  // ================= PROFILE =================
   openProfile: function() {
+    if (!this.user) { this.openAuthModal('login'); return; }
     this.currentView = 'profile';
     this.renderCurrentView();
   },
 
   renderStudentProfile: function(container) {
-    const u = this.user || { name: "Jasur Rahimov" };
-    const sessions = CognitiveStore.getUserSessions(u.id || "USR-001");
-    const lastSession = sessions[0] || CognitiveStore.getSessions()[0];
+    var u = this.user;
+    var sessions = CognitiveStore.getUserSessions(u.id);
+    var last = sessions[0];
+    var self = this;
+    var dimsHtml = last ? Object.keys(last.dimensions).map(function(key) {
+      var val = last.dimensions[key];
+      return '<div><div class="flex justify-between font-semibold mb-1 text-xs"><span class="text-slate-700">' + t('dim.' + key) + '</span><span class="font-bold text-brand-violet">' + val + '%</span></div>' +
+        '<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-brand-violet h-full rounded-full" style="width:' + val + '%"></div></div></div>';
+    }).join('') : '';
 
-    container.innerHTML = `
-      <div class="max-w-4xl mx-auto space-y-6 animate-in fade-in duration-150">
-        <div class="glass-card p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-slate-200">
-          <div class="flex items-center space-x-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-violet to-brand-indigo text-white flex items-center justify-center font-black text-2xl shadow-lg">
-              ${u.name.charAt(0)}
-            </div>
-            <div>
-              <h2 class="text-xl font-bold text-slate-900">${u.name}</h2>
-              <p class="text-xs text-slate-500 font-mono">ID: ${u.id || 'USR-001'} • ${u.institution || 'Tashkent IT University'}</p>
-              <div class="flex items-center space-x-2 mt-1">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Faol tadqiqot ishtirokchisi</span>
-                <span class="text-xs text-slate-400">Tug'ilgan sana: ${u.dob || '2002-04-12'}</span>
-              </div>
-            </div>
-          </div>
-
-          <button onclick="App.startAssessmentFlow()" class="px-5 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center space-x-1.5">
-            <i data-lucide="play" class="w-4 h-4 fill-white"></i>
-            <span>Yangi test topshirish</span>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <div class="glass-card p-6 rounded-3xl md:col-span-7 flex flex-col justify-between">
-            <h3 class="text-sm font-bold text-slate-900 mb-2">Shaxsiy Kognitiv Profil (Radar)</h3>
-            <div class="relative h-72 w-full">
-              <canvas id="profileRadarChart"></canvas>
-            </div>
-          </div>
-
-          <div class="glass-card p-6 rounded-3xl md:col-span-5 space-y-4">
-            <h3 class="text-sm font-bold text-slate-900">Neyropsixologik o'lchovlar</h3>
-            <div class="space-y-3 text-xs">
-              ${Object.entries(lastSession.dimensions).map(([key, val]) => `
-                <div>
-                  <div class="flex justify-between font-semibold mb-1">
-                    <span class="capitalize text-slate-700">${key.replace(/([A-Z])/g, ' $1')}</span>
-                    <span class="font-bold text-brand-violet">${val}%</span>
-                  </div>
-                  <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                    <div class="bg-brand-violet h-full rounded-full" style="width: ${val}%"></div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    setTimeout(() => {
-      this.initRadarChart('profileRadarChart', lastSession.dimensions);
-    }, 60);
+    container.innerHTML =
+      '<div class="max-w-4xl mx-auto space-y-6">' +
+        '<div class="glass-card p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
+          '<div class="flex items-center space-x-4">' +
+            '<div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-violet to-brand-indigo text-white flex items-center justify-center font-black text-2xl shadow-lg">' + this.esc(u.name.charAt(0).toUpperCase()) + '</div>' +
+            '<div><h2 class="text-xl font-bold text-slate-900">' + this.esc(u.name) + '</h2>' +
+            '<p class="text-xs text-slate-500 font-mono">' + t('profile.id', { id: this.esc(u.id) }) + (u.institution ? ' • ' + this.esc(u.institution) : '') + '</p>' +
+            '<div class="flex items-center space-x-2 mt-1"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">' + t('profile.active') + '</span>' +
+            (u.dob ? '<span class="text-xs text-slate-400">' + t('profile.dob', { d: this.esc(u.dob) }) + '</span>' : '') + '</div></div>' +
+          '</div>' +
+          '<button onclick="App.startAssessmentFlow()" class="px-5 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition">' + t('profile.newTest') + '</button>' +
+        '</div>' +
+        (last
+          ? '<div class="grid grid-cols-1 md:grid-cols-12 gap-6">' +
+              '<div class="glass-card p-6 rounded-3xl md:col-span-7"><h3 class="text-sm font-bold text-slate-900 mb-2">' + t('profile.title') + '</h3><div class="relative h-72 w-full"><canvas id="profileRadarChart"></canvas></div></div>' +
+              '<div class="glass-card p-6 rounded-3xl md:col-span-5 space-y-4"><h3 class="text-sm font-bold text-slate-900">' + t('profile.dims') + '</h3><div class="space-y-3">' + dimsHtml + '</div></div>' +
+            '</div>'
+          : '<div class="glass-card p-8 rounded-3xl text-center text-sm text-slate-500">' + t('profile.empty') + '</div>');
+    if (last) setTimeout(function() { self.initRadarChart('profileRadarChart', last.dimensions); }, 30);
   },
 
-  // ================= VIEW: ANALYST DASHBOARD & AI ASSISTANT =================
+  // ================= ANALYST =================
   renderAnalystDashboard: function(container) {
-    const sessions = CognitiveStore.getSessions();
-    const participants = CognitiveStore.getUsers().filter(u => u.role === 'participant');
-    const selectedSess = sessions.find(s => s.userId === this.selectedParticipantId) || sessions[0];
+    var self = this;
+    var sessions = CognitiveStore.getSessions();
+    var uniqueUsers = {};
+    sessions.forEach(function(s) { uniqueUsers[s.userId] = true; });
+    var participants = Object.keys(uniqueUsers).length;
+    var sel = sessions.find(function(s) { return s.sessionId === self.selectedSessionId; }) || sessions[0];
 
-    container.innerHTML = `
-      <div class="space-y-6 animate-in fade-in duration-150">
-        
-        <!-- Specialist Header -->
-        <div class="glass-card p-6 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-indigo-100 bg-gradient-to-r from-white via-indigo-50/20 to-brand-lavender/20">
-          <div>
-            <div class="flex items-center space-x-2">
-              <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
-                <i data-lucide="microscope" class="w-5 h-5"></i>
-              </div>
-              <h2 class="text-xl font-bold text-slate-900">Kognitiv Mutaxassis & Tadqiqotchi Konsoli</h2>
-            </div>
-            <p class="text-xs text-slate-500 mt-1">4-modul empirik tahlili, kohorta dispersion statistikasi va AI ilmiy konsultatsiyasi</p>
-          </div>
+    function avg(arr) { return arr.length ? (arr.reduce(function(a, b) { return a + b; }, 0) / arr.length) : null; }
+    var m2avg = avg(sessions.map(function(s) { return s.module2.score; }));
+    var m4avg = avg(sessions.map(function(s) { return s.module4.discomfortScore; }));
+    function fmt(v) { return v === null ? '—' : v.toFixed(1); }
 
-          <div class="flex items-center space-x-2">
-            <button onclick="App.runAiAssistant('${selectedSess.sessionId}')" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-98 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center space-x-1.5">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-              <span>AI Ilmiy Sintez (GPT-4o)</span>
-            </button>
-            <button onclick="App.exportCsv()" class="px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-50 transition flex items-center space-x-1.5">
-              <i data-lucide="download" class="w-4 h-4 text-emerald-600"></i>
-              <span>Dataset CSV</span>
-            </button>
-          </div>
-        </div>
+    function card(color, title, value, sub) {
+      return '<div class="glass-card p-4 rounded-2xl border-l-4 ' + color + '"><div class="text-[11px] font-bold text-slate-400 uppercase">' + title + '</div>' +
+        '<div class="text-2xl font-black text-slate-900 mt-1">' + value + '</div>' + (sub ? '<div class="text-[11px] text-slate-500 font-semibold mt-1">' + sub + '</div>' : '') + '</div>';
+    }
 
-        <!-- Metrics Row -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="glass-card p-4 rounded-2xl border-l-4 border-l-indigo-600">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Umumiy kohorta</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">${participants.length} nafar</div>
-            <div class="text-[11px] text-emerald-600 font-semibold mt-1">100% valid psixometriya</div>
-          </div>
-          <div class="glass-card p-4 rounded-2xl border-l-4 border-l-brand-violet">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Baholash sessiyalari</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">${sessions.length} ta</div>
-            <div class="text-[11px] text-brand-violet font-semibold mt-1">40 savol to'liq qamrov</div>
-          </div>
-          <div class="glass-card p-4 rounded-2xl border-l-4 border-l-teal-500">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">M2 O'rtacha Analitika</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">15.6 <span class="text-xs font-normal text-slate-400">/ 20</span></div>
-            <div class="text-[11px] text-teal-600 font-semibold mt-1">Yuqori normativ indeks</div>
-          </div>
-          <div class="glass-card p-4 rounded-2xl border-l-4 border-l-sky-500">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Atrof-muhit diskomforti</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">14.3 <span class="text-xs font-normal text-slate-400">/ 28</span></div>
-            <div class="text-[11px] text-slate-500 font-semibold mt-1">Mo'tadil sharoit</div>
-          </div>
-        </div>
+    var rows = sessions.map(function(s) {
+      return '<tr class="hover:bg-indigo-50/40 cursor-pointer transition ' + (sel && sel.sessionId === s.sessionId ? 'bg-indigo-50/60 font-semibold' : '') + '" onclick="App.selectSession(\'' + self.esc(s.sessionId) + '\')">' +
+        '<td class="px-6 py-3.5"><div class="font-bold text-slate-800">' + self.esc(s.participantName) + '</div><div class="text-[10px] font-mono text-slate-400">' + self.esc(s.sessionId) + '</div></td>' +
+        '<td class="px-6 py-3.5">' + s.module1.score + ' / 36</td>' +
+        '<td class="px-6 py-3.5 font-bold text-brand-violet">' + s.module2.score + ' / 20</td>' +
+        '<td class="px-6 py-3.5">' + s.module3.dominantStyle + ' (' + s.module3.score + ')</td>' +
+        '<td class="px-6 py-3.5">' + s.module4.discomfortScore + ' / 28</td>' +
+        '<td class="px-6 py-3.5 font-mono text-[11px]">' + self.fmtDate(s.completedAt) + '</td>' +
+        '<td class="px-6 py-3.5 text-right"><button onclick="event.stopPropagation(); App.runSummary(\'' + self.esc(s.sessionId) + '\')" class="px-2.5 py-1 text-[11px] bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-lg transition font-bold">' + t('analyst.summaryBtn') + '</button></td></tr>';
+    }).join('');
 
-        <!-- Charts: Cohort Bell Curve vs Comparative Line -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="glass-card p-6 rounded-3xl space-y-4">
-            <h3 class="text-sm font-bold text-slate-900">Kohortadagi Kognitiv Qobiliyatlar Taqsimoti (M2)</h3>
-            <div class="relative h-64 w-full">
-              <canvas id="analystCohortChart"></canvas>
-            </div>
-          </div>
+    container.innerHTML =
+      '<div class="space-y-6">' +
+        '<div class="glass-card surface-grad p-6 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">' +
+          '<div><h2 class="text-xl font-bold text-slate-900">' + t('analyst.title') + '</h2><p class="text-xs text-slate-500 mt-1">' + t('analyst.sub') + '</p></div>' +
+          '<div class="flex items-center space-x-2">' +
+            (sel ? '<button onclick="App.runSummary(\'' + this.esc(sel.sessionId) + '\')" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md transition">' + t('analyst.runSummary') + '</button>' : '') +
+            '<button onclick="App.exportCsv()" class="px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-50 transition">' + t('analyst.csv') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 md:grid-cols-4 gap-4">' +
+          card('border-l-indigo-600', t('analyst.cardParticipants'), t('analyst.people', { n: participants }), '') +
+          card('border-l-brand-violet', t('analyst.cardSessions'), t('analyst.times', { n: sessions.length }), '') +
+          card('border-l-teal-500', t('analyst.cardM2'), fmt(m2avg) + ' <span class="text-xs font-normal text-slate-400">/ 20</span>', '') +
+          card('border-l-sky-500', t('analyst.cardM4'), fmt(m4avg) + ' <span class="text-xs font-normal text-slate-400">/ 28</span>', '') +
+        '</div>' +
+        (sel
+          ? '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">' +
+              '<div class="glass-card p-6 rounded-3xl space-y-4"><h3 class="text-sm font-bold text-slate-900">' + t('analyst.chartDist') + '</h3><div class="relative h-64 w-full"><canvas id="analystCohortChart"></canvas></div></div>' +
+              '<div class="glass-card p-6 rounded-3xl space-y-4"><h3 class="text-sm font-bold text-slate-900">' + t('analyst.chartCmp') + '</h3><div class="relative h-64 w-full"><canvas id="analystComparativeChart"></canvas></div></div>' +
+            '</div>' +
+            '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-4">' +
+              '<div><h3 class="text-sm font-bold text-slate-900">' + t('analyst.aiTitle') + '</h3>' +
+              '<span class="text-[10px] text-indigo-600 font-mono font-semibold">' + t('analyst.aiTarget', { name: this.esc(sel.participantName), id: this.esc(sel.sessionId) }) + '</span></div>' +
+              '<div id="aiAssistantOutput" class="bg-slate-50 p-5 rounded-2xl border border-indigo-100 text-xs text-slate-700 leading-relaxed space-y-2">' + this.summaryHtml(sel) + '</div>' +
+              '<p class="text-[11px] text-slate-400">' + t('analyst.aiNote') + '</p>' +
+            '</div>'
+          : '<div class="glass-card p-8 rounded-3xl text-center text-sm text-slate-500">' + t('analyst.empty') + '</div>') +
+        '<div class="glass-card rounded-3xl overflow-hidden">' +
+          '<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between"><h3 class="text-sm font-bold text-slate-900">' + t('analyst.tableTitle') + '</h3><span class="text-xs text-slate-400">' + t('analyst.total', { n: sessions.length }) + '</span></div>' +
+          '<div class="overflow-x-auto"><table class="w-full text-left text-xs text-slate-600"><thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-100"><tr>' +
+            '<th class="px-6 py-3">' + t('analyst.colPart') + '</th><th class="px-6 py-3">' + t('analyst.colM1') + '</th><th class="px-6 py-3">' + t('analyst.colM2') + '</th><th class="px-6 py-3">' + t('analyst.colM3') + '</th><th class="px-6 py-3">' + t('analyst.colM4') + '</th><th class="px-6 py-3">' + t('analyst.colDate') + '</th><th class="px-6 py-3 text-right">' + t('analyst.colAction') + '</th>' +
+          '</tr></thead><tbody class="divide-y divide-slate-100">' + rows + '</tbody></table></div>' +
+        '</div>' +
+      '</div>';
 
-          <div class="glass-card p-6 rounded-3xl space-y-4">
-            <h3 class="text-sm font-bold text-slate-900">Qiyosiy Tahlil: Ishtirokchi vs Kohorta O'rtacha Qiymati</h3>
-            <div class="relative h-64 w-full">
-              <canvas id="analystComparativeChart"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <!-- AI Clinical Assistant Container -->
-        <div class="glass-card p-6 sm:p-8 rounded-3xl border border-indigo-100 bg-gradient-to-br from-white via-indigo-50/20 to-sky-50/20 space-y-4">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
-                <i data-lucide="cpu" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-slate-900">AI Neyropsixologik Tahlil Assistent</h3>
-                <span class="text-[10px] text-indigo-600 font-mono font-semibold">Tahlil obyekti: ${selectedSess.participantName} (${selectedSess.sessionId})</span>
-              </div>
-            </div>
-            <span class="text-xs font-mono text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full font-bold">Empirik Sintez</span>
-          </div>
-
-          <div id="aiAssistantOutput" class="bg-white/90 p-5 rounded-2xl border border-indigo-100 text-xs text-slate-700 leading-relaxed space-y-3 font-normal">
-            <div><strong>1. Umumiy baholash:</strong> Ishtirokchi 40 ta savoldan iborat test batareyasini ${Math.round(selectedSess.durationSeconds / 60)} daqiqada muvaffaqiyatli yakunlagan.</div>
-            <div><strong>2. Kognitiv unumdorlik (M2):</strong> 20 balldan ${selectedSess.module2.score} ball qayd etildi (${selectedSess.module2.interpretation}). Murakkab ketma-ketlik va deduktiv mantiq yuqori aniqlikda bajarilgan.</div>
-            <div><strong>3. Psixologik tayyorgarlik (M1):</strong> Subyektiv stress ko'rsatkichi ${selectedSess.module1.score} ball bo'lib, test davomida diqqatni to'liq jamlashga xalaqit bermagan.</div>
-            <div><strong>4. Kognitiv moslashuvchanlik (M3):</strong> Yetakchi qaror qabul qilish uslubi: <em>${selectedSess.module3.dominantStyleName}</em>.</div>
-            <div><strong>5. Atrof-muhit omillari (M4):</strong> Diskomfort darajasi ${selectedSess.module4.discomfortScore} ball (${selectedSess.module4.discomfortInterp}). Asosiy ta'sir omili: ${selectedSess.module4.dominantFactor}.</div>
-            <div class="pt-2 text-indigo-700 font-semibold">Tavsiya: Yuqori mantiqiy barqarorlikni saqlash maqsadida kognitiv yuklamani optimal tanaffuslar bilan olib borish tavsiya etiladi.</div>
-          </div>
-        </div>
-
-        <!-- Participants Directory Table -->
-        <div class="glass-card rounded-3xl overflow-hidden border border-slate-200">
-          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">Ishtirokchilar va Test Sessiyalari Reestri</h3>
-            <span class="text-xs text-slate-400">Jami: ${sessions.length} ta natija</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs text-slate-600">
-              <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-100">
-                <tr>
-                  <th class="px-6 py-3">Ishtirokchi / Sessiya</th>
-                  <th class="px-6 py-3">M1 (Stress)</th>
-                  <th class="px-6 py-3">M2 (Mantiq)</th>
-                  <th class="px-6 py-3">M3 (Moslashuv)</th>
-                  <th class="px-6 py-3">M4 (Muhit)</th>
-                  <th class="px-6 py-3">Vaqt</th>
-                  <th class="px-6 py-3 text-right">Amal</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${sessions.map(s => `
-                  <tr class="hover:bg-indigo-50/40 cursor-pointer transition ${selectedSess.sessionId === s.sessionId ? 'bg-indigo-50/60 font-semibold' : ''}" onclick="App.selectAnalystParticipant('${s.userId}')">
-                    <td class="px-6 py-3.5">
-                      <div class="font-bold text-slate-800">${s.participantName}</div>
-                      <div class="text-[10px] font-mono text-slate-400">${s.sessionId}</div>
-                    </td>
-                    <td class="px-6 py-3.5">${s.module1.score} / 36</td>
-                    <td class="px-6 py-3.5 font-bold text-brand-violet">${s.module2.score} / 20</td>
-                    <td class="px-6 py-3.5">${s.module3.dominantStyle} (${s.module3.score})</td>
-                    <td class="px-6 py-3.5">${s.module4.discomfortScore} / 28</td>
-                    <td class="px-6 py-3.5 font-mono text-[11px]">${new Date(s.completedAt).toLocaleDateString()}</td>
-                    <td class="px-6 py-3.5 text-right">
-                      <button onclick="event.stopPropagation(); App.runAiAssistant('${s.sessionId}')" class="px-2.5 py-1 text-[11px] bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-lg transition font-bold">
-                        AI Sintez
-                      </button>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-    `;
-
-    setTimeout(() => {
-      this.initAnalystCharts(selectedSess);
-    }, 60);
+    if (sel) setTimeout(function() { self.initAnalystCharts(sel, sessions); }, 30);
   },
 
-  selectAnalystParticipant: function(userId) {
-    this.selectedParticipantId = userId;
+  selectSession: function(id) { this.selectedSessionId = id; this.renderCurrentView(); },
+
+  summaryHtml: function(s) {
+    var self = this;
+    var lines = [
+      t('analyst.s1', { min: Math.max(1, Math.round(s.durationSeconds / 60)) }),
+      t('analyst.s2', { score: s.module2.score, interp: this.interp(s.module2.interpretation) }),
+      t('analyst.s3', { score: s.module1.score, interp: this.interp(s.module1.interpretation), cov: s.module1.covariateStimulant }),
+      t('analyst.s4', { score: s.module3.score, interp: this.interp(s.module3.interpretation), style: t('style.' + s.module3.dominantStyle) }),
+      t('analyst.s5', { score: s.module4.discomfortScore, interp: this.interp(s.module4.discomfortInterp), sens: s.module4.sensitivityScore, factor: this.factor(s.module4.dominantFactor) }),
+      t('analyst.s6')
+    ];
+    return lines.map(function(l) { return '<div>' + self.esc(l) + '</div>'; }).join('');
+  },
+
+  runSummary: function(sessionId) {
+    var s = CognitiveStore.getSessions().find(function(x) { return x.sessionId === sessionId; });
+    if (!s) return;
+    this.selectedSessionId = sessionId;
     this.renderCurrentView();
-  },
-
-  runAiAssistant: function(sessionId) {
-    const out = document.getElementById('aiAssistantOutput');
-    if (!out) return;
-    out.innerHTML = `<div class="flex items-center text-indigo-600 py-4"><i data-lucide="loader-2" class="w-5 h-5 mr-2 animate-spin"></i> Neyropsixologik model asosida 4 ta modul kesishmasi sintezlanmoqda...</div>`;
-    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
-
-    setTimeout(() => {
-      const sess = CognitiveStore.getSessions().find(s => s.sessionId === sessionId) || CognitiveStore.getSessions()[0];
-      out.innerHTML = `
-        <div class="space-y-2">
-          <div class="text-xs font-bold text-indigo-900">[AI ILMIY KONSULTATSIYASI — ${new Date().toLocaleTimeString()}]:</div>
-          <div><strong>Ishtirokchi:</strong> ${sess.participantName} (${sess.sessionId})</div>
-          <div><strong>1. Kross-modul korrelyatsiyasi:</strong> Psixologik tayyorgarlik darajasi (${sess.module1.score}/36) mantiqiy vazifalar aniqligiga (${sess.module2.score}/20) salbiy to'siq bo'lmagan. Kognitiv moslashuvchanlik uslubi (${sess.module3.dominantStyleName}) qiyin vazifalarda samarali adaptatsiyani ta'minlagan.</div>
-          <div><strong>2. Atrof-muhit sezgirligi:</strong> ${sess.module4.dominantFactor} bo'yicha bildirilgan subyektiv sezgirlik diqqat pasayishining 14% variatsiyasini izohlaydi.</div>
-          <div><strong>3. Xulosa & Cheklovlar:</strong> Ko'rsatkichlar o'rtacha aholi normasidan 1.4 standart og'ish yuqori. Ma'lumotlar tibbiy tashxis emas, balki empirik tadqiqot ko'rsatkichidir.</div>
-        </div>
-      `;
-      this.showToast('success', 'AI ilmiy xulosasi muvaffaqiyatli shakllantirildi!');
-    }, 750);
+    this.showToast('success', t('toast.aiDone'));
   },
 
   exportCsv: function() {
-    const sessions = CognitiveStore.getSessions();
-    let csv = "SessionID,Participant,Date,M1_Stress,M2_Cognitive,M3_Flexibility,M4_Discomfort,DominantFactor,DurationSec\n";
-    sessions.forEach(s => {
-      csv += `${s.sessionId},"${s.participantName}",${s.completedAt},${s.module1.score},${s.module2.score},${s.module3.score},${s.module4.discomfortScore},"${s.module4.dominantFactor}",${s.durationSeconds}\n`;
+    var sessions = CognitiveStore.getSessions();
+    var csv = '\uFEFFSessionID,Participant,Date,M1_Stress,M1_Covariate,M2_Cognitive,M3_Flexibility,M3_DominantStyle,M4_Discomfort,M4_Sensitivity,M4_DominantFactor,DurationSec\n';
+    sessions.forEach(function(s) {
+      csv += [s.sessionId, '"' + String(s.participantName).replace(/"/g, '""') + '"', s.completedAt, s.module1.score, s.module1.covariateStimulant, s.module2.score, s.module3.score, s.module3.dominantStyle, s.module4.discomfortScore, s.module4.sensitivityScore, '"' + s.module4.dominantFactor + '"', s.durationSeconds].join(',') + '\n';
     });
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Cognitive_Research_Dataset_${Date.now()}.csv`;
-    a.click();
-    this.showToast('success', 'CSV ma\'lumotlar to‘plami yuklandi!');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Cognitive_Research_Dataset_' + Date.now() + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    this.showToast('success', t('toast.csvDone'));
   },
 
-  // ================= VIEW: ADMIN DASHBOARD (TEST BUILDER & USER MGMT) =================
+  // ================= ADMIN =================
   renderAdminDashboard: function(container) {
-    const users = CognitiveStore.getUsers();
+    var self = this;
+    var users = CognitiveStore.getUsers();
+    var rows = users.map(function(u) {
+      var badge = u.role === 'admin' ? 'bg-amber-100 text-amber-800' : (u.role === 'analyst' ? 'bg-indigo-100 text-indigo-800' : 'bg-brand-lavender text-brand-violet');
+      return '<tr class="hover:bg-slate-50/50 transition"><td class="px-6 py-3.5"><div class="font-bold text-slate-800">' + self.esc(u.name) + '</div><div class="text-[10px] text-slate-400 font-mono">@' + self.esc(u.username) + '</div></td>' +
+        '<td class="px-6 py-3.5 font-mono">' + self.esc(u.email) + '</td>' +
+        '<td class="px-6 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ' + badge + '">' + self.roleLabel(u.role) + '</span></td>' +
+        '<td class="px-6 py-3.5 text-slate-500">' + self.esc(u.institution || t('admin.noOrg')) + '</td>' +
+        '<td class="px-6 py-3.5 text-right"><button onclick="App.showToast(\'info\', t(\'toast.permChecked\', {name: ' + self.esc(JSON.stringify(u.name)).replace(/'/g, '&#39;') + '}))" class="px-2.5 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 rounded-lg font-bold transition">' + t('admin.edit') + '</button></td></tr>';
+    }).join('');
 
-    container.innerHTML = `
-      <div class="space-y-6 animate-in fade-in duration-150">
-        
-        <div class="glass-card p-6 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-amber-200 bg-gradient-to-r from-white via-amber-50/20 to-brand-lavender/20">
-          <div>
-            <div class="flex items-center space-x-2">
-              <div class="w-8 h-8 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-md">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-              </div>
-              <h2 class="text-xl font-bold text-slate-900">Administrator Boshqaruv Markazi</h2>
-            </div>
-            <p class="text-xs text-slate-500 mt-1">Foydalanuvchilar rollari, 4 ta modul savollar banki va tizim xavfsizlik parametrlari</p>
-          </div>
-
-          <button onclick="App.showToast('info', 'Savollar bankiga yangi modul qo\'shish oynasi ochildi.')" class="px-4 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center space-x-1.5">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span>Yangi test / modul yaratish</span>
-          </button>
-        </div>
-
-        <!-- Users Management Table -->
-        <div class="glass-card rounded-3xl overflow-hidden border border-slate-200">
-          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">Foydalanuvchilar va Rollar Nazorati (RBAC)</h3>
-            <span class="text-xs text-slate-400">Jami: ${users.length} nafar foydalanuvchi</span>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs text-slate-600">
-              <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-100">
-                <tr>
-                  <th class="px-6 py-3">Ism / Login</th>
-                  <th class="px-6 py-3">Email</th>
-                  <th class="px-6 py-3">Tizimdagi rol</th>
-                  <th class="px-6 py-3">Muassasa</th>
-                  <th class="px-6 py-3 text-right">Amal</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${users.map(u => `
-                  <tr class="hover:bg-slate-50/50 transition">
-                    <td class="px-6 py-3.5">
-                      <div class="font-bold text-slate-800">${u.name}</div>
-                      <div class="text-[10px] text-slate-400 font-mono">@${u.username}</div>
-                    </td>
-                    <td class="px-6 py-3.5 font-mono">${u.email}</td>
-                    <td class="px-6 py-3.5">
-                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${u.role === 'admin' ? 'bg-amber-100 text-amber-800' : u.role === 'analyst' ? 'bg-indigo-100 text-indigo-800' : 'bg-brand-lavender text-brand-violet'}">
-                        ${u.role.toUpperCase()}
-                      </span>
-                    </td>
-                    <td class="px-6 py-3.5 text-slate-500">${u.institution || 'Mavjud emas'}</td>
-                    <td class="px-6 py-3.5 text-right">
-                      <button onclick="App.showToast('info', '${u.name} uchun ruxsatlar tekshirildi.')" class="px-2.5 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 rounded-lg font-bold transition">
-                        Tahrirlash
-                      </button>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-    `;
+    container.innerHTML =
+      '<div class="space-y-6">' +
+        '<div class="glass-card surface-grad p-6 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
+          '<div><h2 class="text-xl font-bold text-slate-900">' + t('admin.title') + '</h2><p class="text-xs text-slate-500 mt-1">' + t('admin.sub') + '</p></div>' +
+          '<button onclick="App.showToast(\'info\', t(\'toast.builderSoon\'))" class="px-4 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition">' + t('admin.newTest') + '</button>' +
+        '</div>' +
+        '<div class="glass-card rounded-3xl overflow-hidden">' +
+          '<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between"><h3 class="text-sm font-bold text-slate-900">' + t('admin.usersTitle') + '</h3><span class="text-xs text-slate-400">' + t('admin.total', { n: users.length }) + '</span></div>' +
+          '<div class="overflow-x-auto"><table class="w-full text-left text-xs text-slate-600"><thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-100"><tr>' +
+            '<th class="px-6 py-3">' + t('admin.colName') + '</th><th class="px-6 py-3">' + t('admin.colEmail') + '</th><th class="px-6 py-3">' + t('admin.colRole') + '</th><th class="px-6 py-3">' + t('admin.colOrg') + '</th><th class="px-6 py-3 text-right">' + t('admin.colAction') + '</th>' +
+          '</tr></thead><tbody class="divide-y divide-slate-100">' + rows + '</tbody></table></div>' +
+        '</div>' +
+      '</div>';
   },
 
-  // Chart instances registry
-  chartInstances: {},
+  // ================= CHARTS =================
+  chartColors: function() {
+    var dark = this.theme === 'dark';
+    return {
+      grid: dark ? 'rgba(71,85,105,0.4)' : 'rgba(226,232,240,0.8)',
+      text: dark ? '#F1F3F7' : '#1E293B',
+      muted: dark ? '#A0A8B8' : '#64748B',
+      fill: dark ? 'rgba(109,93,251,0.35)' : 'rgba(109,93,251,0.2)',
+      bar: dark ? 'rgba(129,140,248,0.85)' : 'rgba(99,102,241,0.8)',
+      cohort: dark ? 'rgba(52,211,153,0.9)' : 'rgba(16,185,129,0.8)'
+    };
+  },
 
-  // ================= CHARTS INITIALIZERS =================
-  initRadarChart: function(canvasId, dimensions) {
-    const ctx = document.getElementById(canvasId);
-    if (!ctx) return;
-    if (this.chartInstances[canvasId]) {
-      try { this.chartInstances[canvasId].destroy(); } catch(e){}
-    }
-    const isDark = this.theme === 'dark';
-    const gridColor = isDark ? 'rgba(71, 85, 105, 0.4)' : 'rgba(226, 232, 240, 0.8)';
-    const textColor = isDark ? '#F1F3F7' : '#1E293B';
-    const legendColor = isDark ? '#A0A8B8' : '#64748B';
+  dimKeys: ['logicalReasoning', 'workingMemory', 'attentionFocus', 'cognitiveFlexibility', 'decisionStability', 'environmentalComfort'],
 
+  initRadarChart: function(canvasId, dims) {
+    var ctx = document.getElementById(canvasId);
+    if (!ctx || !window.Chart) return;
+    var c = this.chartColors();
+    var keys = this.dimKeys;
     this.chartInstances[canvasId] = new Chart(ctx, {
       type: 'radar',
       data: {
-        labels: [
-          'Mantiqiy Tafakkur',
-          'Ishchi Xotira',
-          'Diqqat / Konsentratsiya',
-          'Kognitiv Moslashuv',
-          'Qaror Barqarorligi',
-          'Muhit Qulayligi'
-        ],
+        labels: keys.map(function(k) { return t('dim.' + k); }),
         datasets: [{
-          label: 'Shaxsiy Indeks',
-          data: [
-            dimensions.logicalReasoning,
-            dimensions.workingMemory,
-            dimensions.attentionFocus,
-            dimensions.cognitiveFlexibility,
-            dimensions.decisionStability,
-            dimensions.environmentalComfort
-          ],
-          backgroundColor: isDark ? 'rgba(109, 93, 251, 0.35)' : 'rgba(109, 93, 251, 0.2)',
-          borderColor: 'rgba(109, 93, 251, 1)',
-          pointBackgroundColor: 'rgba(109, 93, 251, 1)',
-          pointRadius: 4,
-          borderWidth: 2
-        }, {
-          label: 'Populyatsiya Normasi (Mean)',
-          data: [70, 68, 72, 70, 68, 70],
-          backgroundColor: isDark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(148, 163, 184, 0.08)',
-          borderColor: isDark ? 'rgba(148, 163, 184, 0.9)' : 'rgba(148, 163, 184, 0.7)',
-          borderDash: [4, 4],
-          pointRadius: 2,
-          borderWidth: 1.5
+          label: t('chart.self'),
+          data: keys.map(function(k) { return dims[k]; }),
+          backgroundColor: c.fill, borderColor: 'rgba(109,93,251,1)', pointBackgroundColor: 'rgba(109,93,251,1)', pointRadius: 4, borderWidth: 2
         }]
       },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          r: {
-            suggestedMin: 30,
-            suggestedMax: 100,
-            grid: { color: gridColor },
-            angleLines: { color: gridColor },
-            pointLabels: { color: textColor, font: { size: 10, weight: '600' } },
-            ticks: { display: false }
-          }
-        },
-        plugins: {
-          legend: { position: 'bottom', labels: { boxWidth: 12, color: legendColor, font: { size: 10 } } }
-        }
+        responsive: true, maintainAspectRatio: false,
+        scales: { r: { suggestedMin: 0, suggestedMax: 100, grid: { color: c.grid }, angleLines: { color: c.grid }, pointLabels: { color: c.text, font: { size: 10, weight: '600' } }, ticks: { display: false } } },
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: c.muted, font: { size: 10 } } } }
       }
     });
   },
 
-  initAnalystCharts: function(selectedSession) {
-    const isDark = this.theme === 'dark';
-    const gridColor = isDark ? 'rgba(71, 85, 105, 0.35)' : 'rgba(226, 232, 240, 0.6)';
-    const textColor = isDark ? '#A0A8B8' : '#64748B';
+  initAnalystCharts: function(sel, sessions) {
+    if (!window.Chart) return;
+    var c = this.chartColors();
+    var keys = this.dimKeys;
 
-    const c1 = document.getElementById('analystCohortChart');
+    // distribution of real Module 2 scores
+    var bins = [[0, 7], [8, 11], [12, 14], [15, 17], [18, 20]];
+    var counts = bins.map(function(b) {
+      return sessions.filter(function(s) { return s.module2.score >= b[0] && s.module2.score <= b[1]; }).length;
+    });
+    var c1 = document.getElementById('analystCohortChart');
     if (c1) {
-      if (this.chartInstances['analystCohortChart']) {
-        try { this.chartInstances['analystCohortChart'].destroy(); } catch(e){}
-      }
-      this.chartInstances['analystCohortChart'] = new Chart(c1, {
+      this.chartInstances.analystCohortChart = new Chart(c1, {
         type: 'bar',
-        data: {
-          labels: ['< 8 ball', '8 - 11 ball', '12 - 14 ball', '15 - 17 ball', '18 - 20 ball'],
-          datasets: [{
-            label: 'Ishtirokchilar soni',
-            data: [4, 12, 38, 28, 14],
-            backgroundColor: isDark ? 'rgba(129, 140, 248, 0.85)' : 'rgba(99, 102, 241, 0.8)',
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } },
-            x: { grid: { display: false }, ticks: { color: textColor, font: { size: 10 } } }
-          }
-        }
+        data: { labels: bins.map(function(b) { return t('chart.range', { a: b[0], b: b[1] }); }), datasets: [{ label: t('chart.count'), data: counts, backgroundColor: c.bar, borderRadius: 6 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0, color: c.muted, font: { size: 10 } }, grid: { color: c.grid } }, x: { grid: { display: false }, ticks: { color: c.muted, font: { size: 10 } } } } }
       });
     }
 
-    const c2 = document.getElementById('analystComparativeChart');
+    // cohort mean per dimension from real data
+    var means = keys.map(function(k) {
+      var vals = sessions.map(function(s) { return s.dimensions[k]; });
+      return Math.round(vals.reduce(function(a, b) { return a + b; }, 0) / vals.length);
+    });
+    var c2 = document.getElementById('analystComparativeChart');
     if (c2) {
-      if (this.chartInstances['analystComparativeChart']) {
-        try { this.chartInstances['analystComparativeChart'].destroy(); } catch(e){}
-      }
-      this.chartInstances['analystComparativeChart'] = new Chart(c2, {
+      this.chartInstances.analystComparativeChart = new Chart(c2, {
         type: 'line',
         data: {
-          labels: ['Mantiq', 'Xotira', 'Diqqat', 'Moslashuv', 'Barqarorlik', 'Muhit'],
-          datasets: [{
-            label: `${selectedSession.participantName} (Tanlangan)`,
-            data: [
-              selectedSession.dimensions.logicalReasoning,
-              selectedSession.dimensions.workingMemory,
-              selectedSession.dimensions.attentionFocus,
-              selectedSession.dimensions.cognitiveFlexibility,
-              selectedSession.dimensions.decisionStability,
-              selectedSession.dimensions.environmentalComfort
-            ],
-            borderColor: 'rgba(109, 93, 251, 1)',
-            backgroundColor: isDark ? 'rgba(109, 93, 251, 0.2)' : 'rgba(109, 93, 251, 0.1)',
-            fill: true,
-            tension: 0.3,
-            borderWidth: 2,
-            pointRadius: 4
-          }, {
-            label: 'Kohorta Normasi',
-            data: [72, 70, 71, 70, 68, 72],
-            borderColor: isDark ? 'rgba(52, 211, 153, 0.9)' : 'rgba(16, 185, 129, 0.8)',
-            borderDash: [5, 5],
-            fill: false,
-            borderWidth: 1.5,
-            pointRadius: 3
-          }]
+          labels: keys.map(function(k) { return t('dim.' + k); }),
+          datasets: [
+            { label: t('chart.selected', { name: sel.participantName }), data: keys.map(function(k) { return sel.dimensions[k]; }), borderColor: 'rgba(109,93,251,1)', backgroundColor: c.fill, fill: true, tension: 0.3, borderWidth: 2, pointRadius: 4 },
+            { label: t('chart.cohortNorm'), data: means, borderColor: c.cohort, borderDash: [5, 5], fill: false, borderWidth: 1.5, pointRadius: 3 }
+          ]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: textColor, font: { size: 10 } } } },
-          scales: {
-            y: { suggestedMin: 40, suggestedMax: 100, grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } },
-            x: { grid: { display: false }, ticks: { color: textColor, font: { size: 10 } } }
-          }
-        }
+        options: { responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: c.muted, font: { size: 10 } } } },
+          scales: { y: { suggestedMin: 0, suggestedMax: 100, grid: { color: c.grid }, ticks: { color: c.muted, font: { size: 10 } } }, x: { grid: { display: false }, ticks: { color: c.muted, font: { size: 9 } } } } }
       });
     }
   },
 
-  // ================= AUTH MODAL & FORM HANDLERS =================
-  openAuthModal: function(tab = 'login') {
-    const modal = document.getElementById('authModal');
+  // ================= AUTH =================
+  openAuthModal: function(tab) {
+    var modal = document.getElementById('authModal');
     if (modal) modal.classList.remove('hidden');
-    this.switchAuthTab(tab);
-    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
+    this.switchAuthTab(tab || 'login');
   },
-
   closeAuthModal: function() {
-    const modal = document.getElementById('authModal');
+    var modal = document.getElementById('authModal');
     if (modal) modal.classList.add('hidden');
   },
-
   switchAuthTab: function(tab) {
-    const formL = document.getElementById('formLogin');
-    const formR = document.getElementById('formRegister');
-    const tabL = document.getElementById('authTabLogin');
-    const tabR = document.getElementById('authTabRegister');
-
-    if (tab === 'login') {
-      formL.classList.remove('hidden');
-      formR.classList.add('hidden');
-      tabL.className = "flex-1 py-3 text-xs font-bold text-brand-violet border-b-2 border-brand-violet focus:outline-none transition";
-      tabR.className = "flex-1 py-3 text-xs font-semibold text-slate-500 hover:text-slate-700 focus:outline-none transition";
-    } else {
-      formL.classList.add('hidden');
-      formR.classList.remove('hidden');
-      tabR.className = "flex-1 py-3 text-xs font-bold text-brand-violet border-b-2 border-brand-violet focus:outline-none transition";
-      tabL.className = "flex-1 py-3 text-xs font-semibold text-slate-500 hover:text-slate-700 focus:outline-none transition";
-    }
-    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
+    var on = 'flex-1 py-3 text-xs font-bold text-brand-violet border-b-2 border-brand-violet focus:outline-none transition';
+    var off = 'flex-1 py-3 text-xs font-semibold text-slate-500 hover:text-slate-700 focus:outline-none transition';
+    document.getElementById('formLogin').classList.toggle('hidden', tab !== 'login');
+    document.getElementById('formRegister').classList.toggle('hidden', tab === 'login');
+    document.getElementById('authTabLogin').className = tab === 'login' ? on : off;
+    document.getElementById('authTabRegister').className = tab === 'login' ? off : on;
   },
-
   togglePassword: function(id) {
-    const el = document.getElementById(id);
+    var el = document.getElementById(id);
     if (el) el.type = el.type === 'password' ? 'text' : 'password';
   },
-
   checkStrength: function(val) {
-    const bar = document.getElementById('passwordStrengthBar');
-    const txt = document.getElementById('passwordStrengthText');
-    if (val.length < 5) {
-      bar.style.width = '25%';
-      bar.className = 'h-full bg-red-500 transition-all';
-      txt.textContent = 'Zaif parol';
-    } else if (val.length < 8) {
-      bar.style.width = '60%';
-      bar.className = 'h-full bg-amber-500 transition-all';
-      txt.textContent = 'O‘rtacha mustahkamlik';
-    } else {
-      bar.style.width = '100%';
-      bar.className = 'h-full bg-emerald-500 transition-all';
-      txt.textContent = 'Kuchli parol';
-    }
+    var bar = document.getElementById('passwordStrengthBar');
+    var txt = document.getElementById('passwordStrengthText');
+    var score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+    if (/\d/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    if (!val) { bar.style.width = '0'; txt.textContent = t('auth.pwHint'); return; }
+    if (score <= 1) { bar.style.width = '25%'; bar.className = 'h-full bg-red-500 transition-all'; txt.textContent = t('auth.pwWeak'); }
+    else if (score <= 2) { bar.style.width = '60%'; bar.className = 'h-full bg-amber-500 transition-all'; txt.textContent = t('auth.pwMedium'); }
+    else { bar.style.width = '100%'; bar.className = 'h-full bg-emerald-500 transition-all'; txt.textContent = t('auth.pwStrong'); }
+  },
+
+  finishAuth: function(user, welcomeKey) {
+    this.user = user;
+    this.currentRole = user.role;
+    CognitiveStore.setCurrentUser(user);
+    this.closeAuthModal();
+    this.refreshChrome();
+    this.navigateHome();
+    this.showToast('success', t(welcomeKey, { name: user.name }));
   },
 
   handleLogin: function(e) {
     e.preventDefault();
-    const ident = document.getElementById('loginIdentifier').value;
-    const role = document.getElementById('loginRole').value;
-
-    this.user = {
-      id: "USR-" + Math.floor(100 + Math.random() * 900),
-      name: ident.includes('@') ? ident.split('@')[0].replace('.', ' ').toUpperCase() : ident,
+    var ident = document.getElementById('loginIdentifier').value.trim();
+    var role = document.getElementById('loginRole').value;
+    var existing = CognitiveStore.getUsers().find(function(u) {
+      return u.email.toLowerCase() === ident.toLowerCase() || u.username.toLowerCase() === ident.toLowerCase();
+    });
+    var user = existing ? Object.assign({}, existing, { role: role }) : {
+      id: 'USR-' + Date.now().toString(36).toUpperCase(),
+      name: this.niceName(ident) || ident,
       username: ident,
-      email: ident.includes('@') ? ident : `${ident}@uni.edu`,
+      email: ident.indexOf('@') > -1 ? ident : ident + '@local',
       role: role
     };
-
-    CognitiveStore.setCurrentUser(this.user);
-    this.closeAuthModal();
-    this.currentRole = role;
-    this.updateRoleHeader();
-    this.updateAuthNav();
-    this.navigateHome();
-    this.showToast('success', `Xush kelibsiz, ${this.user.name}!`);
+    delete user.passwordHash;
+    this.finishAuth(user, 'toast.welcome');
   },
 
   handleRegister: function(e) {
     e.preventDefault();
-    const name = document.getElementById('regFullName').value;
-    const username = document.getElementById('regUsername').value;
-    const email = document.getElementById('regEmail').value;
-    const role = document.getElementById('regRole').value;
-    const dob = document.getElementById('regDob').value;
-    const gender = document.getElementById('regGender').value;
-    const pwd = document.getElementById('regPassword').value;
-    const pwdConfirm = document.getElementById('regPasswordConfirm').value;
-
-    if (pwd !== pwdConfirm) {
-      this.showToast('error', 'Parollar bir-biriga mos kelmadi!');
-      return;
-    }
-
-    const newUser = {
-      id: "USR-" + Math.floor(100 + Math.random() * 900),
-      name: name,
-      username: username,
-      email: email,
-      role: role,
-      dob: dob,
-      gender: gender,
+    var pwd = document.getElementById('regPassword').value;
+    if (pwd !== document.getElementById('regPasswordConfirm').value) { this.showToast('error', t('toast.pwMismatch')); return; }
+    var user = {
+      id: 'USR-' + Date.now().toString(36).toUpperCase(),
+      name: document.getElementById('regFullName').value.trim(),
+      username: document.getElementById('regUsername').value.trim(),
+      email: document.getElementById('regEmail').value.trim(),
+      role: document.getElementById('regRole').value,
+      dob: document.getElementById('regDob').value,
+      gender: document.getElementById('regGender').value,
       createdAt: new Date().toISOString()
     };
-
-    CognitiveStore.saveUser(newUser);
-    this.user = newUser;
-    CognitiveStore.setCurrentUser(newUser);
-    this.closeAuthModal();
-    this.currentRole = role;
-    this.updateRoleHeader();
-    this.updateAuthNav();
-    this.navigateHome();
-    this.showToast('success', `Hisob yaratildi! Xush kelibsiz, ${name}!`);
+    CognitiveStore.saveUser(user);
+    this.finishAuth(user, 'toast.registered');
   },
 
   handleLogout: function() {
     CognitiveStore.logout();
     this.user = null;
     this.currentRole = 'participant';
-    this.updateRoleHeader();
-    this.updateAuthNav();
-    this.navigateHome();
-    this.showToast('info', 'Tizimdan muvaffaqiyatli chiqildi.');
+    this.currentView = 'home';
+    this.refreshChrome();
+    this.renderCurrentView();
+    this.showToast('info', t('toast.loggedOut'));
   },
 
-  // ================= TOAST NOTIFICATION UTILITY =================
+  // ================= TOAST =================
   showToast: function(type, message) {
-    const toast = document.getElementById('toastNotification');
-    const title = document.getElementById('toastTitle');
-    const msg = document.getElementById('toastMessage');
-    const icon = document.getElementById('toastIcon');
+    var toast = document.getElementById('toastNotification');
+    var title = document.getElementById('toastTitle');
+    var msg = document.getElementById('toastMessage');
     if (!toast) return;
-
-    if (type === 'success') {
-      title.textContent = 'Muvaffaqiyat';
-      icon.className = 'text-emerald-400';
-      icon.innerHTML = '<i data-lucide="check-circle" class="w-5 h-5"></i>';
-    } else if (type === 'error') {
-      title.textContent = 'Xatolik';
-      icon.className = 'text-rose-400';
-      icon.innerHTML = '<i data-lucide="alert-circle" class="w-5 h-5"></i>';
-    } else {
-      title.textContent = 'Ma’lumot';
-      icon.className = 'text-brand-cyan';
-      icon.innerHTML = '<i data-lucide="info" class="w-5 h-5"></i>';
-    }
-
+    title.textContent = t(type === 'success' ? 'toast.success' : (type === 'error' ? 'toast.error' : 'toast.info'));
     msg.textContent = message;
-    if (window.lucide && window.lucide.createIcons) { lucide.createIcons(); };
-
     toast.classList.remove('translate-y-20', 'opacity-0');
     toast.classList.add('translate-y-0', 'opacity-100');
-
-    setTimeout(() => {
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(function() {
       toast.classList.remove('translate-y-0', 'opacity-100');
       toast.classList.add('translate-y-20', 'opacity-0');
     }, 3200);
   }
 };
 
+// close language dropdown on outside click
+document.addEventListener('click', function(e) {
+  var btn = document.getElementById('langDropdownBtn');
+  var menu = document.getElementById('langDropdownMenu');
+  if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) menu.classList.add('hidden');
+});
+
 if (document.readyState === 'loading') {
-  window.addEventListener('DOMContentLoaded', () => { App.init(); });
+  document.addEventListener('DOMContentLoaded', function() { App.init(); });
 } else {
   App.init();
 }
