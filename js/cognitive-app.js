@@ -62,6 +62,24 @@ window.App = {
     var base = String(raw || '').split('@')[0].replace(/[._-]+/g, ' ').trim();
     return base.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
   },
+  // question bank for a level (falls back to the main/adult battery)
+  bank: function(level) {
+    var k = level || (this.user && this.user.level) || 'adult';
+    return window.COGNITIVE_BANKS[k] || window.COGNITIVE_BANKS.adult;
+  },
+  // localized field with Uzbek fallback (some banks only have uz text)
+  loc: function(o) { return (o && (o[this.lang] || o.uz)) || ''; },
+  stripNum: function(s) { return String(s).replace(/^\s*\d+\.\s*/, ''); },
+  stripLetter: function(s) { return String(s).replace(/^\s*[A-D][.)]\s*/, ''); },
+  levelName: function(level) { return t('level.' + (level || 'adult')); },
+  setLevel: function(level) {
+    if (!this.user || !window.COGNITIVE_BANKS[level]) return;
+    this.user.level = level;
+    CognitiveStore.setCurrentUser(this.user);
+    CognitiveStore.updateUser(this.user);
+    this.renderCurrentView();
+    this.showToast('success', t('toast.levelChanged', { level: this.levelName(level) }));
+  },
 
   init: function() {
     this.lang = CognitiveStore.getLanguage();
@@ -246,7 +264,12 @@ window.App = {
         '<div class="text-[11px] text-slate-500 font-semibold mt-1">' + note + '</div></div>';
     }
 
-    var modulesHtml = window.COGNITIVE_MODULES.map(function(m) {
+    var bank = this.bank();
+    var levelOpts = Object.keys(window.COGNITIVE_BANKS).map(function(k) {
+      return '<option value="' + k + '"' + (bank.key === k ? ' selected' : '') + '>' + self.levelName(k) + '</option>';
+    }).join('');
+
+    var modulesHtml = bank.modules.map(function(m) {
       return '<div class="glass-card p-6 rounded-2xl card-hover flex flex-col justify-between space-y-4">' +
         '<div class="flex items-start space-x-4">' +
           '<div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ' + m.color + ' text-white flex items-center justify-center shadow-md shrink-0 font-black">M' + m.id + '</div>' +
@@ -255,8 +278,8 @@ window.App = {
               '<span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">' + m.code + '</span>' +
               '<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">' + t('student.minutes', { n: m.estimatedMinutes }) + '</span>' +
             '</div>' +
-            '<h4 class="text-sm font-bold text-slate-900 mt-0.5">' + m.name[self.lang] + '</h4>' +
-            '<p class="text-xs text-slate-500 mt-1 leading-relaxed">' + m.desc[self.lang] + '</p>' +
+            '<h4 class="text-sm font-bold text-slate-900 mt-0.5">' + self.loc(m.name) + '</h4>' +
+            '<p class="text-xs text-slate-500 mt-1 leading-relaxed">' + self.loc(m.desc) + '</p>' +
           '</div>' +
         '</div>' +
         '<div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">' +
@@ -272,6 +295,8 @@ window.App = {
             '<div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-lavender text-brand-violet text-xs font-bold"><span class="w-2 h-2 rounded-full bg-brand-violet animate-pulse"></span><span>' + t('student.phase') + '</span></div>' +
             '<h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">' + t('student.welcome', { name: this.esc(u.name) }) + '</h1>' +
             '<p class="text-sm sm:text-base text-slate-600 leading-relaxed">' + t('student.sub') + '</p>' +
+            '<div class="flex items-center gap-2 pt-1"><label class="text-xs font-semibold text-slate-600" for="levelSelect">' + t('student.level') + ':</label>' +
+            '<select id="levelSelect" onchange="App.setLevel(this.value)" class="px-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white font-semibold focus:border-brand-violet outline-none">' + levelOpts + '</select></div>' +
             '<div class="flex flex-wrap items-center gap-3 pt-4">' +
               '<button onclick="App.startAssessmentFlow()" class="px-6 py-3.5 bg-brand-violet hover:bg-brand-700 text-white text-xs sm:text-sm font-bold rounded-2xl shadow-xl shadow-brand-violet/25 transition">' + t('student.start') + '</button>' +
               '<button onclick="App.openProfile()" class="px-5 py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-2xl shadow-sm transition">' + t('student.profileBtn') + '</button>' +
@@ -312,6 +337,8 @@ window.App = {
     moduleIdx = moduleIdx || 0;
     this.testSession = {
       active: true,
+      level: this.bank().key,
+      introSeen: {},
       currentModuleIdx: moduleIdx,
       currentQuestionIdx: moduleIdx * 10,
       answers: {},
@@ -327,13 +354,30 @@ window.App = {
     var s = this.testSession;
     if (s.reviewMode) { this.renderReviewScreen(container); return; }
 
-    var q = window.COGNITIVE_QUESTIONS[s.currentQuestionIdx];
-    var mod = window.COGNITIVE_MODULES[q.moduleId - 1];
-    var total = window.COGNITIVE_QUESTIONS.length;
+    var bank = this.bank(s.level);
+    var q = bank.questions[s.currentQuestionIdx];
+    var mod = bank.modules[q.moduleId - 1];
+    var total = bank.questions.length;
+
+    // module instructions screen (shown once at the start of each module)
+    if (s.currentQuestionIdx % 10 === 0 && !s.introSeen[q.moduleId]) {
+      container.innerHTML =
+        '<div class="max-w-2xl mx-auto"><div class="glass-card p-6 sm:p-8 rounded-3xl space-y-5 text-center">' +
+          '<div class="text-[11px] font-bold uppercase tracking-wider text-brand-violet">' + this.levelName(bank.key) + ' · M' + mod.id + ' / 4</div>' +
+          '<h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">' + this.esc(this.loc(mod.name)) + '</h2>' +
+          '<div class="text-left bg-slate-50 border border-slate-200 rounded-2xl p-4"><div class="text-xs font-bold text-slate-700 mb-1">' + t('test.instructions') + '</div>' +
+          '<p class="text-sm text-slate-600 leading-relaxed">' + this.esc(this.loc(mod.instructions)) + '</p></div>' +
+          '<div class="text-xs text-slate-500">' + t('student.tenQ') + ' · ' + t('student.minutes', { n: mod.estimatedMinutes }) + '</div>' +
+          '<div class="flex items-center justify-center gap-3 pt-2">' +
+            '<button onclick="App.cancelAssessment()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">' + t('test.stop') + '</button>' +
+            '<button onclick="App.beginModule(' + mod.id + ')" class="px-6 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-violet/25 transition">' + t('test.begin') + '</button>' +
+          '</div></div></div>';
+      return;
+    }
     var answered = Object.keys(s.answers).filter(function(k) { return s.answers[k] !== '' && s.answers[k] !== undefined; }).length;
     var pct = Math.round((answered / total) * 100);
 
-    var steps = window.COGNITIVE_MODULES.map(function(m, idx) {
+    var steps = bank.modules.map(function(m, idx) {
       var isCurrent = s.currentModuleIdx === idx;
       var isDone = s.currentQuestionIdx > (idx + 1) * 10 - 1;
       var cls = isCurrent ? 'bg-brand-violet text-white border-brand-violet' : (isDone ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-400 border-slate-200');
@@ -347,7 +391,7 @@ window.App = {
         var sel = s.answers[q.id] === i;
         return '<button onclick="App.selectChoiceAnswer(' + q.id + ',' + i + ')" class="w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-semibold transition flex items-center justify-between group focus:outline-none ' +
           (sel ? 'border-brand-violet bg-brand-lavender/50 text-brand-violet shadow-sm' : 'border-slate-200 hover:border-brand-violet/50 hover:bg-slate-50 text-slate-800') + '">' +
-          '<span class="flex items-center space-x-3"><span class="w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs ' + (sel ? 'bg-brand-violet text-white' : 'bg-slate-100 text-slate-600') + '">' + String.fromCharCode(65 + i) + '</span><span>' + self.esc(opt.text[self.lang]) + '</span></span>' +
+          '<span class="flex items-center space-x-3"><span class="w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs ' + (sel ? 'bg-brand-violet text-white' : 'bg-slate-100 text-slate-600') + '">' + String.fromCharCode(65 + i) + '</span><span>' + self.esc(self.stripLetter(self.loc(opt.text))) + '</span></span>' +
           (sel ? '<span class="text-brand-violet font-bold">✓</span>' : '') + '</button>';
       }).join('') + '</div>';
     } else {
@@ -360,7 +404,7 @@ window.App = {
     container.innerHTML =
       '<div class="max-w-3xl mx-auto space-y-6">' +
         '<div class="glass-card p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-          '<div><div class="flex items-center space-x-2"><span class="w-2 h-2 rounded-full bg-brand-violet animate-pulse"></span><span class="text-[11px] font-bold text-brand-violet uppercase tracking-wider">' + mod.name[this.lang] + '</span></div>' +
+          '<div><div class="flex items-center space-x-2"><span class="w-2 h-2 rounded-full bg-brand-violet animate-pulse"></span><span class="text-[11px] font-bold text-brand-violet uppercase tracking-wider">' + this.esc(this.loc(mod.name)) + '</span></div>' +
           '<h3 class="text-sm font-bold text-slate-800 mt-0.5">' + t('test.moduleOf', { n: s.currentQuestionIdx + 1, total: total, m: (s.currentQuestionIdx % 10) + 1 }) + '</h3></div>' +
           '<div class="flex items-center space-x-3 text-xs font-semibold"><span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">' + t('test.answered', { n: answered, total: total }) + '</span>' +
           '<button onclick="App.cancelAssessment()" class="px-2.5 py-1 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">' + t('test.stop') + '</button></div>' +
@@ -369,7 +413,7 @@ window.App = {
         '<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-brand-violet h-full transition-all duration-300" style="width:' + pct + '%"></div></div>' +
         '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6">' +
           '<div class="space-y-2"><div class="flex items-center justify-between text-xs text-slate-400"><span class="font-semibold uppercase tracking-wider text-brand-violet">' + t('test.difficulty', { d: t('diff.' + q.difficulty) }) + '</span></div>' +
-          '<h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug whitespace-pre-line">' + this.esc(q.text[this.lang]) + '</h2></div>' +
+          '<h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug whitespace-pre-line">' + this.esc(this.stripNum(this.loc(q.text))) + '</h2></div>' +
           '<div class="pt-2">' + body + '</div>' +
           '<div class="pt-6 border-t border-slate-100 flex items-center justify-between">' +
             '<button onclick="App.prevQuestion()" ' + (s.currentQuestionIdx === 0 ? 'disabled' : '') + ' class="px-4 py-2 text-xs font-bold rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 disabled:opacity-30 disabled:pointer-events-none transition">← ' + t('test.prev') + '</button>' +
@@ -393,23 +437,29 @@ window.App = {
   },
   nextQuestion: function() {
     var s = this.testSession;
-    if (s.currentQuestionIdx < window.COGNITIVE_QUESTIONS.length - 1) {
+    if (s.currentQuestionIdx < this.bank(s.level).questions.length - 1) {
       s.currentQuestionIdx++; s.currentModuleIdx = Math.floor(s.currentQuestionIdx / 10); this.renderCurrentView();
     } else { this.openReviewScreen(); }
   },
   openReviewScreen: function() { this.testSession.reviewMode = true; this.renderCurrentView(); },
   closeReview: function() { this.testSession.reviewMode = false; this.renderCurrentView(); },
 
+  beginModule: function(modId) {
+    this.testSession.introSeen[modId] = true;
+    this.renderCurrentView();
+  },
+
   answeredCount: function() {
     var s = this.testSession;
-    return window.COGNITIVE_QUESTIONS.filter(function(q) { return s.answers[q.id] !== undefined && s.answers[q.id] !== ''; }).length;
+    return this.bank(s.level).questions.filter(function(q) { return s.answers[q.id] !== undefined && s.answers[q.id] !== ''; }).length;
   },
 
   renderReviewScreen: function(container) {
     var s = this.testSession;
-    var total = window.COGNITIVE_QUESTIONS.length;
+    var qs = this.bank(s.level).questions;
+    var total = qs.length;
     var answered = this.answeredCount();
-    var grid = window.COGNITIVE_QUESTIONS.map(function(q, idx) {
+    var grid = qs.map(function(q, idx) {
       var has = s.answers[q.id] !== undefined && s.answers[q.id] !== '';
       return '<button onclick="App.jumpToQuestion(' + idx + ')" class="w-7 h-7 rounded-lg text-[10px] font-bold flex items-center justify-center transition ' + (has ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-400 hover:bg-brand-lavender') + '">' + (idx + 1) + '</button>';
     }).join('');
@@ -440,14 +490,16 @@ window.App = {
 
   finalizeAssessment: function() {
     var s = this.testSession;
-    var missing = window.COGNITIVE_QUESTIONS.length - this.answeredCount();
+    var bank = this.bank(s.level);
+    var missing = bank.questions.length - this.answeredCount();
     if (missing > 0 && !confirm(t('review.confirm', { n: missing }))) return;
-    var scores = window.calculateCognitiveAssessmentScores(s.answers);
+    var scores = window.calculateCognitiveAssessmentScores(s.answers, bank.questions);
     var u = this.user;
     var session = {
       sessionId: 'SESS-' + Date.now().toString(36).toUpperCase(),
       userId: u.id,
       participantName: u.name,
+      level: bank.key,
       completedAt: new Date().toISOString(),
       module1: scores.module1, module2: scores.module2, module3: scores.module3, module4: scores.module4,
       dimensions: scores.dimensions,
@@ -480,7 +532,7 @@ window.App = {
         '<div class="glass-card surface-grad p-6 sm:p-8 rounded-3xl text-center space-y-3">' +
           '<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">' + t('results.title') + '</h2>' +
           '<p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">' + t('results.desc') + '</p>' +
-          '<div class="text-[11px] font-mono text-slate-400">' + t('results.session') + ': ' + this.esc(res.sessionId) + ' — ' + this.fmtDate(res.completedAt, true) + '</div>' +
+          '<div class="text-[11px] font-mono text-slate-400">' + t('results.session') + ': ' + this.esc(res.sessionId) + ' — ' + this.levelName(res.level) + ' — ' + this.fmtDate(res.completedAt, true) + '</div>' +
         '</div>' +
         '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
           card('border-l-rose-500', t('results.m1'), t('results.range', { a: 9, b: 36 }), m1.score, t('results.points'), this.interp(m1.interpretation), [t('results.covariate', { n: m1.covariateStimulant })]) +
@@ -561,7 +613,7 @@ window.App = {
 
     var rows = sessions.map(function(s) {
       return '<tr class="hover:bg-indigo-50/40 cursor-pointer transition ' + (sel && sel.sessionId === s.sessionId ? 'bg-indigo-50/60 font-semibold' : '') + '" onclick="App.selectSession(\'' + self.esc(s.sessionId) + '\')">' +
-        '<td class="px-6 py-3.5"><div class="font-bold text-slate-800">' + self.esc(s.participantName) + '</div><div class="text-[10px] font-mono text-slate-400">' + self.esc(s.sessionId) + '</div></td>' +
+        '<td class="px-6 py-3.5"><div class="font-bold text-slate-800">' + self.esc(s.participantName) + '</div><div class="text-[10px] font-mono text-slate-400">' + self.esc(s.sessionId) + ' · ' + self.levelName(s.level) + '</div></td>' +
         '<td class="px-6 py-3.5">' + s.module1.score + ' / 36</td>' +
         '<td class="px-6 py-3.5 font-bold text-brand-violet">' + s.module2.score + ' / 20</td>' +
         '<td class="px-6 py-3.5">' + s.module3.dominantStyle + ' (' + s.module3.score + ')</td>' +
@@ -633,9 +685,9 @@ window.App = {
 
   exportCsv: function() {
     var sessions = CognitiveStore.getSessions();
-    var csv = '\uFEFFSessionID,Participant,Date,M1_Stress,M1_Covariate,M2_Cognitive,M3_Flexibility,M3_DominantStyle,M4_Discomfort,M4_Sensitivity,M4_DominantFactor,DurationSec\n';
+    var csv = '\uFEFFSessionID,Participant,Level,Date,M1_Stress,M1_Covariate,M2_Cognitive,M3_Flexibility,M3_DominantStyle,M4_Discomfort,M4_Sensitivity,M4_DominantFactor,DurationSec\n';
     sessions.forEach(function(s) {
-      csv += [s.sessionId, '"' + String(s.participantName).replace(/"/g, '""') + '"', s.completedAt, s.module1.score, s.module1.covariateStimulant, s.module2.score, s.module3.score, s.module3.dominantStyle, s.module4.discomfortScore, s.module4.sensitivityScore, '"' + s.module4.dominantFactor + '"', s.durationSeconds].join(',') + '\n';
+      csv += [s.sessionId, '"' + String(s.participantName).replace(/"/g, '""') + '"', s.level || 'adult', s.completedAt, s.module1.score, s.module1.covariateStimulant, s.module2.score, s.module3.score, s.module3.dominantStyle, s.module4.discomfortScore, s.module4.sensitivityScore, '"' + s.module4.dominantFactor + '"', s.durationSeconds].join(',') + '\n';
     });
     var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     var a = document.createElement('a');
@@ -828,6 +880,7 @@ window.App = {
       username: document.getElementById('regUsername').value.trim(),
       email: document.getElementById('regEmail').value.trim(),
       role: document.getElementById('regRole').value,
+      level: document.getElementById('regLevel').value,
       dob: document.getElementById('regDob').value,
       gender: document.getElementById('regGender').value,
       createdAt: new Date().toISOString()

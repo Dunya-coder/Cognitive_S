@@ -148,6 +148,14 @@
       localStorage.setItem(STORAGE_KEYS.USERS_LIST, JSON.stringify(users));
       return newUser;
     },
+    // insert or update a user (matched by id) in the registered users list
+    updateUser: function(user) {
+      const users = this.getUsers();
+      const i = users.findIndex(u => u.id === user.id);
+      const clean = Object.assign({}, user);
+      if (i >= 0) users[i] = Object.assign({}, users[i], clean); else users.push(clean);
+      localStorage.setItem(STORAGE_KEYS.USERS_LIST, JSON.stringify(users));
+    },
     getSessions: function() {
       const data = localStorage.getItem(STORAGE_KEYS.SESSIONS);
       if (!data) {

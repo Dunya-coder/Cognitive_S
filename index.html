@@ -249,13 +249,22 @@
               </select>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.accountType">Hisob turi</label>
-            <select id="regRole" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition bg-white">
-              <option value="participant" data-i18n="role.participantFull">Talaba / Ishtirokchi</option>
-              <option value="analyst" data-i18n="role.analystFull">Kognitiv mutaxassis</option>
-              <option value="admin" data-i18n="role.adminFull">Administrator</option>
-            </select>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.accountType">Hisob turi</label>
+              <select id="regRole" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition bg-white">
+                <option value="participant" data-i18n="role.participantFull">Talaba / Ishtirokchi</option>
+                <option value="analyst" data-i18n="role.analystFull">Kognitiv mutaxassis</option>
+                <option value="admin" data-i18n="role.adminFull">Administrator</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.level">Test darajasi</label>
+              <select id="regLevel" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-brand-violet focus:ring-2 focus:ring-brand-violet/20 outline-none transition bg-white">
+                <option value="grade5" data-i18n="level.grade5">5-sinf</option>
+                <option value="adult" data-i18n="level.adult">Talaba / kattalar</option>
+              </select>
+            </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
@@ -296,6 +305,6 @@
     </div>
   </footer>
 
-  <script src="./js/bundle.js?v=20261129144155"></script>
+  <script src="./js/bundle.js?v=20261207211458"></script>
 </body>
 </html>

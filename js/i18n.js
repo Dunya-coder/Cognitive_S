@@ -4,6 +4,13 @@
 window.I18N = {
   uz: {
     'lang.changed': "Til o‘zgartirildi: {lang}",
+    'level.adult': "Talaba / kattalar",
+    'level.grade5': "5-sinf",
+    'student.level': "Test darajasi",
+    'auth.level': "Test darajasi",
+    'test.instructions': "Yo‘riqnoma",
+    'test.begin': "Boshlash",
+    'toast.levelChanged': "Test darajasi o‘zgardi: {level}",
     'theme.toDark': "Tungi rejim",
     'theme.toLight': "Kunduzgi rejim",
     'theme.darkOn': "Tungi rejim yoqildi",
@@ -248,6 +255,13 @@ window.I18N = {
 
   en: {
     'lang.changed': "Language changed: {lang}",
+    'level.adult': "Student / adult",
+    'level.grade5': "Grade 5",
+    'student.level': "Test level",
+    'auth.level': "Test level",
+    'test.instructions': "Instructions",
+    'test.begin': "Begin",
+    'toast.levelChanged': "Test level changed: {level}",
     'theme.toDark': "Dark mode",
     'theme.toLight': "Light mode",
     'theme.darkOn': "Dark mode enabled",
@@ -492,6 +506,13 @@ window.I18N = {
 
   ru: {
     'lang.changed': "Язык изменён: {lang}",
+    'level.adult': "Студент / взрослый",
+    'level.grade5': "5 класс",
+    'student.level': "Уровень теста",
+    'auth.level': "Уровень теста",
+    'test.instructions': "Инструкция",
+    'test.begin': "Начать",
+    'toast.levelChanged': "Уровень теста изменён: {level}",
     'theme.toDark': "Тёмная тема",
     'theme.toLight': "Светлая тема",
     'theme.darkOn': "Тёмная тема включена",

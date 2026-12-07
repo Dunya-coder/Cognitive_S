@@ -849,7 +849,8 @@ window.COGNITIVE_QUESTIONS = [
 ];
 
 // SCORING ENGINE ACCORDING TO RIGOROUS SPECIFICATION
-window.calculateCognitiveAssessmentScores = function(answers) {
+window.calculateCognitiveAssessmentScores = function(answers, bank) {
+  const QS = bank || window.COGNITIVE_QUESTIONS;
   // answers: object { [questionId]: answerValue }
 
   // MODULE 1: Psychological State & Readiness
@@ -858,7 +859,7 @@ window.calculateCognitiveAssessmentScores = function(answers) {
   for (let qId = 1; qId <= 9; qId++) {
     const ans = answers[qId];
     if (ans !== undefined) {
-      const q = window.COGNITIVE_QUESTIONS.find(item => item.id === qId);
+      const q = QS.find(item => item.id === qId);
       const opt = q.options[ans];
       if (opt && opt.score) m1Score += opt.score;
     }
@@ -872,7 +873,7 @@ window.calculateCognitiveAssessmentScores = function(answers) {
   const q10Ans = answers[10];
   let q10Covariate = 0;
   if (q10Ans !== undefined) {
-    const q10 = window.COGNITIVE_QUESTIONS.find(item => item.id === 10);
+    const q10 = QS.find(item => item.id === 10);
     q10Covariate = q10.options[q10Ans]?.score || 0;
   }
 
@@ -886,7 +887,7 @@ window.calculateCognitiveAssessmentScores = function(answers) {
   const m2Breakdown = { easy: 0, medium: 0, hard: 0 };
 
   for (let qId = 11; qId <= 20; qId++) {
-    const q = window.COGNITIVE_QUESTIONS.find(item => item.id === qId);
+    const q = QS.find(item => item.id === qId);
     const userAns = answers[qId];
     let isCorrect = false;
 
@@ -896,9 +897,10 @@ window.calculateCognitiveAssessmentScores = function(answers) {
       }
     } else if (q.type === 'input') {
       if (userAns && typeof userAns === 'string') {
-        const cleanUser = userAns.replace(/\s+/g, '').toLowerCase();
-        const matches = q.correctVariants.some(v => v.replace(/\s+/g, '').toLowerCase() === cleanUser);
-        if (matches) isCorrect = true;
+        // compare the numbers typed by the pupil/participant, ignoring separators and spaces
+        const typed = (userAns.match(/-?\d+/g) || []).join(',');
+        const wanted = (q.correctAnswer.match(/-?\d+/g) || []).join(',');
+        if (typed && typed === wanted) isCorrect = true;
       }
     }
 
@@ -920,7 +922,7 @@ window.calculateCognitiveAssessmentScores = function(answers) {
   let m3Score = 0;
   const styleCounts = { A: 0, B: 0, C: 0, D: 0 };
   for (let qId = 21; qId <= 30; qId++) {
-    const q = window.COGNITIVE_QUESTIONS.find(item => item.id === qId);
+    const q = QS.find(item => item.id === qId);
     const ansIdx = answers[qId];
     if (ansIdx !== undefined) {
       const opt = q.options[ansIdx];
@@ -955,7 +957,7 @@ window.calculateCognitiveAssessmentScores = function(answers) {
   // Questions 1-7 (perceived discomfort): A=1, B=2, C=3, D=4. Range: 7 - 28
   let m4DiscomfortScore = 0;
   for (let qId = 31; qId <= 37; qId++) {
-    const q = window.COGNITIVE_QUESTIONS.find(item => item.id === qId);
+    const q = QS.find(item => item.id === qId);
     const ansIdx = answers[qId];
     if (ansIdx !== undefined && q.options[ansIdx]) {
       m4DiscomfortScore += q.options[ansIdx].score;
@@ -968,7 +970,7 @@ window.calculateCognitiveAssessmentScores = function(answers) {
   // Questions 8-9 (sensitivity): Range: 2 - 8
   let m4SensitivityScore = 0;
   for (let qId = 38; qId <= 39; qId++) {
-    const q = window.COGNITIVE_QUESTIONS.find(item => item.id === qId);
+    const q = QS.find(item => item.id === qId);
     const ansIdx = answers[qId];
     if (ansIdx !== undefined && q.options[ansIdx]) {
       m4SensitivityScore += q.options[ansIdx].score;
@@ -982,7 +984,7 @@ window.calculateCognitiveAssessmentScores = function(answers) {
   const q40Ans = answers[40];
   let dominantEnvironmentalFactor = "Heat / Air";
   if (q40Ans !== undefined) {
-    const q40 = window.COGNITIVE_QUESTIONS.find(item => item.id === 40);
+    const q40 = QS.find(item => item.id === 40);
     dominantEnvironmentalFactor = q40.options[q40Ans]?.factor || "Not Specified";
   }
 
