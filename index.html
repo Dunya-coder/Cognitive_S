@@ -169,6 +169,16 @@
     <p id="toastMessage" class="text-xs text-slate-300"></p>
   </div>
 
+  <!-- Camera widget (opt-in; video stays on this device) -->
+  <div id="cameraWidget" class="hidden fixed bottom-4 left-4 z-40 w-40 rounded-2xl overflow-hidden shadow-2xl border border-slate-300 bg-slate-900 print:hidden">
+    <video id="cameraVideo" autoplay muted playsinline class="w-full h-28 object-cover bg-slate-800" style="transform: scaleX(-1);"></video>
+    <div class="px-2 py-1.5 flex items-center text-[10px] text-white bg-slate-900">
+      <span id="camStatusDot" class="w-2 h-2 rounded-full shrink-0 bg-amber-400"></span>
+      <span id="camStatusText" class="flex-1 ml-1.5 truncate"></span>
+      <button onclick="App.stopCameraManually()" class="ml-1 px-1 text-white/70 hover:text-white" data-i18n-title="cam.stopTitle" aria-label="Stop camera">✕</button>
+    </div>
+  </div>
+
   <!-- ================= MAIN ================= -->
   <main id="appRoot" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
 
@@ -305,6 +315,6 @@
     </div>
   </footer>
 
-  <script src="./js/bundle.js?v=20261207211458"></script>
+  <script src="./js/bundle.js?v=20261215104559"></script>
 </body>
 </html>

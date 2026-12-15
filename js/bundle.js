@@ -1424,6 +1424,54 @@ window.calculateCognitiveAssessmentScores = function(answers, bank) {
 window.I18N = {
   uz: {
     'lang.changed': "Til o‘zgartirildi: {lang}",
+    'cam.optTitle': "Kamera orqali tahlil (ixtiyoriy)",
+    'cam.optDesc': "Test davomida diqqat, charchoq belgilari va taranglikni taxminiy baholash uchun kamerani yoqishingiz mumkin. Video yozilmaydi va hech qayerga yuborilmaydi — hisob shu qurilmada bajariladi, faqat umumlashgan raqamlar saqlanadi.",
+    'cam.optMinor': "18 yoshgacha bo‘lgan o‘quvchilar uchun ota-ona yoki o‘qituvchining roziligi kerak.",
+    'cam.optNotDiag': "Bu tibbiy yoki psixologik tashxis emas; ko‘rsatkichlar taxminiy.",
+    'cam.optCheck': "Kamera tahlilini yoqishga roziman",
+    'cam.stopTitle': "Kamerani o‘chirish",
+    'cam.stoppedManual': "Kamera o‘chirildi. Test davom etadi.",
+    'cam.st.loading': "Kamera yuklanmoqda...",
+    'cam.st.calibrating': "Ekranga to‘g‘ri qarang...",
+    'cam.st.running': "Tahlil faol",
+    'cam.st.noface': "Yuz ko‘rinmayapti",
+    'cam.err.denied': "Kameraga ruxsat berilmadi. Test kamerasiz davom etadi.",
+    'cam.err.nocamera': "Kamera topilmadi. Test kamerasiz davom etadi.",
+    'cam.err.unsupported': "Brauzer kamerani qo‘llab-quvvatlamaydi. Test kamerasiz davom etadi.",
+    'cam.err.model': "Tahlil modeli yuklanmadi (internetni tekshiring). Test kamerasiz davom etadi.",
+    'cam.err.generic': "Kamerani ishga tushirib bo‘lmadi. Test kamerasiz davom etadi.",
+    'cam.res.title': "Kamera orqali tahlil (taxminiy)",
+    'cam.res.privacy': "Video yozilmagan va yuborilmagan; faqat umumlashgan raqamlar saqlandi. Bu tibbiy tashxis emas.",
+    'cam.res.off': "Bu safar kamera tahlili yoqilmagan. Keyingi testdan oldin ixtiyoriy yoqishingiz mumkin.",
+    'cam.res.noData': "Kamera yoqilgan, lekin ishonchli xulosa uchun yetarli ma’lumot yig‘ilmadi (yuz kamida 20 soniya ko‘rinishi kerak).",
+    'cam.res.attention': "Diqqat (ekranga qarash)",
+    'cam.res.presence': "Kadrda ko‘rinish",
+    'cam.res.fatigue': "Charchoq belgilari",
+    'cam.res.fatigueDetail': "Ko‘z yumilgan vaqt: {c}%, uzoq yumilish: {l} marta",
+    'cam.res.blinks': "Ko‘z qisish: daqiqasiga {n} marta",
+    'cam.res.tension': "Qosh chimirish (tarang ifoda)",
+    'cam.res.positive': "Tabassum ulushi",
+    'cam.res.perModule': "Modullar bo‘yicha diqqat",
+    'cam.lvl.low': "past",
+    'cam.lvl.mid': "o‘rtacha",
+    'cam.lvl.high': "yuqori",
+    'cam.tips.title': "Sizga tavsiyalar",
+    'cam.tip.frame': "Yuzingiz kadrda ko‘p vaqt ko‘rinmadi. Kamerani ko‘z darajasiga qo‘ying va yaxshi yoritilgan joyda o‘tiring.",
+    'cam.tip.focus': "Diqqatingiz ko‘p chalg‘idi. Telefon va ortiqcha narsalarni olib qo‘ying, har 20–25 daqiqada 3–5 daqiqa tanaffus qiling.",
+    'cam.tip.focusMid': "Diqqatingiz ba’zan chalg‘idi. Savolni o‘qiyotganda butun e’tiborni ekranga qaratishga harakat qiling.",
+    'cam.tip.rest': "Charchoq belgilari sezildi. Biroz dam oling, yuzingizni yuving, ko‘zlaringizga 20 soniya uzoqqa qarab dam bering.",
+    'cam.tip.tension': "Yuzingizda taranglik ko‘p kuzatildi. Yelkalarni bo‘shating, chuqur nafas oling — qiyin savolda shoshilmang.",
+    'cam.tip.mood': "Anketa javoblaringizga ko‘ra stress yoki charchoq yuqori bo‘lgan. Quyidagi usullar kayfiyatni yaxshilashga yordam beradi. Bu holat doimiy emas.",
+    'cam.tip.good': "Yaxshi natija: diqqat va holat barqaror ko‘rindi. Shu ritmni davom ettiring.",
+    'cam.mood.title': "Kayfiyat va diqqatni qo‘llab-quvvatlash usullari",
+    'cam.mood.1': "4-7-8 nafas mashqi: 4 soniya nafas oling, 7 soniya ushlang, 8 soniyada chiqaring (3–4 marta).",
+    'cam.mood.2': "2–3 daqiqa yuring, qo‘llaringizni cho‘zing yoki yengil mashq qiling.",
+    'cam.mood.3': "Bir stakan suv iching va derazani ochib, toza havo oling.",
+    'cam.mood.4': "Sevimli musiqangizni tinglang yoki yoqimli qo‘shiq ayting.",
+    'cam.mood.5': "Yaqin odam (do‘st, ota-ona, o‘qituvchi) bilan gaplashing.",
+    'cam.mood.6': "Bugun yaxshi bo‘lgan 3 ta narsani daftarga yozing.",
+    'analyst.s7': "7. Kamera (qurilmada hisoblangan, taxminiy): diqqat {att}%, kadrda ko‘rinish {pres}%, ko‘z yumilgan vaqt {closed}%, qosh chimirish {ten}%. Bu ko‘rsatkichlar tashxis emas.",
+    'analyst.noCam': "Kamera tahlili yoqilmagan.",
     'level.adult': "Talaba / kattalar",
     'level.grade5': "5-sinf",
     'student.level': "Test darajasi",
@@ -1675,6 +1723,54 @@ window.I18N = {
 
   en: {
     'lang.changed': "Language changed: {lang}",
+    'cam.optTitle': "Camera analysis (optional)",
+    'cam.optDesc': "You can turn on the camera during the test to roughly estimate attention, signs of tiredness and tension. Video is not recorded or sent anywhere — everything is calculated on this device and only summary numbers are saved.",
+    'cam.optMinor': "Pupils under 18 need the consent of a parent or teacher.",
+    'cam.optNotDiag': "This is not a medical or psychological diagnosis; the figures are approximate.",
+    'cam.optCheck': "I agree to turn on camera analysis",
+    'cam.stopTitle': "Turn camera off",
+    'cam.stoppedManual': "Camera turned off. The test continues.",
+    'cam.st.loading': "Starting camera...",
+    'cam.st.calibrating': "Look straight at the screen...",
+    'cam.st.running': "Analysis active",
+    'cam.st.noface': "Face not visible",
+    'cam.err.denied': "Camera permission was denied. The test continues without the camera.",
+    'cam.err.nocamera': "No camera found. The test continues without the camera.",
+    'cam.err.unsupported': "This browser does not support the camera. The test continues without it.",
+    'cam.err.model': "The analysis model could not be loaded (check your internet). The test continues without the camera.",
+    'cam.err.generic': "The camera could not be started. The test continues without it.",
+    'cam.res.title': "Camera analysis (approximate)",
+    'cam.res.privacy': "No video was recorded or sent; only summary numbers were saved. This is not a medical diagnosis.",
+    'cam.res.off': "Camera analysis was not turned on this time. You can optionally enable it before the next test.",
+    'cam.res.noData': "The camera was on, but not enough data was collected for a reliable summary (your face must be visible for at least 20 seconds).",
+    'cam.res.attention': "Attention (looking at the screen)",
+    'cam.res.presence': "Visible in frame",
+    'cam.res.fatigue': "Signs of tiredness",
+    'cam.res.fatigueDetail': "Eyes closed: {c}% of the time, long closures: {l}",
+    'cam.res.blinks': "Blinks: {n} per minute",
+    'cam.res.tension': "Brow furrowing (tense expression)",
+    'cam.res.positive': "Share of smiling",
+    'cam.res.perModule': "Attention by module",
+    'cam.lvl.low': "low",
+    'cam.lvl.mid': "moderate",
+    'cam.lvl.high': "high",
+    'cam.tips.title': "Tips for you",
+    'cam.tip.frame': "Your face was out of frame for a long time. Put the camera at eye level and sit in a well-lit place.",
+    'cam.tip.focus': "Your attention drifted a lot. Put away your phone and extra items, and take a 3–5 minute break every 20–25 minutes.",
+    'cam.tip.focusMid': "Your attention drifted at times. Try to give the screen your full attention while reading each question.",
+    'cam.tip.rest': "Signs of tiredness were noticed. Take a short rest, wash your face and look at something far away for 20 seconds.",
+    'cam.tip.tension': "A lot of facial tension was seen. Relax your shoulders and breathe deeply — don't rush hard questions.",
+    'cam.tip.mood': "Your questionnaire answers showed high stress or tiredness. The methods below can help lift your mood. This state is not permanent.",
+    'cam.tip.good': "Good result: your attention and state looked steady. Keep up this rhythm.",
+    'cam.mood.title': "Ways to support mood and focus",
+    'cam.mood.1': "4-7-8 breathing: breathe in for 4 seconds, hold for 7, breathe out for 8 (3–4 times).",
+    'cam.mood.2': "Walk for 2–3 minutes, stretch your arms or do light exercise.",
+    'cam.mood.3': "Drink a glass of water and open a window for fresh air.",
+    'cam.mood.4': "Listen to your favourite music or sing a song you like.",
+    'cam.mood.5': "Talk with someone close (a friend, parent or teacher).",
+    'cam.mood.6': "Write down 3 good things that happened today.",
+    'analyst.s7': "7. Camera (calculated on the device, approximate): attention {att}%, visible in frame {pres}%, eyes closed {closed}%, brow furrowing {ten}%. These figures are not a diagnosis.",
+    'analyst.noCam': "Camera analysis was not enabled.",
     'level.adult': "Student / adult",
     'level.grade5': "Grade 5",
     'student.level': "Test level",
@@ -1926,6 +2022,54 @@ window.I18N = {
 
   ru: {
     'lang.changed': "Язык изменён: {lang}",
+    'cam.optTitle': "Анализ с помощью камеры (по желанию)",
+    'cam.optDesc': "Во время теста можно включить камеру, чтобы приблизительно оценить внимание, признаки усталости и напряжение. Видео не записывается и никуда не отправляется — все расчёты идут на этом устройстве, сохраняются только итоговые числа.",
+    'cam.optMinor': "Ученикам младше 18 лет нужно согласие родителей или учителя.",
+    'cam.optNotDiag': "Это не медицинский и не психологический диагноз; показатели приблизительные.",
+    'cam.optCheck': "Я согласен(а) включить анализ с камеры",
+    'cam.stopTitle': "Выключить камеру",
+    'cam.stoppedManual': "Камера выключена. Тест продолжается.",
+    'cam.st.loading': "Запуск камеры...",
+    'cam.st.calibrating': "Смотрите прямо на экран...",
+    'cam.st.running': "Анализ активен",
+    'cam.st.noface': "Лицо не видно",
+    'cam.err.denied': "Доступ к камере не разрешён. Тест продолжается без камеры.",
+    'cam.err.nocamera': "Камера не найдена. Тест продолжается без камеры.",
+    'cam.err.unsupported': "Браузер не поддерживает камеру. Тест продолжается без неё.",
+    'cam.err.model': "Не удалось загрузить модель анализа (проверьте интернет). Тест продолжается без камеры.",
+    'cam.err.generic': "Не удалось запустить камеру. Тест продолжается без неё.",
+    'cam.res.title': "Анализ с камеры (приблизительный)",
+    'cam.res.privacy': "Видео не записывалось и не отправлялось; сохранены только итоговые числа. Это не медицинский диагноз.",
+    'cam.res.off': "В этот раз анализ с камеры не был включён. Его можно включить по желанию перед следующим тестом.",
+    'cam.res.noData': "Камера была включена, но для надёжного вывода данных недостаточно (лицо должно быть видно не менее 20 секунд).",
+    'cam.res.attention': "Внимание (взгляд на экран)",
+    'cam.res.presence': "Лицо в кадре",
+    'cam.res.fatigue': "Признаки усталости",
+    'cam.res.fatigueDetail': "Глаза закрыты: {c}% времени, долгих закрытий: {l}",
+    'cam.res.blinks': "Морганий: {n} в минуту",
+    'cam.res.tension': "Нахмуренные брови (напряжённое выражение)",
+    'cam.res.positive': "Доля улыбки",
+    'cam.res.perModule': "Внимание по модулям",
+    'cam.lvl.low': "низкий",
+    'cam.lvl.mid': "средний",
+    'cam.lvl.high': "высокий",
+    'cam.tips.title': "Рекомендации для вас",
+    'cam.tip.frame': "Ваше лицо долго не было в кадре. Поставьте камеру на уровень глаз и сядьте в хорошо освещённом месте.",
+    'cam.tip.focus': "Внимание часто отвлекалось. Уберите телефон и лишнее со стола, делайте перерыв 3–5 минут каждые 20–25 минут.",
+    'cam.tip.focusMid': "Внимание иногда отвлекалось. Старайтесь полностью сосредоточиваться на экране, пока читаете вопрос.",
+    'cam.tip.rest': "Заметны признаки усталости. Немного отдохните, умойтесь и 20 секунд посмотрите вдаль.",
+    'cam.tip.tension': "Заметно много напряжения на лице. Расслабьте плечи и глубоко подышите — не торопитесь с трудными вопросами.",
+    'cam.tip.mood': "По ответам анкеты у вас высокий стресс или усталость. Методы ниже помогут поднять настроение. Это состояние не постоянно.",
+    'cam.tip.good': "Хороший результат: внимание и состояние выглядели стабильно. Продолжайте в том же ритме.",
+    'cam.mood.title': "Как поддержать настроение и концентрацию",
+    'cam.mood.1': "Дыхание 4-7-8: вдох 4 секунды, задержка 7, выдох 8 секунд (3–4 раза).",
+    'cam.mood.2': "Пройдитесь 2–3 минуты, потянитесь или сделайте лёгкую разминку.",
+    'cam.mood.3': "Выпейте стакан воды и откройте окно для свежего воздуха.",
+    'cam.mood.4': "Послушайте любимую музыку или спойте приятную песню.",
+    'cam.mood.5': "Поговорите с близким человеком (другом, родителем, учителем).",
+    'cam.mood.6': "Запишите 3 хороших события, которые случились сегодня.",
+    'analyst.s7': "7. Камера (расчёт на устройстве, приблизительно): внимание {att}%, лицо в кадре {pres}%, глаза закрыты {closed}%, нахмуренные брови {ten}%. Эти показатели не являются диагнозом.",
+    'analyst.noCam': "Анализ с камеры не был включён.",
     'level.adult': "Студент / взрослый",
     'level.grade5': "5 класс",
     'student.level': "Уровень теста",
@@ -2202,6 +2346,249 @@ window.applyStaticI18n = function() {
 };
 
 ;
+// CAMERA ANALYSIS — pure aggregation logic (ES5, no DOM). Used by camera-engine.js and the results UI.
+// No images or video are stored: only these aggregated counters/percentages.
+(function(root) {
+  var Logic = {
+    MIN_PRESENT_SECONDS: 20, // below this we do not report percentages (not enough data)
+    ATT_YAW: 22,             // degrees from calibrated "looking at the screen" pose
+    ATT_PITCH: 20,
+    SMILE_T: 0.35,
+    BROW_T: 0.35,
+    BLINK_T: 0.5,
+    LONG_CLOSURE_S: 0.8,
+
+    newAcc: function() {
+      return { time: 0, present: 0, attentive: 0, closed: 0, blinks: 0, longClosures: 0, smileTime: 0, browTime: 0 };
+    },
+
+    // m: { present, attentive, eyesClosed, blink, longClosure, smile, brow } for one analysed frame
+    addFrame: function(acc, dt, m) {
+      acc.time += dt;
+      if (!m.present) return;
+      acc.present += dt;
+      if (m.attentive) acc.attentive += dt;
+      if (m.eyesClosed) acc.closed += dt;
+      if (m.blink) acc.blinks += 1;
+      if (m.longClosure) acc.longClosures += 1;
+      if (m.smile >= Logic.SMILE_T) acc.smileTime += dt;
+      if (m.brow >= Logic.BROW_T) acc.browTime += dt;
+    },
+
+    pct: function(a, b) { return b > 0 ? Math.round((a / b) * 100) : 0; },
+
+    level3: function(value, midAt, highAt) { return value >= highAt ? 'high' : (value >= midAt ? 'mid' : 'low'); },
+
+    // accs: array of accumulators (one per module); returns null if the camera never produced data
+    summarize: function(accs) {
+      var tot = Logic.newAcc();
+      var i, k;
+      for (i = 0; i < accs.length; i++) {
+        for (k in tot) { if (tot.hasOwnProperty(k)) tot[k] += accs[i][k]; }
+      }
+      if (tot.time <= 0) return null;
+
+      var valid = tot.present >= Logic.MIN_PRESENT_SECONDS;
+      var perModule = [];
+      for (i = 0; i < accs.length; i++) {
+        perModule.push(accs[i].time >= 5 ? Logic.pct(accs[i].attentive, accs[i].time) : null);
+      }
+      var out = {
+        valid: valid,
+        durationSec: Math.round(tot.time),
+        presentSec: Math.round(tot.present),
+        presencePct: Logic.pct(tot.present, tot.time),
+        attentionPct: Logic.pct(tot.attentive, tot.time),
+        perModuleAttention: perModule
+      };
+      if (valid) {
+        out.eyeClosurePct = Logic.pct(tot.closed, tot.present);
+        out.longClosures = tot.longClosures;
+        out.blinksPerMin = Math.round((tot.blinks / (tot.present / 60)) * 10) / 10;
+        out.tensionPct = Logic.pct(tot.browTime, tot.present);
+        out.positivePct = Logic.pct(tot.smileTime, tot.present);
+        out.attentionLevel = out.attentionPct >= 80 ? 'high' : (out.attentionPct >= 55 ? 'mid' : 'low');
+        out.fatigueLevel = (out.eyeClosurePct >= 12 || out.longClosures >= 4) ? 'high'
+          : ((out.eyeClosurePct >= 6 || out.longClosures >= 2 || out.blinksPerMin >= 28) ? 'mid' : 'low');
+        out.tensionLevel = Logic.level3(out.tensionPct, 15, 35);
+      }
+      return out;
+    },
+
+    // returns tip keys (suffix of cam.tip.*) based on camera summary and the Module 1 self-report score (9..36)
+    tips: function(cam, m1Score) {
+      var tips = [];
+      if (cam && cam.valid) {
+        if (cam.presencePct < 70) tips.push('frame');
+        if (cam.attentionLevel === 'low') tips.push('focus');
+        else if (cam.attentionLevel === 'mid') tips.push('focusMid');
+        if (cam.fatigueLevel !== 'low') tips.push('rest');
+        if (cam.tensionLevel !== 'low') tips.push('tension');
+      }
+      if (typeof m1Score === 'number' && m1Score >= 16) tips.push('mood');
+      if (!tips.length) tips.push('good');
+      return tips;
+    }
+  };
+  root.CameraLogic = Logic;
+})(typeof window !== 'undefined' ? window : this);
+
+;
+// CAMERA ENGINE — opt-in, on-device face analysis during an assessment.
+// Uses MediaPipe Face Landmarker (loaded from CDN) in the browser. Video frames never leave the device
+// and are never stored; only aggregated numbers (see camera-logic.js) are kept.
+(function() {
+  var CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  var MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+  var L = window.CameraLogic;
+
+  function median(a) { var s = a.slice().sort(function(x, y) { return x - y; }); return s[Math.floor(s.length / 2)]; }
+  function deg(r) { return r * 180 / Math.PI; }
+
+  var Engine = {
+    state: 'idle', // idle | loading | calibrating | running
+    supported: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+    accs: [], moduleIdx: 0, stream: null, lm: null, raf: 0, lastProc: 0,
+    baseYaw: 0, basePitch: 0, calib: [], closedSince: null, onStatus: null,
+
+    emit: function(status, info) { if (typeof this.onStatus === 'function') { try { this.onStatus(status, info); } catch (e) {} } },
+
+    fail: function(code) { this.cleanup(); this.state = 'idle'; this.emit('error', code); },
+
+    start: async function(onStatus) {
+      if (this.state !== 'idle') return true;
+      this.onStatus = onStatus;
+      if (!this.supported) { this.emit('error', 'unsupported'); return false; }
+      this.accs = [L.newAcc(), L.newAcc(), L.newAcc(), L.newAcc()];
+      this.calib = []; this.closedSince = null; this.lastProc = 0;
+      this.state = 'loading';
+      this.emit('loading');
+      try {
+        this.stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
+      } catch (e) {
+        this.fail(e && e.name === 'NotAllowedError' ? 'denied' : (e && e.name === 'NotFoundError' ? 'nocamera' : 'generic'));
+        return false;
+      }
+      if (this.state !== 'loading') { this.cleanup(); return false; } // cancelled while waiting for permission
+      var video = document.getElementById('cameraVideo');
+      video.srcObject = this.stream;
+      try { await video.play(); } catch (e) {}
+      try {
+        var vision = await import(CDN + '/vision_bundle.mjs');
+        var fileset = await vision.FilesetResolver.forVisionTasks(CDN + '/wasm');
+        var opts = function(delegate) {
+          return { baseOptions: { modelAssetPath: MODEL, delegate: delegate }, runningMode: 'VIDEO', numFaces: 1,
+                   outputFaceBlendshapes: true, outputFacialTransformationMatrixes: true };
+        };
+        try { this.lm = await vision.FaceLandmarker.createFromOptions(fileset, opts('GPU')); }
+        catch (gpuErr) { this.lm = await vision.FaceLandmarker.createFromOptions(fileset, opts('CPU')); }
+      } catch (e) {
+        console.error('Camera model failed to load:', e);
+        this.fail('model');
+        return false;
+      }
+      if (this.state !== 'loading') { this.cleanup(); return false; }
+      this.state = 'calibrating';
+      this.emit('calibrating');
+      var self = this;
+      this._tick = function(ts) { self.tick(ts); };
+      this.raf = requestAnimationFrame(this._tick);
+      return true;
+    },
+
+    setModule: function(idx) { if (idx >= 0 && idx < 4) this.moduleIdx = idx; },
+
+    tick: function(ts) {
+      if (this.state !== 'calibrating' && this.state !== 'running') return;
+      this.raf = requestAnimationFrame(this._tick);
+      if (ts - this.lastProc < 100) return;
+      var video = document.getElementById('cameraVideo');
+      if (!video || video.readyState < 2) return;
+      var dt = this.lastProc ? Math.min((ts - this.lastProc) / 1000, 0.5) : 0.1;
+      this.lastProc = ts;
+
+      var res;
+      try { res = this.lm.detectForVideo(video, ts); } catch (e) { return; }
+      var present = !!(res && res.faceLandmarks && res.faceLandmarks.length > 0);
+
+      if (!present) {
+        this.closedSince = null;
+        if (this.state === 'running') {
+          L.addFrame(this.accs[this.moduleIdx], dt, { present: false });
+          this.emit('noface');
+        }
+        return;
+      }
+
+      // blendshapes -> name map
+      var bs = {};
+      var cats = (res.faceBlendshapes && res.faceBlendshapes[0] && res.faceBlendshapes[0].categories) || [];
+      for (var i = 0; i < cats.length; i++) bs[cats[i].categoryName] = cats[i].score;
+
+      // head pose from the facial transformation matrix (column-major 4x4)
+      var yaw = 0, pitch = 0;
+      var mat = res.facialTransformationMatrixes && res.facialTransformationMatrixes[0];
+      if (mat && mat.data) {
+        var d = mat.data;
+        yaw = deg(Math.atan2(d[8], d[10]));
+        pitch = deg(Math.asin(Math.max(-1, Math.min(1, -d[9]))));
+      }
+
+      if (this.state === 'calibrating') {
+        this.calib.push({ yaw: yaw, pitch: pitch });
+        if (this.calib.length >= 20) {
+          this.baseYaw = median(this.calib.map(function(c) { return c.yaw; }));
+          this.basePitch = median(this.calib.map(function(c) { return c.pitch; }));
+          this.state = 'running';
+          this.emit('running');
+        }
+        return;
+      }
+
+      var now = ts / 1000;
+      var blinkAvg = ((bs.eyeBlinkLeft || 0) + (bs.eyeBlinkRight || 0)) / 2;
+      var closed = blinkAvg > L.BLINK_T;
+      var blink = false, longClosure = false;
+      if (closed && this.closedSince === null) this.closedSince = now;
+      if (!closed && this.closedSince !== null) {
+        var dur = now - this.closedSince;
+        if (dur >= L.LONG_CLOSURE_S) longClosure = true; else blink = true;
+        this.closedSince = null;
+      }
+      var attentive = Math.abs(yaw - this.baseYaw) <= L.ATT_YAW && Math.abs(pitch - this.basePitch) <= L.ATT_PITCH;
+      var smile = ((bs.mouthSmileLeft || 0) + (bs.mouthSmileRight || 0)) / 2;
+      var brow = ((bs.browDownLeft || 0) + (bs.browDownRight || 0)) / 2;
+
+      L.addFrame(this.accs[this.moduleIdx], dt, {
+        present: true, attentive: attentive && !(closed && this.closedSince !== null && now - this.closedSince > L.LONG_CLOSURE_S),
+        eyesClosed: closed, blink: blink, longClosure: longClosure, smile: smile, brow: brow
+      });
+      this.emit('running', { attentive: attentive });
+    },
+
+    cleanup: function() {
+      if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+      if (this.stream) { this.stream.getTracks().forEach(function(t) { t.stop(); }); this.stream = null; }
+      var video = document.getElementById('cameraVideo');
+      if (video) { try { video.pause(); } catch (e) {} video.srcObject = null; }
+      if (this.lm) { try { this.lm.close(); } catch (e) {} this.lm = null; }
+    },
+
+    // stops the camera and returns the aggregated summary (or null if nothing was analysed)
+    stop: function() {
+      if (this.state === 'idle') return null;
+      var summary = this.state === 'running' || this.accs.some(function(a) { return a.time > 0; }) ? L.summarize(this.accs) : null;
+      this.cleanup();
+      this.state = 'idle';
+      this.emit('stopped');
+      return summary;
+    }
+  };
+
+  window.CameraEngine = Engine;
+})();
+
+;
 // MASTER APPLICATION CONTROLLER & 3-ROLE VIEW ENGINE (fully localized via t())
 window.App = {
   currentRole: 'participant', // 'participant' | 'analyst' | 'admin'
@@ -2211,6 +2598,7 @@ window.App = {
   user: null,
   chartInstances: {},
   lastResultSession: null,
+  cameraWanted: false,
 
   testSession: {
     active: false,
@@ -2423,6 +2811,7 @@ window.App = {
     var root = document.getElementById('appRoot');
     if (!root) return;
     this.destroyCharts();
+    if (this.currentView !== 'assessment' && window.CameraEngine && CameraEngine.state !== 'idle') CameraEngine.stop();
     // role guard: a view must match the active role
     if (!this.user) this.renderGuestLanding(root);
     else if (this.currentView === 'assessment') this.renderAssessmentEngine(root);
@@ -2539,10 +2928,12 @@ window.App = {
   startAssessmentFlow: function(moduleIdx) {
     if (!this.user) { this.openAuthModal('login'); return; }
     moduleIdx = moduleIdx || 0;
+    this.cameraWanted = false;
     this.testSession = {
       active: true,
       level: this.bank().key,
       introSeen: {},
+      cameraOffered: false,
       currentModuleIdx: moduleIdx,
       currentQuestionIdx: moduleIdx * 10,
       answers: {},
@@ -2562,6 +2953,7 @@ window.App = {
     var q = bank.questions[s.currentQuestionIdx];
     var mod = bank.modules[q.moduleId - 1];
     var total = bank.questions.length;
+    if (window.CameraEngine) CameraEngine.setModule(s.currentModuleIdx);
 
     // module instructions screen (shown once at the start of each module)
     if (s.currentQuestionIdx % 10 === 0 && !s.introSeen[q.moduleId]) {
@@ -2572,6 +2964,7 @@ window.App = {
           '<div class="text-left bg-slate-50 border border-slate-200 rounded-2xl p-4"><div class="text-xs font-bold text-slate-700 mb-1">' + t('test.instructions') + '</div>' +
           '<p class="text-sm text-slate-600 leading-relaxed">' + this.esc(this.loc(mod.instructions)) + '</p></div>' +
           '<div class="text-xs text-slate-500">' + t('student.tenQ') + ' · ' + t('student.minutes', { n: mod.estimatedMinutes }) + '</div>' +
+          (!s.cameraOffered ? this.cameraConsentHtml(bank) : '') +
           '<div class="flex items-center justify-center gap-3 pt-2">' +
             '<button onclick="App.cancelAssessment()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">' + t('test.stop') + '</button>' +
             '<button onclick="App.beginModule(' + mod.id + ')" class="px-6 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-violet/25 transition">' + t('test.begin') + '</button>' +
@@ -2649,8 +3042,63 @@ window.App = {
   closeReview: function() { this.testSession.reviewMode = false; this.renderCurrentView(); },
 
   beginModule: function(modId) {
-    this.testSession.introSeen[modId] = true;
+    var s = this.testSession;
+    s.introSeen[modId] = true;
+    if (!s.cameraOffered) {
+      s.cameraOffered = true;
+      if (this.cameraWanted) this.startCamera(); // started from the click, so the browser may ask for permission
+    }
     this.renderCurrentView();
+  },
+
+  // ================= CAMERA (opt-in, on-device) =================
+  cameraConsentHtml: function(bank) {
+    return '<div class="text-left bg-brand-lavender/40 border border-brand-violet/20 rounded-2xl p-4 space-y-2">' +
+      '<div class="text-xs font-bold text-brand-violet">' + t('cam.optTitle') + '</div>' +
+      '<p class="text-xs text-slate-600 leading-relaxed">' + t('cam.optDesc') + '</p>' +
+      (bank.key !== 'adult' ? '<p class="text-xs font-semibold text-amber-600">' + t('cam.optMinor') + '</p>' : '') +
+      '<p class="text-[11px] text-slate-500">' + t('cam.optNotDiag') + '</p>' +
+      '<label class="flex items-start gap-2 text-xs font-semibold text-slate-700 cursor-pointer">' +
+        '<input type="checkbox" id="camConsent" onchange="App.cameraWanted = this.checked" class="mt-0.5 w-4 h-4 rounded text-brand-violet border-slate-300"' + (this.cameraWanted ? ' checked' : '') + '>' +
+        '<span>' + t('cam.optCheck') + '</span></label></div>';
+  },
+
+  startCamera: function() {
+    if (!window.CameraEngine) return;
+    var self = this;
+    var widget = document.getElementById('cameraWidget');
+    if (widget) widget.classList.remove('hidden');
+    CameraEngine.start(function(status, info) { self.cameraStatus(status, info); });
+  },
+
+  stopCameraManually: function() {
+    if (window.CameraEngine && CameraEngine.state !== 'idle') {
+      CameraEngine.stop();
+      this.showToast('info', t('cam.stoppedManual'));
+    }
+  },
+
+  cameraStatus: function(status, info) {
+    var widget = document.getElementById('cameraWidget');
+    var dot = document.getElementById('camStatusDot');
+    var text = document.getElementById('camStatusText');
+    if (!widget) return;
+    if (status === 'error') {
+      widget.classList.add('hidden');
+      this.showToast('error', t('cam.err.' + (info || 'generic')));
+      return;
+    }
+    if (status === 'stopped') { widget.classList.add('hidden'); return; }
+    widget.classList.remove('hidden');
+    var map = {
+      loading: ['bg-amber-400', 'cam.st.loading'],
+      calibrating: ['bg-amber-400', 'cam.st.calibrating'],
+      running: ['bg-emerald-400', 'cam.st.running'],
+      noface: ['bg-rose-400', 'cam.st.noface']
+    };
+    var m = map[status] || map.loading;
+    if (dot) dot.className = 'w-2 h-2 rounded-full shrink-0 ' + m[0];
+    if (text) text.textContent = t(m[1]);
   },
 
   answeredCount: function() {
@@ -2698,12 +3146,14 @@ window.App = {
     var missing = bank.questions.length - this.answeredCount();
     if (missing > 0 && !confirm(t('review.confirm', { n: missing }))) return;
     var scores = window.calculateCognitiveAssessmentScores(s.answers, bank.questions);
+    var camSummary = window.CameraEngine ? CameraEngine.stop() : null;
     var u = this.user;
     var session = {
       sessionId: 'SESS-' + Date.now().toString(36).toUpperCase(),
       userId: u.id,
       participantName: u.name,
       level: bank.key,
+      camera: camSummary || undefined,
       completedAt: new Date().toISOString(),
       module1: scores.module1, module2: scores.module2, module3: scores.module3, module4: scores.module4,
       dimensions: scores.dimensions,
@@ -2750,11 +3200,63 @@ window.App = {
           '<div class="relative h-80 w-full"><canvas id="resultsRadarChart"></canvas></div>' +
           '<p class="text-[11px] text-slate-400 text-center">' + t('results.disclaimer') + '</p>' +
         '</div>' +
+        this.cameraResultHtml(res) +
         '<div class="flex items-center justify-center"><button onclick="App.navigateHome()" class="px-6 py-3 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-2xl shadow-lg transition">' + t('results.home') + '</button></div>' +
       '</div>';
     var dims = res.dimensions;
     var self = this;
     setTimeout(function() { self.initRadarChart('resultsRadarChart', dims); }, 30);
+  },
+
+  // camera analysis summary + personalised tips + mood methods (shown on the results page)
+  cameraResultHtml: function(res) {
+    var cam = res.camera;
+    var self = this;
+    var lvl = function(k) { return t('cam.lvl.' + k); };
+    var lvlColor = { high: 'text-emerald-600', mid: 'text-amber-600', low: 'text-rose-500' };
+    var badColor = { high: 'text-rose-500', mid: 'text-amber-600', low: 'text-emerald-600' };
+    function metric(label, big, sub, color) {
+      return '<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-[11px] font-bold text-slate-500 uppercase">' + label + '</div>' +
+        '<div class="text-xl font-black mt-1 ' + (color || 'text-slate-900') + '">' + big + '</div>' +
+        (sub ? '<div class="text-[11px] text-slate-500 mt-1">' + sub + '</div>' : '') + '</div>';
+    }
+
+    var body;
+    if (!cam) {
+      body = '<p class="text-xs text-slate-500">' + t('cam.res.off') + '</p>';
+    } else if (!cam.valid) {
+      body = '<p class="text-xs text-slate-500">' + t('cam.res.noData') + '</p>';
+    } else {
+      var mods = (cam.perModuleAttention || []).map(function(v, i) {
+        return '<div><div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1"><span>M' + (i + 1) + '</span><span>' + (v === null ? '—' : v + '%') + '</span></div>' +
+          '<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-brand-violet h-full rounded-full" style="width:' + (v || 0) + '%"></div></div></div>';
+      }).join('');
+      body =
+        '<div class="grid grid-cols-2 md:grid-cols-4 gap-3">' +
+          metric(t('cam.res.attention'), cam.attentionPct + '%', lvl(cam.attentionLevel), lvlColor[cam.attentionLevel]) +
+          metric(t('cam.res.presence'), cam.presencePct + '%', '', '') +
+          metric(t('cam.res.fatigue'), lvl(cam.fatigueLevel), t('cam.res.fatigueDetail', { c: cam.eyeClosurePct, l: cam.longClosures }) + '. ' + t('cam.res.blinks', { n: cam.blinksPerMin }), badColor[cam.fatigueLevel]) +
+          metric(t('cam.res.tension'), lvl(cam.tensionLevel), cam.tensionPct + '%', badColor[cam.tensionLevel]) +
+        '</div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"><div class="space-y-2"><div class="text-xs font-bold text-slate-700">' + t('cam.res.perModule') + '</div><div class="grid grid-cols-4 gap-2">' + mods + '</div></div>' +
+        '<div class="text-xs text-slate-600 self-end">' + t('cam.res.positive') + ': <b>' + cam.positivePct + '%</b></div></div>';
+    }
+
+    var tipKeys = window.CameraLogic.tips(cam, res.module1 && res.module1.score);
+    var tips = tipKeys.map(function(k) {
+      return '<li class="flex items-start gap-2 text-xs text-slate-700 leading-relaxed"><span class="text-brand-violet font-bold">•</span><span>' + t('cam.tip.' + k) + '</span></li>';
+    }).join('');
+    var mood = [1, 2, 3, 4, 5, 6].map(function(i) {
+      return '<li class="flex items-start gap-2 text-xs text-slate-700 leading-relaxed"><span class="text-emerald-600 font-bold">✓</span><span>' + t('cam.mood.' + i) + '</span></li>';
+    }).join('');
+
+    return '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-5">' +
+        '<div><h3 class="text-base font-bold text-slate-900">' + t('cam.res.title') + '</h3><p class="text-[11px] text-slate-400">' + t('cam.res.privacy') + '</p></div>' +
+        body +
+        '<div class="pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-6">' +
+          '<div><h4 class="text-xs font-bold text-slate-900 mb-2">' + t('cam.tips.title') + '</h4><ul class="space-y-2">' + tips + '</ul></div>' +
+          '<div><h4 class="text-xs font-bold text-slate-900 mb-2">' + t('cam.mood.title') + '</h4><ul class="space-y-2">' + mood + '</ul></div>' +
+        '</div></div>';
   },
 
   // ================= PROFILE =================
@@ -2876,6 +3378,11 @@ window.App = {
       t('analyst.s5', { score: s.module4.discomfortScore, interp: this.interp(s.module4.discomfortInterp), sens: s.module4.sensitivityScore, factor: this.factor(s.module4.dominantFactor) }),
       t('analyst.s6')
     ];
+    if (s.camera && s.camera.valid) {
+      lines.splice(5, 0, t('analyst.s7', { att: s.camera.attentionPct, pres: s.camera.presencePct, closed: s.camera.eyeClosurePct, ten: s.camera.tensionPct }));
+    } else {
+      lines.splice(5, 0, t('analyst.noCam'));
+    }
     return lines.map(function(l) { return '<div>' + self.esc(l) + '</div>'; }).join('');
   },
 
@@ -2889,9 +3396,11 @@ window.App = {
 
   exportCsv: function() {
     var sessions = CognitiveStore.getSessions();
-    var csv = '\uFEFFSessionID,Participant,Level,Date,M1_Stress,M1_Covariate,M2_Cognitive,M3_Flexibility,M3_DominantStyle,M4_Discomfort,M4_Sensitivity,M4_DominantFactor,DurationSec\n';
+    var csv = '\uFEFFSessionID,Participant,Level,Date,M1_Stress,M1_Covariate,M2_Cognitive,M3_Flexibility,M3_DominantStyle,M4_Discomfort,M4_Sensitivity,M4_DominantFactor,DurationSec,Cam_AttentionPct,Cam_PresencePct,Cam_EyeClosurePct,Cam_BlinksPerMin,Cam_TensionPct\n';
     sessions.forEach(function(s) {
-      csv += [s.sessionId, '"' + String(s.participantName).replace(/"/g, '""') + '"', s.level || 'adult', s.completedAt, s.module1.score, s.module1.covariateStimulant, s.module2.score, s.module3.score, s.module3.dominantStyle, s.module4.discomfortScore, s.module4.sensitivityScore, '"' + s.module4.dominantFactor + '"', s.durationSeconds].join(',') + '\n';
+      var c = (s.camera && s.camera.valid) ? s.camera : null;
+      csv += [s.sessionId, '"' + String(s.participantName).replace(/"/g, '""') + '"', s.level || 'adult', s.completedAt, s.module1.score, s.module1.covariateStimulant, s.module2.score, s.module3.score, s.module3.dominantStyle, s.module4.discomfortScore, s.module4.sensitivityScore, '"' + s.module4.dominantFactor + '"', s.durationSeconds,
+        c ? c.attentionPct : '', c ? c.presencePct : '', c ? c.eyeClosurePct : '', c ? c.blinksPerMin : '', c ? c.tensionPct : ''].join(',') + '\n';
     });
     var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     var a = document.createElement('a');

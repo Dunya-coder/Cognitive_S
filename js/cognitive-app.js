@@ -7,6 +7,7 @@ window.App = {
   user: null,
   chartInstances: {},
   lastResultSession: null,
+  cameraWanted: false,
 
   testSession: {
     active: false,
@@ -219,6 +220,7 @@ window.App = {
     var root = document.getElementById('appRoot');
     if (!root) return;
     this.destroyCharts();
+    if (this.currentView !== 'assessment' && window.CameraEngine && CameraEngine.state !== 'idle') CameraEngine.stop();
     // role guard: a view must match the active role
     if (!this.user) this.renderGuestLanding(root);
     else if (this.currentView === 'assessment') this.renderAssessmentEngine(root);
@@ -335,10 +337,12 @@ window.App = {
   startAssessmentFlow: function(moduleIdx) {
     if (!this.user) { this.openAuthModal('login'); return; }
     moduleIdx = moduleIdx || 0;
+    this.cameraWanted = false;
     this.testSession = {
       active: true,
       level: this.bank().key,
       introSeen: {},
+      cameraOffered: false,
       currentModuleIdx: moduleIdx,
       currentQuestionIdx: moduleIdx * 10,
       answers: {},
@@ -358,6 +362,7 @@ window.App = {
     var q = bank.questions[s.currentQuestionIdx];
     var mod = bank.modules[q.moduleId - 1];
     var total = bank.questions.length;
+    if (window.CameraEngine) CameraEngine.setModule(s.currentModuleIdx);
 
     // module instructions screen (shown once at the start of each module)
     if (s.currentQuestionIdx % 10 === 0 && !s.introSeen[q.moduleId]) {
@@ -368,6 +373,7 @@ window.App = {
           '<div class="text-left bg-slate-50 border border-slate-200 rounded-2xl p-4"><div class="text-xs font-bold text-slate-700 mb-1">' + t('test.instructions') + '</div>' +
           '<p class="text-sm text-slate-600 leading-relaxed">' + this.esc(this.loc(mod.instructions)) + '</p></div>' +
           '<div class="text-xs text-slate-500">' + t('student.tenQ') + ' · ' + t('student.minutes', { n: mod.estimatedMinutes }) + '</div>' +
+          (!s.cameraOffered ? this.cameraConsentHtml(bank) : '') +
           '<div class="flex items-center justify-center gap-3 pt-2">' +
             '<button onclick="App.cancelAssessment()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">' + t('test.stop') + '</button>' +
             '<button onclick="App.beginModule(' + mod.id + ')" class="px-6 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-violet/25 transition">' + t('test.begin') + '</button>' +
@@ -445,8 +451,63 @@ window.App = {
   closeReview: function() { this.testSession.reviewMode = false; this.renderCurrentView(); },
 
   beginModule: function(modId) {
-    this.testSession.introSeen[modId] = true;
+    var s = this.testSession;
+    s.introSeen[modId] = true;
+    if (!s.cameraOffered) {
+      s.cameraOffered = true;
+      if (this.cameraWanted) this.startCamera(); // started from the click, so the browser may ask for permission
+    }
     this.renderCurrentView();
+  },
+
+  // ================= CAMERA (opt-in, on-device) =================
+  cameraConsentHtml: function(bank) {
+    return '<div class="text-left bg-brand-lavender/40 border border-brand-violet/20 rounded-2xl p-4 space-y-2">' +
+      '<div class="text-xs font-bold text-brand-violet">' + t('cam.optTitle') + '</div>' +
+      '<p class="text-xs text-slate-600 leading-relaxed">' + t('cam.optDesc') + '</p>' +
+      (bank.key !== 'adult' ? '<p class="text-xs font-semibold text-amber-600">' + t('cam.optMinor') + '</p>' : '') +
+      '<p class="text-[11px] text-slate-500">' + t('cam.optNotDiag') + '</p>' +
+      '<label class="flex items-start gap-2 text-xs font-semibold text-slate-700 cursor-pointer">' +
+        '<input type="checkbox" id="camConsent" onchange="App.cameraWanted = this.checked" class="mt-0.5 w-4 h-4 rounded text-brand-violet border-slate-300"' + (this.cameraWanted ? ' checked' : '') + '>' +
+        '<span>' + t('cam.optCheck') + '</span></label></div>';
+  },
+
+  startCamera: function() {
+    if (!window.CameraEngine) return;
+    var self = this;
+    var widget = document.getElementById('cameraWidget');
+    if (widget) widget.classList.remove('hidden');
+    CameraEngine.start(function(status, info) { self.cameraStatus(status, info); });
+  },
+
+  stopCameraManually: function() {
+    if (window.CameraEngine && CameraEngine.state !== 'idle') {
+      CameraEngine.stop();
+      this.showToast('info', t('cam.stoppedManual'));
+    }
+  },
+
+  cameraStatus: function(status, info) {
+    var widget = document.getElementById('cameraWidget');
+    var dot = document.getElementById('camStatusDot');
+    var text = document.getElementById('camStatusText');
+    if (!widget) return;
+    if (status === 'error') {
+      widget.classList.add('hidden');
+      this.showToast('error', t('cam.err.' + (info || 'generic')));
+      return;
+    }
+    if (status === 'stopped') { widget.classList.add('hidden'); return; }
+    widget.classList.remove('hidden');
+    var map = {
+      loading: ['bg-amber-400', 'cam.st.loading'],
+      calibrating: ['bg-amber-400', 'cam.st.calibrating'],
+      running: ['bg-emerald-400', 'cam.st.running'],
+      noface: ['bg-rose-400', 'cam.st.noface']
+    };
+    var m = map[status] || map.loading;
+    if (dot) dot.className = 'w-2 h-2 rounded-full shrink-0 ' + m[0];
+    if (text) text.textContent = t(m[1]);
   },
 
   answeredCount: function() {
@@ -494,12 +555,14 @@ window.App = {
     var missing = bank.questions.length - this.answeredCount();
     if (missing > 0 && !confirm(t('review.confirm', { n: missing }))) return;
     var scores = window.calculateCognitiveAssessmentScores(s.answers, bank.questions);
+    var camSummary = window.CameraEngine ? CameraEngine.stop() : null;
     var u = this.user;
     var session = {
       sessionId: 'SESS-' + Date.now().toString(36).toUpperCase(),
       userId: u.id,
       participantName: u.name,
       level: bank.key,
+      camera: camSummary || undefined,
       completedAt: new Date().toISOString(),
       module1: scores.module1, module2: scores.module2, module3: scores.module3, module4: scores.module4,
       dimensions: scores.dimensions,
@@ -546,11 +609,63 @@ window.App = {
           '<div class="relative h-80 w-full"><canvas id="resultsRadarChart"></canvas></div>' +
           '<p class="text-[11px] text-slate-400 text-center">' + t('results.disclaimer') + '</p>' +
         '</div>' +
+        this.cameraResultHtml(res) +
         '<div class="flex items-center justify-center"><button onclick="App.navigateHome()" class="px-6 py-3 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-2xl shadow-lg transition">' + t('results.home') + '</button></div>' +
       '</div>';
     var dims = res.dimensions;
     var self = this;
     setTimeout(function() { self.initRadarChart('resultsRadarChart', dims); }, 30);
+  },
+
+  // camera analysis summary + personalised tips + mood methods (shown on the results page)
+  cameraResultHtml: function(res) {
+    var cam = res.camera;
+    var self = this;
+    var lvl = function(k) { return t('cam.lvl.' + k); };
+    var lvlColor = { high: 'text-emerald-600', mid: 'text-amber-600', low: 'text-rose-500' };
+    var badColor = { high: 'text-rose-500', mid: 'text-amber-600', low: 'text-emerald-600' };
+    function metric(label, big, sub, color) {
+      return '<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-[11px] font-bold text-slate-500 uppercase">' + label + '</div>' +
+        '<div class="text-xl font-black mt-1 ' + (color || 'text-slate-900') + '">' + big + '</div>' +
+        (sub ? '<div class="text-[11px] text-slate-500 mt-1">' + sub + '</div>' : '') + '</div>';
+    }
+
+    var body;
+    if (!cam) {
+      body = '<p class="text-xs text-slate-500">' + t('cam.res.off') + '</p>';
+    } else if (!cam.valid) {
+      body = '<p class="text-xs text-slate-500">' + t('cam.res.noData') + '</p>';
+    } else {
+      var mods = (cam.perModuleAttention || []).map(function(v, i) {
+        return '<div><div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1"><span>M' + (i + 1) + '</span><span>' + (v === null ? '—' : v + '%') + '</span></div>' +
+          '<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-brand-violet h-full rounded-full" style="width:' + (v || 0) + '%"></div></div></div>';
+      }).join('');
+      body =
+        '<div class="grid grid-cols-2 md:grid-cols-4 gap-3">' +
+          metric(t('cam.res.attention'), cam.attentionPct + '%', lvl(cam.attentionLevel), lvlColor[cam.attentionLevel]) +
+          metric(t('cam.res.presence'), cam.presencePct + '%', '', '') +
+          metric(t('cam.res.fatigue'), lvl(cam.fatigueLevel), t('cam.res.fatigueDetail', { c: cam.eyeClosurePct, l: cam.longClosures }) + '. ' + t('cam.res.blinks', { n: cam.blinksPerMin }), badColor[cam.fatigueLevel]) +
+          metric(t('cam.res.tension'), lvl(cam.tensionLevel), cam.tensionPct + '%', badColor[cam.tensionLevel]) +
+        '</div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"><div class="space-y-2"><div class="text-xs font-bold text-slate-700">' + t('cam.res.perModule') + '</div><div class="grid grid-cols-4 gap-2">' + mods + '</div></div>' +
+        '<div class="text-xs text-slate-600 self-end">' + t('cam.res.positive') + ': <b>' + cam.positivePct + '%</b></div></div>';
+    }
+
+    var tipKeys = window.CameraLogic.tips(cam, res.module1 && res.module1.score);
+    var tips = tipKeys.map(function(k) {
+      return '<li class="flex items-start gap-2 text-xs text-slate-700 leading-relaxed"><span class="text-brand-violet font-bold">•</span><span>' + t('cam.tip.' + k) + '</span></li>';
+    }).join('');
+    var mood = [1, 2, 3, 4, 5, 6].map(function(i) {
+      return '<li class="flex items-start gap-2 text-xs text-slate-700 leading-relaxed"><span class="text-emerald-600 font-bold">✓</span><span>' + t('cam.mood.' + i) + '</span></li>';
+    }).join('');
+
+    return '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-5">' +
+        '<div><h3 class="text-base font-bold text-slate-900">' + t('cam.res.title') + '</h3><p class="text-[11px] text-slate-400">' + t('cam.res.privacy') + '</p></div>' +
+        body +
+        '<div class="pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-6">' +
+          '<div><h4 class="text-xs font-bold text-slate-900 mb-2">' + t('cam.tips.title') + '</h4><ul class="space-y-2">' + tips + '</ul></div>' +
+          '<div><h4 class="text-xs font-bold text-slate-900 mb-2">' + t('cam.mood.title') + '</h4><ul class="space-y-2">' + mood + '</ul></div>' +
+        '</div></div>';
   },
 
   // ================= PROFILE =================
@@ -672,6 +787,11 @@ window.App = {
       t('analyst.s5', { score: s.module4.discomfortScore, interp: this.interp(s.module4.discomfortInterp), sens: s.module4.sensitivityScore, factor: this.factor(s.module4.dominantFactor) }),
       t('analyst.s6')
     ];
+    if (s.camera && s.camera.valid) {
+      lines.splice(5, 0, t('analyst.s7', { att: s.camera.attentionPct, pres: s.camera.presencePct, closed: s.camera.eyeClosurePct, ten: s.camera.tensionPct }));
+    } else {
+      lines.splice(5, 0, t('analyst.noCam'));
+    }
     return lines.map(function(l) { return '<div>' + self.esc(l) + '</div>'; }).join('');
   },
 
@@ -685,9 +805,11 @@ window.App = {
 
   exportCsv: function() {
     var sessions = CognitiveStore.getSessions();
-    var csv = '\uFEFFSessionID,Participant,Level,Date,M1_Stress,M1_Covariate,M2_Cognitive,M3_Flexibility,M3_DominantStyle,M4_Discomfort,M4_Sensitivity,M4_DominantFactor,DurationSec\n';
+    var csv = '\uFEFFSessionID,Participant,Level,Date,M1_Stress,M1_Covariate,M2_Cognitive,M3_Flexibility,M3_DominantStyle,M4_Discomfort,M4_Sensitivity,M4_DominantFactor,DurationSec,Cam_AttentionPct,Cam_PresencePct,Cam_EyeClosurePct,Cam_BlinksPerMin,Cam_TensionPct\n';
     sessions.forEach(function(s) {
-      csv += [s.sessionId, '"' + String(s.participantName).replace(/"/g, '""') + '"', s.level || 'adult', s.completedAt, s.module1.score, s.module1.covariateStimulant, s.module2.score, s.module3.score, s.module3.dominantStyle, s.module4.discomfortScore, s.module4.sensitivityScore, '"' + s.module4.dominantFactor + '"', s.durationSeconds].join(',') + '\n';
+      var c = (s.camera && s.camera.valid) ? s.camera : null;
+      csv += [s.sessionId, '"' + String(s.participantName).replace(/"/g, '""') + '"', s.level || 'adult', s.completedAt, s.module1.score, s.module1.covariateStimulant, s.module2.score, s.module3.score, s.module3.dominantStyle, s.module4.discomfortScore, s.module4.sensitivityScore, '"' + s.module4.dominantFactor + '"', s.durationSeconds,
+        c ? c.attentionPct : '', c ? c.presencePct : '', c ? c.eyeClosurePct : '', c ? c.blinksPerMin : '', c ? c.tensionPct : ''].join(',') + '\n';
     });
     var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     var a = document.createElement('a');
