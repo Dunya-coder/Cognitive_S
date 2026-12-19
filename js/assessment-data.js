@@ -897,10 +897,17 @@ window.calculateCognitiveAssessmentScores = function(answers, bank) {
       }
     } else if (q.type === 'input') {
       if (userAns && typeof userAns === 'string') {
+        if (q.singleNumber) {
+          // one number answer: ignore spaces, thousands separators and units (e.g. "39 600", "80°")
+          const typed1 = userAns.replace(/[^\d-]/g, '');
+          const wanted1 = q.correctAnswer.replace(/[^\d-]/g, '');
+          if (typed1 && typed1 === wanted1) isCorrect = true;
+        } else {
         // compare the numbers typed by the pupil/participant, ignoring separators and spaces
         const typed = (userAns.match(/-?\d+/g) || []).join(',');
         const wanted = (q.correctAnswer.match(/-?\d+/g) || []).join(',');
         if (typed && typed === wanted) isCorrect = true;
+        }
       }
     }
 
