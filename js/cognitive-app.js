@@ -617,6 +617,7 @@ window.App = {
           '<p class="text-[11px] text-slate-400 text-center">' + t('results.disclaimer') + '</p>' +
         '</div>' +
         this.cameraResultHtml(res) +
+        this.careerAndCausesHtml(res) +
         '<div class="flex items-center justify-center"><button onclick="App.navigateHome()" class="px-6 py-3 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-2xl shadow-lg transition">' + t('results.home') + '</button></div>' +
       '</div>';
     var dims = res.dimensions;
@@ -675,6 +676,52 @@ window.App = {
         '</div></div>';
   },
 
+  // Career recommendations & cross-module root-cause explanations
+  careerAndCausesHtml: function(res) {
+    if (!window.CareerAdvisor || !res || !res.dimensions) return '';
+    var self = this;
+    var careers = CareerAdvisor.recommendCareers(res);
+    var diag = CareerAdvisor.analyzeWeaknesses(res);
+
+    var careerCards = careers.map(function(c, idx) {
+      return '<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">' +
+        '<div class="flex items-center justify-between gap-2">' +
+          '<span class="text-xs font-bold text-slate-900">' + (idx + 1) + '. ' + t('career.' + c.id + '.name') + '</span>' +
+          '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-lavender text-brand-violet">' + t('career.match', { n: c.matchPct }) + '</span>' +
+        '</div>' +
+        '<div class="text-[11px] font-semibold text-brand-violet">' + t('career.' + c.id + '.jobs') + '</div>' +
+        '<p class="text-[11px] text-slate-600 leading-relaxed">' + t('career.' + c.id + '.why') + '</p>' +
+      '</div>';
+    }).join('');
+
+    var weakBadges = diag.weakDimensions.length
+      ? '<div class="flex flex-wrap items-center gap-1.5 pt-1"><span class="text-[11px] font-bold text-slate-600">' + t('cause.weakDims') + '</span>' +
+        diag.weakDimensions.map(function(k) {
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">' + t('dim.' + k) + ' (' + res.dimensions[k] + '%)</span>';
+        }).join('') + '</div>'
+      : '<p class="text-xs font-semibold text-emerald-700">' + t('cause.allStrong') + '</p>';
+
+    var causeItems = diag.causes.map(function(c) {
+      var border = c.severity === 'high' ? 'border-l-rose-500' : (c.severity === 'mid' ? 'border-l-amber-500' : 'border-l-emerald-500');
+      var whyText = c.code === 'microclimate' ? t('cause.microclimate.why', { factor: self.factor(c.factor) }) : t('cause.' + c.code + '.why');
+      return '<div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 ' + border + ' space-y-1">' +
+        '<p class="text-xs text-slate-800 leading-relaxed">' + whyText + '</p>' +
+        '<p class="text-[11px] font-semibold text-brand-violet">' + t('cause.' + c.code + '.tip') + '</p>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-5">' +
+        '<div><h3 class="text-base font-bold text-slate-900">' + t('career.title') + '</h3><p class="text-xs text-slate-500">' + t('career.sub') + '</p></div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' + careerCards + '</div>' +
+        '<p class="text-[11px] text-slate-400">' + t('career.note') + '</p>' +
+      '</div>' +
+      '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-4">' +
+        '<div><h3 class="text-base font-bold text-slate-900">' + t('cause.title') + '</h3><p class="text-xs text-slate-500">' + t('cause.sub') + '</p></div>' +
+        weakBadges +
+        '<div class="space-y-2.5">' + causeItems + '</div>' +
+      '</div>';
+  },
+
   // ================= PROFILE =================
   openProfile: function() {
     if (!this.user) { this.openAuthModal('login'); return; }
@@ -709,7 +756,7 @@ window.App = {
           ? '<div class="grid grid-cols-1 md:grid-cols-12 gap-6">' +
               '<div class="glass-card p-6 rounded-3xl md:col-span-7"><h3 class="text-sm font-bold text-slate-900 mb-2">' + t('profile.title') + '</h3><div class="relative h-72 w-full"><canvas id="profileRadarChart"></canvas></div></div>' +
               '<div class="glass-card p-6 rounded-3xl md:col-span-5 space-y-4"><h3 class="text-sm font-bold text-slate-900">' + t('profile.dims') + '</h3><div class="space-y-3">' + dimsHtml + '</div></div>' +
-            '</div>'
+            '</div>' + this.careerAndCausesHtml(last)
           : '<div class="glass-card p-8 rounded-3xl text-center text-sm text-slate-500">' + t('profile.empty') + '</div>');
     if (last) setTimeout(function() { self.initRadarChart('profileRadarChart', last.dimensions); }, 30);
   },

@@ -3031,7 +3031,49 @@ window.I18N = {
     'factor.heat': "Issiqlik / havo",
     'factor.noise': "Shovqin",
     'factor.light': "Yoritish / yaltirash",
-    'factor.cold': "Sovuq / shamol"
+    'factor.cold': "Sovuq / shamol",
+
+    'career.title': "Sizga mos keladigan kasblar va yo‘nalishlar",
+    'career.sub': "Hozirgi kognitiv ko‘rsatkichlaringiz va qaror qabul qilish uslubingiz asosidagi yo‘naltiruvchi tavsiyalar.",
+    'career.match': "Moslik: {n}%",
+    'career.note': "Bu tavsiyalar faqat yo‘naltiruvchi xarakterga ega bo‘lib, kelajakdagi imkoniyatlaringizni cheklamaydi.",
+    'career.it.name': "IT, Dasturlash va Sun’iy intellekt",
+    'career.it.jobs': "Dasturchi, ma’lumotlar tahlilchisi, kiberxavfsizlik mutaxassisi, QA muhandis",
+    'career.it.why': "Mantiqiy tafakkur, ishchi xotira va muammolarga moslashuvchan yondashuv kuchli.",
+    'career.eng.name': "Muhandislik, Arxitektura va Texnika",
+    'career.eng.jobs': "Muhandis-konstruktor, mexatronika, arxitektor, energetika mutaxassisi",
+    'career.eng.why': "Aniq hisob-kitob, diqqat va barqaror qaror qabul qilish qobiliyati mos keladi.",
+    'career.med.name': "Tibbiyot, Biologiya va Tabiiy fanlar",
+    'career.med.jobs': "Shifokor, farmatsevt, biotexnolog, laboratoriya tadqiqotchisi",
+    'career.med.why': "Diqqatni jamlash, ma’lumotlarni yodda tutish va mas’uliyatli qaror qabul qilish muhim.",
+    'career.econ.name': "Iqtisodiyot, Moliya va Boshqaruv",
+    'career.econ.jobs': "Moliyaviy tahlilchi, iqtisodchi, loyiha menejeri, biznes-tahlilchi",
+    'career.econ.why': "Vaziyatga moslashish, ustuvorlikni belgilash va tahliliy qaror chiqarish kuchli.",
+    'career.design.name': "Dizayn, Media va Ijodiy sohalar",
+    'career.design.jobs': "UX/UI dizayner, grafik dizayner, jurnalist, media mutaxassisi",
+    'career.design.why': "Kognitiv moslashuvchanlik va yangicha yechim topishga moyillik yuqori.",
+    'career.edu.name': "Pedagogika, Psixologiya va Huquq",
+    'career.edu.jobs': "O‘qituvchi, psixolog, huquqshunos, HR mutaxassis",
+    'career.edu.why': "Barqaror muloqot, diqqat va tizimli yondashuv ustunlik qiladi.",
+
+    'cause.title': "Nima uchun ba’zi ko‘rsatkichlar past chiqqan bo‘lishi mumkin va tavsiyalar",
+    'cause.sub': "4 ta modul va kamera ko‘rsatkichlarini birgalikda tahlil qilish natijasi.",
+    'cause.weakDims': "Rivojlantirish uchun e’tibor qaratiladigan sohalar:",
+    'cause.allStrong': "Barcha asosiy o‘lchovlar me’yorida (65% dan yuqori).",
+    'cause.stress.why': "1-modulda stress, hayajon yoki uyqu yetishmovchiligi yuqori chiqqan. Psixologik zo‘riqish ishchi xotira va diqqatni vaqtincha pasaytiradi — bu bilim yetishmovchiligi emas, holat ta’siri bo‘lishi mumkin.",
+    'cause.stress.tip': "Tavsiya: Testdan oldin 8 soat uxlang, 4-7-8 nafas mashqini bajaring va savollarni shoshilmasdan o‘qing.",
+    'cause.microclimate.why': "4-modulda xona mikroiqlimi noqulay deb baholangan (asosiy omil: {factor}). Dim havo, issiqlik yoki shovqin murakkab masalalarda xato qilish xavfini oshiradi.",
+    'cause.microclimate.tip': "Tavsiya: Xonani shamollating, yorug‘lik va tinchlikni ta’minlab, qulay sharoitda qayta sinab ko‘ring.",
+    'cause.distraction.why': "Testdan oldin tashqi chalg‘ituvchilar (shovqin, shoshilish) yoki stimulyatorlar qayd etilgan.",
+    'cause.distraction.tip': "Tavsiya: Sokin muhitda, shoshilmasdan va chalg‘ituvchilarni olib tashlab ishlang.",
+    'cause.camera.why': "Kamera tahlili test davomida ekrandan chalg‘ish yoki ko‘z charchashi belgilari bo‘lganini ko‘rsatdi.",
+    'cause.camera.tip': "Tavsiya: Har 20–25 daqiqada 3–5 daqiqa tanaffus qiling va ko‘zingizga dam bering.",
+    'cause.multistep.why': "2-modulda ko‘p bosqichli yoki analitik masalalarda xatolar kuzatildi — oraliq shartlarni yodda tutish (ishchi xotira) yuklamasi yuqori bo‘lgan bo‘lishi mumkin.",
+    'cause.multistep.tip': "Tavsiya: Murakkab masalalarni kichik qadamlarga bo‘lib, oraliq hisoblarni qog‘ozga yozib boring.",
+    'cause.flexibility.why': "3-modulda reja o‘zgarganda yoki noaniqlikda ikkilanish tendensiyasi kuzatildi.",
+    'cause.flexibility.tip': "Tavsiya: Ish boshlashdan oldin 3 qadamli reja tuzing va xato chiqqanda muqobil usulni sinab ko‘ring.",
+    'cause.strong.why': "Barcha asosiy kognitiv ko‘rsatkichlar va shart-sharoitlar barqaror hamda yuqori darajada.",
+    'cause.strong.tip': "Tavsiya: Olimpiada masalalari va amaliy loyihalar orqali tahliliy salohiyatingizni yanada oshiring."
   },
 
   en: {
@@ -3356,7 +3398,49 @@ window.I18N = {
     'factor.heat': "Heat / air",
     'factor.noise': "Noise",
     'factor.light': "Lighting / glare",
-    'factor.cold': "Cold / drafts"
+    'factor.cold': "Cold / drafts",
+
+    'career.title': "Recommended careers & study tracks",
+    'career.sub': "Orientation suggestions based on your current cognitive profile and decision-making style.",
+    'career.match': "Match: {n}%",
+    'career.note': "These suggestions are exploratory guidance only and do not limit your future potential.",
+    'career.it.name': "IT, Software & Artificial Intelligence",
+    'career.it.jobs': "Software developer, data analyst, cybersecurity specialist, QA engineer",
+    'career.it.why': "Matches strong logical reasoning, working memory and adaptable problem solving.",
+    'career.eng.name': "Engineering, Architecture & Technology",
+    'career.eng.jobs': "Design engineer, mechatronics, architect, energy systems engineer",
+    'career.eng.why': "Matches accurate calculation, attention and steady decision making.",
+    'career.med.name': "Medicine, Biology & Natural Sciences",
+    'career.med.jobs': "Physician, pharmacist, biotechnologist, laboratory researcher",
+    'career.med.why': "Relies on sustained focus, memory for details and careful decision stability.",
+    'career.econ.name': "Economics, Finance & Management",
+    'career.econ.jobs': "Financial analyst, economist, project manager, business analyst",
+    'career.econ.why': "Matches prioritisation, cognitive flexibility and analytical decision making.",
+    'career.design.name': "Design, Media & Creative Fields",
+    'career.design.jobs': "UX/UI designer, graphic designer, journalist, media producer",
+    'career.design.why': "Matches high cognitive flexibility and openness to novel approaches.",
+    'career.edu.name': "Education, Psychology & Law",
+    'career.edu.jobs': "Teacher, psychologist, lawyer, HR specialist",
+    'career.edu.why': "Matches steady judgement, attention and structured communication.",
+
+    'cause.title': "Why some abilities may have scored lower & recommendations",
+    'cause.sub': "Cross-module analysis combining all 4 modules and camera metrics.",
+    'cause.weakDims': "Areas to focus on developing:",
+    'cause.allStrong': "All core dimensions are in a healthy range (above 65%).",
+    'cause.stress.why': "Module 1 showed elevated stress, anxiety or lack of sleep. Psychological strain temporarily lowers working memory and focus — this may reflect your state rather than lack of knowledge.",
+    'cause.stress.tip': "Tip: Get 8 hours of sleep before tests, try 4-7-8 breathing, and read questions without rushing.",
+    'cause.microclimate.why': "Module 4 reported uncomfortable room conditions (main factor: {factor}). Stuffy air, heat or noise increases errors on multi-step tasks.",
+    'cause.microclimate.tip': "Tip: Ventilate the room, adjust lighting and noise, and retest under comfortable conditions.",
+    'cause.distraction.why': "External distractions (noise, rushing) or stimulants were reported right before the test.",
+    'cause.distraction.tip': "Tip: Work in a quiet space without rushing and remove distractions from your desk.",
+    'cause.camera.why': "Camera metrics showed attention drifting from the screen or signs of eye fatigue during the test.",
+    'cause.camera.tip': "Tip: Take a 3–5 minute break every 20–25 minutes and rest your eyes.",
+    'cause.multistep.why': "Module 2 showed mistakes on multi-step analytical tasks — holding intermediate steps in working memory may have been demanding.",
+    'cause.multistep.tip': "Tip: Break complex problems into small steps and write intermediate calculations on paper.",
+    'cause.flexibility.why': "Module 3 showed hesitation when plans changed or under uncertainty.",
+    'cause.flexibility.tip': "Tip: Write a quick 3-step plan before starting and practise trying an alternative method when stuck.",
+    'cause.strong.why': "All core cognitive metrics and testing conditions were steady and strong.",
+    'cause.strong.tip': "Tip: Keep challenging yourself with olympiad problems and hands-on projects."
   },
 
   ru: {
@@ -3681,7 +3765,49 @@ window.I18N = {
     'factor.heat': "Жара / воздух",
     'factor.noise': "Шум",
     'factor.light': "Освещение / блики",
-    'factor.cold': "Холод / сквозняк"
+    'factor.cold': "Холод / сквозняк",
+
+    'career.title': "Подходящие профессии и направления",
+    'career.sub': "Ориентировочные рекомендации на основе ваших когнитивных показателей и стиля принятия решений.",
+    'career.match': "Совпадение: {n}%",
+    'career.note': "Эти рекомендации носят ознакомительный характер и не ограничивают ваш будущий потенциал.",
+    'career.it.name': "ИТ, программирование и искусственный интеллект",
+    'career.it.jobs': "Разработчик, аналитик данных, специалист по кибербезопасности, QA-инженер",
+    'career.it.why': "Опирается на логическое мышление, рабочую память и гибкий подход к задачам.",
+    'career.eng.name': "Инженерия, архитектура и техника",
+    'career.eng.jobs': "Инженер-конструктор, мехатроника, архитектор, специалист по энергетике",
+    'career.eng.why': "Подходит при точном счёте, внимательности и устойчивости решений.",
+    'career.med.name': "Медицина, биология и естественные науки",
+    'career.med.jobs': "Врач, фармацевт, биотехнолог, лабораторный исследователь",
+    'career.med.why': "Важны концентрация, память на детали и взвешенные решения.",
+    'career.econ.name': "Экономика, финансы и управление",
+    'career.econ.jobs': "Финансовый аналитик, экономист, проектный менеджер, бизнес-аналитик",
+    'career.econ.why': "Соответствует умению расставлять приоритеты и принимать аналитические решения.",
+    'career.design.name': "Дизайн, медиа и креативные индустрии",
+    'career.design.jobs': "UX/UI-дизайнер, графический дизайнер, журналист, медиа-продюсер",
+    'career.design.why': "Подходит при высокой когнитивной гибкости и поиске нестандартных решений.",
+    'career.edu.name': "Педагогика, психология и право",
+    'career.edu.jobs': "Учитель, психолог, юрист, HR-специалист",
+    'career.edu.why': "Опирается на устойчивость суждений, внимание и системную коммуникацию.",
+
+    'cause.title': "Почему некоторые показатели могли быть ниже и рекомендации",
+    'cause.sub': "Совместный анализ всех 4 модулей и показателей камеры.",
+    'cause.weakDims': "Направления для дополнительного развития:",
+    'cause.allStrong': "Все основные показатели в хорошем диапазоне (выше 65%).",
+    'cause.stress.why': "В 1-м модуле отмечены повышенный стресс, волнение или недосып. Напряжение временно снижает рабочую память и внимание — это может быть влиянием состояния, а не нехваткой знаний.",
+    'cause.stress.tip': "Рекомендация: спите 8 часов перед тестом, используйте дыхание 4-7-8 и не торопитесь при чтении.",
+    'cause.microclimate.why': "В 4-м модуле отмечены некомфортные условия в классе (главный фактор: {factor}). Духота, жара или шум повышают риск ошибок.",
+    'cause.microclimate.tip': "Рекомендация: проветрите помещение, настройте свет и тишину и пройдите тест в комфортных условиях.",
+    'cause.distraction.why': "Перед тестом отмечены внешние отвлечения (шум, спешка) или стимуляторы.",
+    'cause.distraction.tip': "Рекомендация: работайте в тихой обстановке без спешки и уберите лишнее со стола.",
+    'cause.camera.why': "Анализ камеры зафиксировал отвлечения от экрана или признаки усталости глаз во время теста.",
+    'cause.camera.tip': "Рекомендация: делайте перерыв 3–5 минут каждые 20–25 минут и давайте глазам отдых.",
+    'cause.multistep.why': "Во 2-м модуле были ошибки в многошаговых задачах — удержание промежуточных шагов в рабочей памяти могло вызывать нагрузку.",
+    'cause.multistep.tip': "Рекомендация: разбивайте сложные задачи на маленькие шаги и записывайте промежуточные вычисления на бумаге.",
+    'cause.flexibility.why': "В 3-м модуле проявилась нерешительность при смене плана или неопределённости.",
+    'cause.flexibility.tip': "Рекомендация: составляйте краткий план из 3 шагов и тренируйтесь пробовать другой способ при затруднении.",
+    'cause.strong.why': "Все основные когнитивные показатели и условия тестирования были стабильными и высокими.",
+    'cause.strong.tip': "Рекомендация: продолжайте развивать потенциал через олимпиадные задачи и проекты."
   }
 };
 
@@ -3952,6 +4078,120 @@ window.applyStaticI18n = function() {
 
   window.CameraEngine = Engine;
 })();
+
+;
+// CAREER & ROOT-CAUSE ADVISOR — pure deterministic logic (ES5, no DOM).
+// 1) Recommends top 3 career clusters based on cognitive dimensions + M3 style.
+// 2) Identifies cross-module reasons why any abilities scored lower and gives actionable tips.
+(function(root) {
+  var CAREERS = [
+    {
+      id: 'it',
+      weights: { logicalReasoning: 0.40, workingMemory: 0.25, cognitiveFlexibility: 0.20, attentionFocus: 0.15 },
+      styleBonus: { A: 5, B: 2, C: 2, D: 0 }
+    },
+    {
+      id: 'eng',
+      weights: { logicalReasoning: 0.35, attentionFocus: 0.25, decisionStability: 0.25, workingMemory: 0.15 },
+      styleBonus: { A: 4, B: 5, C: 0, D: 2 }
+    },
+    {
+      id: 'med',
+      weights: { attentionFocus: 0.35, workingMemory: 0.30, decisionStability: 0.25, logicalReasoning: 0.10 },
+      styleBonus: { A: 3, B: 5, C: 0, D: 2 }
+    },
+    {
+      id: 'econ',
+      weights: { cognitiveFlexibility: 0.30, decisionStability: 0.30, logicalReasoning: 0.25, workingMemory: 0.15 },
+      styleBonus: { A: 5, B: 3, C: 3, D: 0 }
+    },
+    {
+      id: 'design',
+      weights: { cognitiveFlexibility: 0.45, attentionFocus: 0.25, environmentalComfort: 0.15, workingMemory: 0.15 },
+      styleBonus: { A: 3, B: 1, C: 5, D: 0 }
+    },
+    {
+      id: 'edu',
+      weights: { decisionStability: 0.35, attentionFocus: 0.30, workingMemory: 0.20, cognitiveFlexibility: 0.15 },
+      styleBonus: { A: 3, B: 4, C: 2, D: 3 }
+    }
+  ];
+
+  var Advisor = {
+    recommendCareers: function(session) {
+      if (!session || !session.dimensions) return [];
+      var d = session.dimensions;
+      var style = (session.module3 && session.module3.dominantStyle) || 'A';
+
+      var scored = CAREERS.map(function(c) {
+        var total = 0;
+        var k;
+        for (k in c.weights) {
+          if (c.weights.hasOwnProperty(k)) {
+            total += (Number(d[k]) || 0) * c.weights[k];
+          }
+        }
+        total += (c.styleBonus[style] || 0);
+        var pct = Math.max(0, Math.min(99, Math.round(total)));
+        return { id: c.id, matchPct: pct };
+      });
+
+      scored.sort(function(a, b) { return b.matchPct - a.matchPct; });
+      return scored.slice(0, 3);
+    },
+
+    // Returns { weakDimensions: [...], causes: [ { code, severity } ] }
+    analyzeWeaknesses: function(session) {
+      if (!session) return { weakDimensions: [], causes: [] };
+      var d = session.dimensions || {};
+      var m1 = session.module1 || {};
+      var m2 = session.module2 || {};
+      var m3 = session.module3 || {};
+      var m4 = session.module4 || {};
+      var cam = session.camera;
+
+      var weakDimensions = [];
+      var dimOrder = ['logicalReasoning', 'workingMemory', 'attentionFocus', 'cognitiveFlexibility', 'decisionStability', 'environmentalComfort'];
+      for (var i = 0; i < dimOrder.length; i++) {
+        var k = dimOrder[i];
+        if (typeof d[k] === 'number' && d[k] < 65) weakDimensions.push(k);
+      }
+
+      var causes = [];
+      // 1. Psychological stress, anxiety or poor sleep (Module 1)
+      if (typeof m1.score === 'number' && m1.score >= 16) {
+        causes.push({ code: 'stress', severity: m1.score >= 26 ? 'high' : 'mid' });
+      }
+      // 2. Microclimate discomfort (Module 4)
+      if (typeof m4.discomfortScore === 'number' && m4.discomfortScore >= 12) {
+        causes.push({ code: 'microclimate', severity: m4.discomfortScore >= 20 ? 'high' : 'mid', factor: m4.dominantFactor });
+      }
+      // 3. External distractions / stimulants (M1 Q10 covariate)
+      if (typeof m1.covariateStimulant === 'number' && m1.covariateStimulant >= 2) {
+        causes.push({ code: 'distraction', severity: 'mid' });
+      }
+      // 4. Camera-observed attention drop or eye fatigue
+      if (cam && cam.valid && (cam.attentionLevel !== 'high' || cam.fatigueLevel !== 'low')) {
+        causes.push({ code: 'camera', severity: (cam.attentionLevel === 'low' || cam.fatigueLevel === 'high') ? 'high' : 'mid' });
+      }
+      // 5. Analytical / multi-step working memory difficulty (Module 2)
+      if (typeof m2.score === 'number' && m2.score < 15) {
+        causes.push({ code: 'multistep', severity: m2.score < 8 ? 'high' : 'mid' });
+      }
+      // 6. Decision-making hesitation / low flexibility (Module 3)
+      if (typeof m3.score === 'number' && m3.score <= 22) {
+        causes.push({ code: 'flexibility', severity: 'mid' });
+      }
+
+      if (!causes.length) {
+        causes.push({ code: 'strong', severity: 'low' });
+      }
+      return { weakDimensions: weakDimensions, causes: causes };
+    }
+  };
+
+  root.CareerAdvisor = Advisor;
+})(typeof window !== 'undefined' ? window : this);
 
 ;
 // MASTER APPLICATION CONTROLLER & 3-ROLE VIEW ENGINE (fully localized via t())
@@ -4573,6 +4813,7 @@ window.App = {
           '<p class="text-[11px] text-slate-400 text-center">' + t('results.disclaimer') + '</p>' +
         '</div>' +
         this.cameraResultHtml(res) +
+        this.careerAndCausesHtml(res) +
         '<div class="flex items-center justify-center"><button onclick="App.navigateHome()" class="px-6 py-3 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-2xl shadow-lg transition">' + t('results.home') + '</button></div>' +
       '</div>';
     var dims = res.dimensions;
@@ -4631,6 +4872,52 @@ window.App = {
         '</div></div>';
   },
 
+  // Career recommendations & cross-module root-cause explanations
+  careerAndCausesHtml: function(res) {
+    if (!window.CareerAdvisor || !res || !res.dimensions) return '';
+    var self = this;
+    var careers = CareerAdvisor.recommendCareers(res);
+    var diag = CareerAdvisor.analyzeWeaknesses(res);
+
+    var careerCards = careers.map(function(c, idx) {
+      return '<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">' +
+        '<div class="flex items-center justify-between gap-2">' +
+          '<span class="text-xs font-bold text-slate-900">' + (idx + 1) + '. ' + t('career.' + c.id + '.name') + '</span>' +
+          '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-lavender text-brand-violet">' + t('career.match', { n: c.matchPct }) + '</span>' +
+        '</div>' +
+        '<div class="text-[11px] font-semibold text-brand-violet">' + t('career.' + c.id + '.jobs') + '</div>' +
+        '<p class="text-[11px] text-slate-600 leading-relaxed">' + t('career.' + c.id + '.why') + '</p>' +
+      '</div>';
+    }).join('');
+
+    var weakBadges = diag.weakDimensions.length
+      ? '<div class="flex flex-wrap items-center gap-1.5 pt-1"><span class="text-[11px] font-bold text-slate-600">' + t('cause.weakDims') + '</span>' +
+        diag.weakDimensions.map(function(k) {
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">' + t('dim.' + k) + ' (' + res.dimensions[k] + '%)</span>';
+        }).join('') + '</div>'
+      : '<p class="text-xs font-semibold text-emerald-700">' + t('cause.allStrong') + '</p>';
+
+    var causeItems = diag.causes.map(function(c) {
+      var border = c.severity === 'high' ? 'border-l-rose-500' : (c.severity === 'mid' ? 'border-l-amber-500' : 'border-l-emerald-500');
+      var whyText = c.code === 'microclimate' ? t('cause.microclimate.why', { factor: self.factor(c.factor) }) : t('cause.' + c.code + '.why');
+      return '<div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 ' + border + ' space-y-1">' +
+        '<p class="text-xs text-slate-800 leading-relaxed">' + whyText + '</p>' +
+        '<p class="text-[11px] font-semibold text-brand-violet">' + t('cause.' + c.code + '.tip') + '</p>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-5">' +
+        '<div><h3 class="text-base font-bold text-slate-900">' + t('career.title') + '</h3><p class="text-xs text-slate-500">' + t('career.sub') + '</p></div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' + careerCards + '</div>' +
+        '<p class="text-[11px] text-slate-400">' + t('career.note') + '</p>' +
+      '</div>' +
+      '<div class="glass-card p-6 sm:p-8 rounded-3xl space-y-4">' +
+        '<div><h3 class="text-base font-bold text-slate-900">' + t('cause.title') + '</h3><p class="text-xs text-slate-500">' + t('cause.sub') + '</p></div>' +
+        weakBadges +
+        '<div class="space-y-2.5">' + causeItems + '</div>' +
+      '</div>';
+  },
+
   // ================= PROFILE =================
   openProfile: function() {
     if (!this.user) { this.openAuthModal('login'); return; }
@@ -4665,7 +4952,7 @@ window.App = {
           ? '<div class="grid grid-cols-1 md:grid-cols-12 gap-6">' +
               '<div class="glass-card p-6 rounded-3xl md:col-span-7"><h3 class="text-sm font-bold text-slate-900 mb-2">' + t('profile.title') + '</h3><div class="relative h-72 w-full"><canvas id="profileRadarChart"></canvas></div></div>' +
               '<div class="glass-card p-6 rounded-3xl md:col-span-5 space-y-4"><h3 class="text-sm font-bold text-slate-900">' + t('profile.dims') + '</h3><div class="space-y-3">' + dimsHtml + '</div></div>' +
-            '</div>'
+            '</div>' + this.careerAndCausesHtml(last)
           : '<div class="glass-card p-8 rounded-3xl text-center text-sm text-slate-500">' + t('profile.empty') + '</div>');
     if (last) setTimeout(function() { self.initRadarChart('profileRadarChart', last.dimensions); }, 30);
   },
