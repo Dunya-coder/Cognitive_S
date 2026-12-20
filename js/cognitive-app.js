@@ -90,6 +90,12 @@ window.App = {
     this.applyTheme(this.theme);
     this.refreshChrome();
     this.navigateHome();
+    if (window.SqlClient && SqlClient.isConfigured()) {
+      var self = this;
+      CognitiveStore.syncFromSql().then(function(ok) {
+        if (ok && !self.testSession.active) self.renderCurrentView();
+      });
+    }
   },
 
   // Re-render everything that depends on language / user
@@ -563,6 +569,7 @@ window.App = {
       participantName: u.name,
       level: bank.key,
       camera: camSummary || undefined,
+      answers: Object.assign({}, s.answers),
       completedAt: new Date().toISOString(),
       module1: scores.module1, module2: scores.module2, module3: scores.module3, module4: scores.module4,
       dimensions: scores.dimensions,
@@ -823,20 +830,50 @@ window.App = {
   renderAdminDashboard: function(container) {
     var self = this;
     var users = CognitiveStore.getUsers();
-    var rows = users.map(function(u) {
+    var cfg = window.SqlClient ? SqlClient.getConfig() : { mode: 'supabase', url: '', apiKey: '' };
+    var sqlSt = window.SqlClient ? SqlClient.lastStatus : 'unconfigured';
+    var sqlBadge = sqlSt === 'connected'
+      ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">' + t('admin.sqlStatusConnected') + '</span>'
+      : (sqlSt === 'error'
+        ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">' + t('admin.sqlStatusError') + '</span>'
+        : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">' + t('admin.sqlStatusOffline') + '</span>');
+
+    var rows = users.length ? users.map(function(u) {
       var badge = u.role === 'admin' ? 'bg-amber-100 text-amber-800' : (u.role === 'analyst' ? 'bg-indigo-100 text-indigo-800' : 'bg-brand-lavender text-brand-violet');
       return '<tr class="hover:bg-slate-50/50 transition"><td class="px-6 py-3.5"><div class="font-bold text-slate-800">' + self.esc(u.name) + '</div><div class="text-[10px] text-slate-400 font-mono">@' + self.esc(u.username) + '</div></td>' +
         '<td class="px-6 py-3.5 font-mono">' + self.esc(u.email) + '</td>' +
         '<td class="px-6 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ' + badge + '">' + self.roleLabel(u.role) + '</span></td>' +
         '<td class="px-6 py-3.5 text-slate-500">' + self.esc(u.institution || t('admin.noOrg')) + '</td>' +
         '<td class="px-6 py-3.5 text-right"><button onclick="App.showToast(\'info\', t(\'toast.permChecked\', {name: ' + self.esc(JSON.stringify(u.name)).replace(/'/g, '&#39;') + '}))" class="px-2.5 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 rounded-lg font-bold transition">' + t('admin.edit') + '</button></td></tr>';
-    }).join('');
+    }).join('') : '<tr><td colspan="5" class="px-6 py-8 text-center text-xs text-slate-400">' + t('admin.usersEmpty') + '</td></tr>';
 
     container.innerHTML =
       '<div class="space-y-6">' +
         '<div class="glass-card surface-grad p-6 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
           '<div><h2 class="text-xl font-bold text-slate-900">' + t('admin.title') + '</h2><p class="text-xs text-slate-500 mt-1">' + t('admin.sub') + '</p></div>' +
           '<button onclick="App.showToast(\'info\', t(\'toast.builderSoon\'))" class="px-4 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition">' + t('admin.newTest') + '</button>' +
+        '</div>' +
+        '<div class="glass-card p-6 rounded-3xl space-y-4">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+            '<div><h3 class="text-sm font-bold text-slate-900">' + t('admin.sqlTitle') + '</h3><p class="text-xs text-slate-500 mt-0.5">' + t('admin.sqlDesc') + '</p></div>' +
+            sqlBadge +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' +
+            '<div><label class="block text-[11px] font-semibold text-slate-600 mb-1">' + t('admin.sqlMode') + '</label>' +
+              '<select id="sqlModeSelect" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white outline-none">' +
+                '<option value="supabase"' + (cfg.mode !== 'custom' ? ' selected' : '') + '>' + t('admin.sqlModeSupa') + '</option>' +
+                '<option value="custom"' + (cfg.mode === 'custom' ? ' selected' : '') + '>' + t('admin.sqlModeCustom') + '</option>' +
+              '</select></div>' +
+            '<div><label class="block text-[11px] font-semibold text-slate-600 mb-1">' + t('admin.sqlUrl') + '</label>' +
+              '<input type="url" id="sqlUrlInput" value="' + this.esc(cfg.url || '') + '" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 outline-none"></div>' +
+            '<div><label class="block text-[11px] font-semibold text-slate-600 mb-1">' + t('admin.sqlKey') + '</label>' +
+              '<input type="password" id="sqlKeyInput" value="' + this.esc(cfg.apiKey || '') + '" placeholder="eyJhbGci..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 outline-none"></div>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2 pt-1">' +
+            '<button onclick="App.saveAndTestSql()" class="px-4 py-2 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition">' + t('admin.sqlSaveTest') + '</button>' +
+            '<button onclick="App.syncSqlNow()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">' + t('admin.sqlSync') + '</button>' +
+            '<button onclick="App.copySqlSchema()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">' + t('admin.sqlSchema') + '</button>' +
+          '</div>' +
         '</div>' +
         '<div class="glass-card rounded-3xl overflow-hidden">' +
           '<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between"><h3 class="text-sm font-bold text-slate-900">' + t('admin.usersTitle') + '</h3><span class="text-xs text-slate-400">' + t('admin.total', { n: users.length }) + '</span></div>' +
@@ -845,6 +882,60 @@ window.App = {
           '</tr></thead><tbody class="divide-y divide-slate-100">' + rows + '</tbody></table></div>' +
         '</div>' +
       '</div>';
+  },
+
+  saveAndTestSql: async function() {
+    if (!window.SqlClient) return;
+    SqlClient.saveConfig({
+      mode: document.getElementById('sqlModeSelect').value,
+      url: document.getElementById('sqlUrlInput').value,
+      apiKey: document.getElementById('sqlKeyInput').value
+    });
+    var res = await SqlClient.testConnection();
+    this.renderCurrentView();
+    if (res.ok) this.showToast('success', t('toast.sqlSavedOk'));
+    else this.showToast('error', t('toast.sqlSaveErr', { err: res.error || '' }));
+  },
+
+  syncSqlNow: async function() {
+    if (!window.SqlClient || !SqlClient.isConfigured()) {
+      this.showToast('error', t('admin.sqlStatusOffline'));
+      return;
+    }
+    try {
+      var res = await CognitiveStore.pushLocalToSql();
+      this.renderCurrentView();
+      this.showToast('success', t('toast.sqlSynced', { n: res.count }));
+    } catch (e) {
+      this.showToast('error', t('toast.sqlSaveErr', { err: e.message || '' }));
+    }
+  },
+
+  copySqlSchema: function() {
+    var sql = [
+      'CREATE TABLE IF NOT EXISTS cognitive_users (',
+      '  id TEXT PRIMARY KEY, name TEXT NOT NULL, username TEXT NOT NULL, email TEXT NOT NULL UNIQUE,',
+      "  role TEXT NOT NULL DEFAULT 'participant', level TEXT NOT NULL DEFAULT 'grade5',",
+      '  dob TEXT, gender TEXT, institution TEXT, password_hash TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()',
+      ');',
+      'CREATE TABLE IF NOT EXISTS cognitive_sessions (',
+      '  session_id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES cognitive_users(id) ON DELETE CASCADE,',
+      "  participant_name TEXT NOT NULL, level TEXT NOT NULL DEFAULT 'adult',",
+      '  completed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), duration_seconds INTEGER NOT NULL DEFAULT 0,',
+      '  m1_score INTEGER NOT NULL, m1_interpretation TEXT, m1_covariate INTEGER NOT NULL DEFAULT 0,',
+      '  m2_score INTEGER NOT NULL, m2_correct_count INTEGER NOT NULL, m2_interpretation TEXT,',
+      '  m3_score INTEGER NOT NULL, m3_dominant_style TEXT, m3_interpretation TEXT,',
+      '  m4_discomfort_score INTEGER NOT NULL, m4_discomfort_interp TEXT,',
+      '  m4_sensitivity_score INTEGER NOT NULL, m4_sensitivity_interp TEXT, m4_dominant_factor TEXT,',
+      '  dimensions JSONB NOT NULL, camera JSONB, answers JSONB, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()',
+      ');'
+    ].join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(sql);
+      this.showToast('success', t('toast.schemaCopied'));
+    } else {
+      prompt('SQL Schema:', sql);
+    }
   },
 
   // ================= CHARTS =================
@@ -974,28 +1065,41 @@ window.App = {
     this.showToast('success', t(welcomeKey, { name: user.name }));
   },
 
-  handleLogin: function(e) {
+  handleLogin: async function(e) {
     e.preventDefault();
     var ident = document.getElementById('loginIdentifier').value.trim();
+    var pwd = document.getElementById('loginPassword').value;
     var role = document.getElementById('loginRole').value;
+    if (window.SqlClient && SqlClient.isConfigured()) {
+      await CognitiveStore.syncFromSql();
+    }
     var existing = CognitiveStore.getUsers().find(function(u) {
       return u.email.toLowerCase() === ident.toLowerCase() || u.username.toLowerCase() === ident.toLowerCase();
     });
+    var pwdHash = await CognitiveStore.hashPassword(pwd);
+    if (existing && existing.passwordHash && existing.passwordHash !== pwdHash) {
+      this.showToast('error', t('toast.wrongPassword'));
+      return;
+    }
     var user = existing ? Object.assign({}, existing, { role: role }) : {
       id: 'USR-' + Date.now().toString(36).toUpperCase(),
       name: this.niceName(ident) || ident,
       username: ident,
       email: ident.indexOf('@') > -1 ? ident : ident + '@local',
-      role: role
+      role: role,
+      level: 'grade5',
+      passwordHash: pwdHash,
+      createdAt: new Date().toISOString()
     };
-    delete user.passwordHash;
+    CognitiveStore.saveUser(user);
     this.finishAuth(user, 'toast.welcome');
   },
 
-  handleRegister: function(e) {
+  handleRegister: async function(e) {
     e.preventDefault();
     var pwd = document.getElementById('regPassword').value;
     if (pwd !== document.getElementById('regPasswordConfirm').value) { this.showToast('error', t('toast.pwMismatch')); return; }
+    var pwdHash = await CognitiveStore.hashPassword(pwd);
     var user = {
       id: 'USR-' + Date.now().toString(36).toUpperCase(),
       name: document.getElementById('regFullName').value.trim(),
@@ -1005,6 +1109,7 @@ window.App = {
       level: document.getElementById('regLevel').value,
       dob: document.getElementById('regDob').value,
       gender: document.getElementById('regGender').value,
+      passwordHash: pwdHash,
       createdAt: new Date().toISOString()
     };
     CognitiveStore.saveUser(user);

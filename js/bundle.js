@@ -2308,181 +2308,398 @@ window.calculateCognitiveAssessmentScores = function(answers, bank) {
 })();
 
 ;
-// COGNITIVE PLATFORM - LOCAL STORAGE PERSISTENCE & MULTI-ROLE DATA STORE
+// REAL SQL CLIENT — connects browser to PostgreSQL (Supabase REST API) or a custom SQL REST API.
+// Stores config in localStorage (or window.COGNITIVE_SQL_CONFIG for site-wide deployment).
 (function() {
-  const STORAGE_KEYS = {
+  var CONFIG_KEY = 'cognitive_sql_config';
+
+  function loadConfig() {
+    if (window.COGNITIVE_SQL_CONFIG && window.COGNITIVE_SQL_CONFIG.url) {
+      return window.COGNITIVE_SQL_CONFIG;
+    }
+    try {
+      var raw = localStorage.getItem(CONFIG_KEY);
+      return raw ? JSON.parse(raw) : { mode: 'supabase', url: '', apiKey: '' };
+    } catch (e) {
+      return { mode: 'supabase', url: '', apiKey: '' };
+    }
+  }
+
+  function cleanUrl(u) {
+    return String(u || '').trim().replace(/\/+$/, '');
+  }
+
+  function isConfigured(cfg) {
+    cfg = cfg || loadConfig();
+    if (!cfg || !cleanUrl(cfg.url)) return false;
+    if (cfg.mode === 'supabase' && !String(cfg.apiKey || '').trim()) return false;
+    return true;
+  }
+
+  function headers(cfg, extra) {
+    var h = { 'Content-Type': 'application/json' };
+    if (cfg.mode === 'supabase') {
+      h['apikey'] = cfg.apiKey;
+      h['Authorization'] = 'Bearer ' + cfg.apiKey;
+    } else if (cfg.apiKey) {
+      h['Authorization'] = 'Bearer ' + cfg.apiKey;
+    }
+    if (extra) {
+      Object.keys(extra).forEach(function(k) { h[k] = extra[k]; });
+    }
+    return h;
+  }
+
+  // Convert JS user <-> SQL row
+  function userToRow(u) {
+    return {
+      id: u.id,
+      name: u.name,
+      username: u.username,
+      email: u.email,
+      role: u.role || 'participant',
+      level: u.level || 'grade5',
+      dob: u.dob || null,
+      gender: u.gender || null,
+      institution: u.institution || null,
+      password_hash: u.passwordHash || null,
+      created_at: u.createdAt || new Date().toISOString()
+    };
+  }
+
+  function rowToUser(r) {
+    return {
+      id: r.id,
+      name: r.name,
+      username: r.username,
+      email: r.email,
+      role: r.role || 'participant',
+      level: r.level || 'grade5',
+      dob: r.dob || '',
+      gender: r.gender || '',
+      institution: r.institution || '',
+      passwordHash: r.password_hash || '',
+      createdAt: r.created_at || ''
+    };
+  }
+
+  // Convert JS session <-> SQL row
+  function sessionToRow(s) {
+    return {
+      session_id: s.sessionId,
+      user_id: s.userId,
+      participant_name: s.participantName,
+      level: s.level || 'adult',
+      completed_at: s.completedAt || new Date().toISOString(),
+      duration_seconds: s.durationSeconds || 0,
+      m1_score: s.module1.score,
+      m1_interpretation: s.module1.interpretation || '',
+      m1_covariate: s.module1.covariateStimulant || 0,
+      m2_score: s.module2.score,
+      m2_correct_count: s.module2.correctCount,
+      m2_interpretation: s.module2.interpretation || '',
+      m3_score: s.module3.score,
+      m3_dominant_style: s.module3.dominantStyle || '',
+      m3_interpretation: s.module3.interpretation || '',
+      m4_discomfort_score: s.module4.discomfortScore,
+      m4_discomfort_interp: s.module4.discomfortInterp || '',
+      m4_sensitivity_score: s.module4.sensitivityScore,
+      m4_sensitivity_interp: s.module4.sensitivityInterp || '',
+      m4_dominant_factor: s.module4.dominantFactor || '',
+      dimensions: s.dimensions,
+      camera: s.camera || null,
+      answers: s.answers || null
+    };
+  }
+
+  function rowToSession(r) {
+    return {
+      sessionId: r.session_id,
+      userId: r.user_id,
+      participantName: r.participant_name,
+      level: r.level || 'adult',
+      completedAt: r.completed_at,
+      durationSeconds: r.duration_seconds || 0,
+      module1: { score: r.m1_score, max: 36, interpretation: r.m1_interpretation, covariateStimulant: r.m1_covariate },
+      module2: { score: r.m2_score, max: 20, correctCount: r.m2_correct_count, interpretation: r.m2_interpretation },
+      module3: { score: r.m3_score, max: 40, dominantStyle: r.m3_dominant_style, interpretation: r.m3_interpretation },
+      module4: {
+        discomfortScore: r.m4_discomfort_score, discomfortMax: 28, discomfortInterp: r.m4_discomfort_interp,
+        sensitivityScore: r.m4_sensitivity_score, sensitivityMax: 8, sensitivityInterp: r.m4_sensitivity_interp,
+        dominantFactor: r.m4_dominant_factor
+      },
+      dimensions: r.dimensions || {},
+      camera: r.camera || undefined,
+      answers: r.answers || undefined
+    };
+  }
+
+  window.SqlClient = {
+    lastStatus: 'unconfigured', // 'unconfigured' | 'connected' | 'error'
+    lastError: '',
+
+    getConfig: loadConfig,
+    saveConfig: function(cfg) {
+      var clean = {
+        mode: cfg.mode === 'custom' ? 'custom' : 'supabase',
+        url: cleanUrl(cfg.url),
+        apiKey: String(cfg.apiKey || '').trim()
+      };
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(clean));
+      this.lastStatus = isConfigured(clean) ? 'connected' : 'unconfigured';
+      return clean;
+    },
+    isConfigured: function() { return isConfigured(); },
+
+    endpoint: function(table) {
+      var cfg = loadConfig();
+      var base = cleanUrl(cfg.url);
+      if (cfg.mode === 'supabase') return base + '/rest/v1/' + table;
+      return base + '/' + table.replace('cognitive_', '');
+    },
+
+    testConnection: async function() {
+      var cfg = loadConfig();
+      if (!isConfigured(cfg)) {
+        this.lastStatus = 'unconfigured';
+        return { ok: false, error: 'SQL URL / API key kiritilmagan' };
+      }
+      try {
+        var url = cfg.mode === 'supabase'
+          ? this.endpoint('cognitive_sessions') + '?select=session_id&limit=1'
+          : this.endpoint('cognitive_sessions') + '?limit=1';
+        var res = await fetch(url, { method: 'GET', headers: headers(cfg) });
+        if (!res.ok) {
+          var txt = await res.text();
+          this.lastStatus = 'error';
+          this.lastError = 'HTTP ' + res.status + ': ' + txt.slice(0, 140);
+          return { ok: false, error: this.lastError };
+        }
+        this.lastStatus = 'connected';
+        this.lastError = '';
+        return { ok: true };
+      } catch (e) {
+        this.lastStatus = 'error';
+        this.lastError = e && e.message ? e.message : 'Network error';
+        return { ok: false, error: this.lastError };
+      }
+    },
+
+    fetchUsers: async function() {
+      var cfg = loadConfig();
+      if (!isConfigured(cfg)) return null;
+      var url = cfg.mode === 'supabase'
+        ? this.endpoint('cognitive_users') + '?select=*&order=created_at.desc'
+        : this.endpoint('cognitive_users');
+      var res = await fetch(url, { method: 'GET', headers: headers(cfg) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var rows = await res.json();
+      this.lastStatus = 'connected';
+      return Array.isArray(rows) ? rows.map(rowToUser) : [];
+    },
+
+    upsertUser: async function(user) {
+      var cfg = loadConfig();
+      if (!isConfigured(cfg)) return false;
+      var row = userToRow(user);
+      var url = this.endpoint('cognitive_users');
+      var extra = cfg.mode === 'supabase' ? { 'Prefer': 'resolution=merge-duplicates,return=minimal' } : {};
+      var res = await fetch(url, { method: 'POST', headers: headers(cfg, extra), body: JSON.stringify(row) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      this.lastStatus = 'connected';
+      return true;
+    },
+
+    fetchSessions: async function() {
+      var cfg = loadConfig();
+      if (!isConfigured(cfg)) return null;
+      var url = cfg.mode === 'supabase'
+        ? this.endpoint('cognitive_sessions') + '?select=*&order=completed_at.desc'
+        : this.endpoint('cognitive_sessions');
+      var res = await fetch(url, { method: 'GET', headers: headers(cfg) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var rows = await res.json();
+      this.lastStatus = 'connected';
+      return Array.isArray(rows) ? rows.map(rowToSession) : [];
+    },
+
+    insertSession: async function(session) {
+      var cfg = loadConfig();
+      if (!isConfigured(cfg)) return false;
+      var row = sessionToRow(session);
+      var url = this.endpoint('cognitive_sessions');
+      var extra = cfg.mode === 'supabase' ? { 'Prefer': 'resolution=merge-duplicates,return=minimal' } : {};
+      var res = await fetch(url, { method: 'POST', headers: headers(cfg, extra), body: JSON.stringify(row) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      this.lastStatus = 'connected';
+      return true;
+    }
+  };
+})();
+
+;
+// COGNITIVE PLATFORM — REAL DATA STORE (SQL Server / PostgreSQL via SqlClient + localStorage cache)
+// No hardcoded demo users or fake sessions are seeded: only real registrations and real test sessions are stored.
+(function() {
+  var STORAGE_KEYS = {
     USER: 'cognitive_user_session',
     LANG: 'cognitive_language',
     THEME: 'cognitive_theme',
     SESSIONS: 'cognitive_assessment_sessions',
     USERS_LIST: 'cognitive_registered_users',
-    ADMIN_TESTS: 'cognitive_custom_tests'
+    CLEANED: 'cognitive_demo_purged_v1'
   };
 
-  // Seed default registered demo users if empty
-  const DEFAULT_USERS = [
-    {
-      id: "USR-001",
-      name: "Jasur Rahimov",
-      username: "j.rahimov",
-      email: "jasur@uni.edu",
-      role: "participant", // participant, analyst, admin
-      dob: "2002-04-12",
-      gender: "Male",
-      institution: "Tashkent IT University",
-      passwordHash: "demo12345",
-      createdAt: "2026-10-15"
-    },
-    {
-      id: "USR-002",
-      name: "Dr. Elena Rostova",
-      username: "e.rostova",
-      email: "elena@cognitive-neuro.org",
-      role: "analyst",
-      dob: "1988-09-23",
-      gender: "Female",
-      institution: "Institute of Cognitive Neurobiology",
-      passwordHash: "analyst123",
-      createdAt: "2026-09-01"
-    },
-    {
-      id: "USR-003",
-      name: "Admin Supervisor",
-      username: "admin",
-      email: "admin@cognitive.platform",
-      role: "admin",
-      dob: "1985-01-01",
-      gender: "Not Specified",
-      institution: "Cognitive Enterprise Headquarters",
-      passwordHash: "admin2026",
-      createdAt: "2026-08-01"
-    }
-  ];
+  // One-time cleanup of old seeded demo records from earlier versions
+  function purgeOldSeededDemos() {
+    try {
+      if (localStorage.getItem(STORAGE_KEYS.CLEANED)) return;
+      var demoSessionIds = { 'SESS-9001': 1, 'SESS-9002': 1, 'SESS-9003': 1 };
+      var demoUserIds = { 'USR-001': 1, 'USR-002': 1, 'USR-003': 1 };
 
-  // Seed default demo sessions
-  const DEFAULT_SESSIONS = [
-    {
-      sessionId: "SESS-9001",
-      userId: "USR-001",
-      participantName: "Jasur Rahimov",
-      completedAt: "2026-11-26T15:30:00Z",
-      module1: { score: 12, max: 36, interpretation: "Optimal Psychological Readiness", covariateStimulant: 0 },
-      module2: { score: 17, max: 20, correctCount: 8, breakdown: { easy: 3, medium: 6, hard: 8 }, interpretation: "High Measured Analytical Performance" },
-      module3: { score: 34, max: 40, dominantStyle: "A", dominantStyleName: "Analytical-Flexible (Systematic, reflective)", interpretation: "Analytical-Flexible Tendency" },
-      module4: { discomfortScore: 10, discomfortMax: 28, discomfortInterp: "Comfortable Perceived Environment", sensitivityScore: 3, sensitivityMax: 8, sensitivityInterp: "Lower Self-Reported Sensitivity", dominantFactor: "Acoustic / Noise" },
-      dimensions: {
-        logicalReasoning: 85,
-        workingMemory: 82,
-        attentionFocus: 88,
-        cognitiveFlexibility: 85,
-        decisionStability: 80,
-        environmentalComfort: 90
-      },
-      durationSeconds: 1240
-    },
-    {
-      sessionId: "SESS-9002",
-      userId: "USR-004",
-      participantName: "Malika Alimova",
-      completedAt: "2026-11-25T11:20:00Z",
-      module1: { score: 18, max: 36, interpretation: "Moderate / Attention Needed", covariateStimulant: 1 },
-      module2: { score: 19, max: 20, correctCount: 9, breakdown: { easy: 3, medium: 8, hard: 8 }, interpretation: "High Measured Analytical Performance" },
-      module3: { score: 36, max: 40, dominantStyle: "A", dominantStyleName: "Analytical-Flexible (Systematic, reflective)", interpretation: "Analytical-Flexible Tendency" },
-      module4: { discomfortScore: 14, discomfortMax: 28, discomfortInterp: "Moderate Environmental Discomfort", sensitivityScore: 5, sensitivityMax: 8, sensitivityInterp: "Moderate Self-Reported Sensitivity", dominantFactor: "Heat / Air" },
-      dimensions: {
-        logicalReasoning: 95,
-        workingMemory: 94,
-        attentionFocus: 78,
-        cognitiveFlexibility: 90,
-        decisionStability: 88,
-        environmentalComfort: 72
-      },
-      durationSeconds: 1180
-    },
-    {
-      sessionId: "SESS-9003",
-      userId: "USR-005",
-      participantName: "Sherzod Nazarov",
-      completedAt: "2026-11-24T09:45:00Z",
-      module1: { score: 24, max: 36, interpretation: "Moderate / Attention Needed", covariateStimulant: 2 },
-      module2: { score: 11, max: 20, correctCount: 5, breakdown: { easy: 2, medium: 6, hard: 3 }, interpretation: "Intermediate Analytical Performance" },
-      module3: { score: 26, max: 40, dominantStyle: "B", dominantStyleName: "Practical-Stable (Execution-oriented)", interpretation: "Intermediate / Practical & Dynamic" },
-      module4: { discomfortScore: 19, discomfortMax: 28, discomfortInterp: "Moderate Environmental Discomfort", sensitivityScore: 6, sensitivityMax: 8, sensitivityInterp: "Higher Self-Reported Sensitivity", dominantFactor: "Lighting / Glare" },
-      dimensions: {
-        logicalReasoning: 55,
-        workingMemory: 60,
-        attentionFocus: 62,
-        cognitiveFlexibility: 65,
-        decisionStability: 70,
-        environmentalComfort: 60
-      },
-      durationSeconds: 1420
-    }
-  ];
+      var rawS = localStorage.getItem(STORAGE_KEYS.SESSIONS);
+      if (rawS) {
+        var sList = JSON.parse(rawS);
+        if (Array.isArray(sList)) {
+          sList = sList.filter(function(s) { return s && !demoSessionIds[s.sessionId]; });
+          localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(sList));
+        }
+      }
+      var rawU = localStorage.getItem(STORAGE_KEYS.USERS_LIST);
+      if (rawU) {
+        var uList = JSON.parse(rawU);
+        if (Array.isArray(uList)) {
+          uList = uList.filter(function(u) { return u && !demoUserIds[u.id]; });
+          localStorage.setItem(STORAGE_KEYS.USERS_LIST, JSON.stringify(uList));
+        }
+      }
+      localStorage.setItem(STORAGE_KEYS.CLEANED, '1');
+    } catch (e) {}
+  }
+
+  purgeOldSeededDemos();
 
   window.CognitiveStore = {
-    getLanguage: function() {
-      return localStorage.getItem(STORAGE_KEYS.LANG) || 'uz';
-    },
-    setLanguage: function(lang) {
-      localStorage.setItem(STORAGE_KEYS.LANG, lang);
-    },
-    getTheme: function() {
-      return localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
-    },
-    setTheme: function(theme) {
-      localStorage.setItem(STORAGE_KEYS.THEME, theme);
-    },
+    getLanguage: function() { return localStorage.getItem(STORAGE_KEYS.LANG) || 'uz'; },
+    setLanguage: function(lang) { localStorage.setItem(STORAGE_KEYS.LANG, lang); },
+    getTheme: function() { return localStorage.getItem(STORAGE_KEYS.THEME) || 'light'; },
+    setTheme: function(theme) { localStorage.setItem(STORAGE_KEYS.THEME, theme); },
+
     getCurrentUser: function() {
-      const data = localStorage.getItem(STORAGE_KEYS.USER);
-      if (!data) return null; // Guest: nobody is signed in yet
-      try { return JSON.parse(data); } catch(e) { return null; }
+      var data = localStorage.getItem(STORAGE_KEYS.USER);
+      if (!data) return null;
+      try { return JSON.parse(data); } catch (e) { return null; }
     },
     setCurrentUser: function(user) {
-      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+      var copy = Object.assign({}, user);
+      delete copy.passwordHash;
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(copy));
     },
-    logout: function() {
-      localStorage.removeItem(STORAGE_KEYS.USER);
-    },
-    getUsers: function() {
-      const data = localStorage.getItem(STORAGE_KEYS.USERS_LIST);
-      if (!data) {
-        localStorage.setItem(STORAGE_KEYS.USERS_LIST, JSON.stringify(DEFAULT_USERS));
-        return DEFAULT_USERS;
+    logout: function() { localStorage.removeItem(STORAGE_KEYS.USER); },
+
+    hashPassword: async function(pw) {
+      var s = String(pw || '');
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+        return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
       }
-      try { return JSON.parse(data); } catch(e) { return DEFAULT_USERS; }
+      // Fallback hash for non-HTTPS local contexts
+      var h = 0;
+      for (var i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
+      return 'h_' + h;
     },
+
+    getUsers: function() {
+      try {
+        var data = localStorage.getItem(STORAGE_KEYS.USERS_LIST);
+        var arr = data ? JSON.parse(data) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    },
+
     saveUser: function(newUser) {
-      const users = this.getUsers();
-      users.push(newUser);
+      var users = this.getUsers();
+      var idx = users.findIndex(function(u) { return u.id === newUser.id || u.email.toLowerCase() === newUser.email.toLowerCase(); });
+      if (idx >= 0) users[idx] = Object.assign({}, users[idx], newUser);
+      else users.unshift(newUser);
       localStorage.setItem(STORAGE_KEYS.USERS_LIST, JSON.stringify(users));
+      if (window.SqlClient && SqlClient.isConfigured()) {
+        SqlClient.upsertUser(newUser).catch(function(err) { console.warn('SQL saveUser:', err); });
+      }
       return newUser;
     },
-    // insert or update a user (matched by id) in the registered users list
+
     updateUser: function(user) {
-      const users = this.getUsers();
-      const i = users.findIndex(u => u.id === user.id);
-      const clean = Object.assign({}, user);
-      if (i >= 0) users[i] = Object.assign({}, users[i], clean); else users.push(clean);
+      var users = this.getUsers();
+      var i = users.findIndex(function(u) { return u.id === user.id; });
+      var clean = Object.assign({}, user);
+      var updated = i >= 0 ? Object.assign({}, users[i], clean) : clean;
+      if (i >= 0) users[i] = updated; else users.unshift(updated);
       localStorage.setItem(STORAGE_KEYS.USERS_LIST, JSON.stringify(users));
-    },
-    getSessions: function() {
-      const data = localStorage.getItem(STORAGE_KEYS.SESSIONS);
-      if (!data) {
-        localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(DEFAULT_SESSIONS));
-        return DEFAULT_SESSIONS;
+      if (window.SqlClient && SqlClient.isConfigured()) {
+        SqlClient.upsertUser(updated).catch(function(err) { console.warn('SQL updateUser:', err); });
       }
-      try { return JSON.parse(data); } catch(e) { return DEFAULT_SESSIONS; }
     },
+
+    getSessions: function() {
+      try {
+        var data = localStorage.getItem(STORAGE_KEYS.SESSIONS);
+        var arr = data ? JSON.parse(data) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    },
+
     saveSession: function(session) {
-      const sessions = this.getSessions();
+      var sessions = this.getSessions();
       sessions.unshift(session);
       localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(sessions));
-      return session;
+      if (window.SqlClient && SqlClient.isConfigured()) {
+        return SqlClient.insertSession(session).then(function() { return true; }).catch(function(err) {
+          console.warn('SQL saveSession:', err);
+          return false;
+        });
+      }
+      return Promise.resolve(false);
     },
+
     getUserSessions: function(userId) {
-      const sessions = this.getSessions();
-      return sessions.filter(s => s.userId === userId);
+      return this.getSessions().filter(function(s) { return s.userId === userId; });
+    },
+
+    // Pull latest users & sessions from SQL server into local cache
+    syncFromSql: async function() {
+      if (!window.SqlClient || !SqlClient.isConfigured()) return false;
+      try {
+        var results = await Promise.all([SqlClient.fetchUsers(), SqlClient.fetchSessions()]);
+        if (Array.isArray(results[0])) {
+          localStorage.setItem(STORAGE_KEYS.USERS_LIST, JSON.stringify(results[0]));
+        }
+        if (Array.isArray(results[1])) {
+          localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(results[1]));
+        }
+        return true;
+      } catch (e) {
+        console.warn('SQL syncFromSql error:', e);
+        return false;
+      }
+    },
+
+    // Push any local users & sessions to SQL server, then pull fresh list
+    pushLocalToSql: async function() {
+      if (!window.SqlClient || !SqlClient.isConfigured()) return { ok: false, count: 0 };
+      var users = this.getUsers();
+      var sessions = this.getSessions();
+      var pushed = 0;
+      for (var i = 0; i < users.length; i++) {
+        await SqlClient.upsertUser(users[i]);
+        pushed++;
+      }
+      for (var j = 0; j < sessions.length; j++) {
+        await SqlClient.insertSession(sessions[j]);
+        pushed++;
+      }
+      await this.syncFromSql();
+      return { ok: true, count: pushed };
     }
   };
 })();
@@ -2592,6 +2809,12 @@ window.I18N = {
     'toast.method': "Metodologiya sahifasi tayyorlanmoqda.",
     'toast.builderSoon': "Test konstruktori keyingi versiyada qo‘shiladi.",
     'toast.permChecked': "{name} ruxsatlari ko‘rib chiqildi.",
+    'toast.noAccount': "Bunday hisob topilmadi. Iltimos, avval ro‘yxatdan o‘ting.",
+    'toast.wrongPassword': "Parol noto‘g‘ri!",
+    'toast.sqlSavedOk': "SQL Server ulandi va tekshirildi!",
+    'toast.sqlSaveErr': "SQL Serverga ulanib bo‘lmadi: {err}",
+    'toast.sqlSynced': "SQL bilan sinxronlandi ({n} ta yozuv).",
+    'toast.schemaCopied': "SQL jadval yaratish skripti nusxalandi.",
 
     'guest.title': "COGNITIVE platformasiga xush kelibsiz",
     'guest.desc': "Kognitiv qobiliyatlar, psixologik tayyorgarlik, qaror qabul qilish uslubi va atrof-muhit ta’sirini baholovchi 4 modulli, 40 savollik platforma. Davom etish uchun tizimga kiring yoki ro‘yxatdan o‘ting.",
@@ -2738,6 +2961,20 @@ window.I18N = {
     'admin.colAction': "Amal",
     'admin.edit': "Tahrirlash",
     'admin.noOrg': "Ko‘rsatilmagan",
+    'admin.usersEmpty': "Hozircha ro‘yxatdan o‘tgan foydalanuvchilar yo‘q.",
+    'admin.sqlTitle': "SQL Server / Ma’lumotlar bazasi",
+    'admin.sqlDesc': "Haqiqiy ma’lumotlarni PostgreSQL (Supabase) yoki shaxsiy SQL API serverda saqlash uchun ulanish sozlamalari.",
+    'admin.sqlMode': "Ulanish turi",
+    'admin.sqlModeSupa': "Supabase (PostgreSQL REST)",
+    'admin.sqlModeCustom': "Shaxsiy SQL REST API",
+    'admin.sqlUrl': "Server / Loyiha URL manzili",
+    'admin.sqlKey': "API / Anon kalit",
+    'admin.sqlSaveTest': "Saqlash va ulanishni tekshirish",
+    'admin.sqlSync': "SQL bilan sinxronlash",
+    'admin.sqlSchema': "SQL Schema nusxalash",
+    'admin.sqlStatusConnected': "SQL Server: Ulangan",
+    'admin.sqlStatusError': "SQL Server: Xatolik",
+    'admin.sqlStatusOffline': "SQL ulanmagan (faqat brauzerda saqlanmoqda)",
 
     'auth.portal': "Avtorizatsiya",
     'auth.tabLogin': "Kirish",
@@ -2897,6 +3134,12 @@ window.I18N = {
     'toast.method': "The methodology page is being prepared.",
     'toast.builderSoon': "The test builder will be added in a future version.",
     'toast.permChecked': "Permissions for {name} reviewed.",
+    'toast.noAccount': "Account not found. Please register first.",
+    'toast.wrongPassword': "Incorrect password!",
+    'toast.sqlSavedOk': "SQL Server connected and verified!",
+    'toast.sqlSaveErr': "Could not connect to SQL Server: {err}",
+    'toast.sqlSynced': "Synced with SQL ({n} records).",
+    'toast.schemaCopied': "SQL schema script copied to clipboard.",
 
     'guest.title': "Welcome to COGNITIVE",
     'guest.desc': "A 4-module, 40-question platform that assesses cognitive abilities, psychological readiness, decision-making style and the effect of the environment. Sign in or register to continue.",
@@ -3043,6 +3286,20 @@ window.I18N = {
     'admin.colAction': "Action",
     'admin.edit': "Edit",
     'admin.noOrg': "Not specified",
+    'admin.usersEmpty': "No registered users yet.",
+    'admin.sqlTitle': "SQL Server / Database",
+    'admin.sqlDesc': "Connect PostgreSQL (Supabase) or a custom SQL REST API server to store real participant data persistently.",
+    'admin.sqlMode': "Connection type",
+    'admin.sqlModeSupa': "Supabase (PostgreSQL REST)",
+    'admin.sqlModeCustom': "Custom SQL REST API",
+    'admin.sqlUrl': "Server / Project URL",
+    'admin.sqlKey': "API / Anon key",
+    'admin.sqlSaveTest': "Save & test connection",
+    'admin.sqlSync': "Sync with SQL",
+    'admin.sqlSchema': "Copy SQL Schema",
+    'admin.sqlStatusConnected': "SQL Server: Connected",
+    'admin.sqlStatusError': "SQL Server: Error",
+    'admin.sqlStatusOffline': "SQL not connected (saving in browser only)",
 
     'auth.portal': "Authentication",
     'auth.tabLogin': "Sign in",
@@ -3202,6 +3459,12 @@ window.I18N = {
     'toast.method': "Страница методологии готовится.",
     'toast.builderSoon': "Конструктор тестов появится в следующей версии.",
     'toast.permChecked': "Права пользователя {name} проверены.",
+    'toast.noAccount': "Аккаунт не найден. Пожалуйста, сначала зарегистрируйтесь.",
+    'toast.wrongPassword': "Неверный пароль!",
+    'toast.sqlSavedOk': "SQL-сервер подключён и проверен!",
+    'toast.sqlSaveErr': "Не удалось подключиться к SQL-серверу: {err}",
+    'toast.sqlSynced': "Синхронизировано с SQL ({n} записей).",
+    'toast.schemaCopied': "SQL-скрипт схемы скопирован.",
 
     'guest.title': "Добро пожаловать в COGNITIVE",
     'guest.desc': "Платформа из 4 модулей и 40 вопросов для оценки когнитивных способностей, психологической готовности, стиля принятия решений и влияния среды. Войдите или зарегистрируйтесь, чтобы продолжить.",
@@ -3348,6 +3611,20 @@ window.I18N = {
     'admin.colAction': "Действие",
     'admin.edit': "Изменить",
     'admin.noOrg': "Не указано",
+    'admin.usersEmpty': "Зарегистрированных пользователей пока нет.",
+    'admin.sqlTitle': "SQL-сервер / База данных",
+    'admin.sqlDesc': "Подключите PostgreSQL (Supabase) или свой SQL REST API-сервер для постоянного хранения реальных данных.",
+    'admin.sqlMode': "Тип подключения",
+    'admin.sqlModeSupa': "Supabase (PostgreSQL REST)",
+    'admin.sqlModeCustom': "Свой SQL REST API",
+    'admin.sqlUrl': "URL сервера / проекта",
+    'admin.sqlKey': "API / Anon ключ",
+    'admin.sqlSaveTest': "Сохранить и проверить",
+    'admin.sqlSync': "Синхронизировать с SQL",
+    'admin.sqlSchema': "Копировать SQL-схему",
+    'admin.sqlStatusConnected': "SQL-сервер: подключён",
+    'admin.sqlStatusError': "SQL-сервер: ошибка",
+    'admin.sqlStatusOffline': "SQL не подключён (сохранение в браузере)",
 
     'auth.portal': "Авторизация",
     'auth.tabLogin': "Вход",
@@ -3769,6 +4046,12 @@ window.App = {
     this.applyTheme(this.theme);
     this.refreshChrome();
     this.navigateHome();
+    if (window.SqlClient && SqlClient.isConfigured()) {
+      var self = this;
+      CognitiveStore.syncFromSql().then(function(ok) {
+        if (ok && !self.testSession.active) self.renderCurrentView();
+      });
+    }
   },
 
   // Re-render everything that depends on language / user
@@ -4242,6 +4525,7 @@ window.App = {
       participantName: u.name,
       level: bank.key,
       camera: camSummary || undefined,
+      answers: Object.assign({}, s.answers),
       completedAt: new Date().toISOString(),
       module1: scores.module1, module2: scores.module2, module3: scores.module3, module4: scores.module4,
       dimensions: scores.dimensions,
@@ -4502,20 +4786,50 @@ window.App = {
   renderAdminDashboard: function(container) {
     var self = this;
     var users = CognitiveStore.getUsers();
-    var rows = users.map(function(u) {
+    var cfg = window.SqlClient ? SqlClient.getConfig() : { mode: 'supabase', url: '', apiKey: '' };
+    var sqlSt = window.SqlClient ? SqlClient.lastStatus : 'unconfigured';
+    var sqlBadge = sqlSt === 'connected'
+      ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">' + t('admin.sqlStatusConnected') + '</span>'
+      : (sqlSt === 'error'
+        ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">' + t('admin.sqlStatusError') + '</span>'
+        : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">' + t('admin.sqlStatusOffline') + '</span>');
+
+    var rows = users.length ? users.map(function(u) {
       var badge = u.role === 'admin' ? 'bg-amber-100 text-amber-800' : (u.role === 'analyst' ? 'bg-indigo-100 text-indigo-800' : 'bg-brand-lavender text-brand-violet');
       return '<tr class="hover:bg-slate-50/50 transition"><td class="px-6 py-3.5"><div class="font-bold text-slate-800">' + self.esc(u.name) + '</div><div class="text-[10px] text-slate-400 font-mono">@' + self.esc(u.username) + '</div></td>' +
         '<td class="px-6 py-3.5 font-mono">' + self.esc(u.email) + '</td>' +
         '<td class="px-6 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ' + badge + '">' + self.roleLabel(u.role) + '</span></td>' +
         '<td class="px-6 py-3.5 text-slate-500">' + self.esc(u.institution || t('admin.noOrg')) + '</td>' +
         '<td class="px-6 py-3.5 text-right"><button onclick="App.showToast(\'info\', t(\'toast.permChecked\', {name: ' + self.esc(JSON.stringify(u.name)).replace(/'/g, '&#39;') + '}))" class="px-2.5 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 rounded-lg font-bold transition">' + t('admin.edit') + '</button></td></tr>';
-    }).join('');
+    }).join('') : '<tr><td colspan="5" class="px-6 py-8 text-center text-xs text-slate-400">' + t('admin.usersEmpty') + '</td></tr>';
 
     container.innerHTML =
       '<div class="space-y-6">' +
         '<div class="glass-card surface-grad p-6 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
           '<div><h2 class="text-xl font-bold text-slate-900">' + t('admin.title') + '</h2><p class="text-xs text-slate-500 mt-1">' + t('admin.sub') + '</p></div>' +
           '<button onclick="App.showToast(\'info\', t(\'toast.builderSoon\'))" class="px-4 py-2.5 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition">' + t('admin.newTest') + '</button>' +
+        '</div>' +
+        '<div class="glass-card p-6 rounded-3xl space-y-4">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+            '<div><h3 class="text-sm font-bold text-slate-900">' + t('admin.sqlTitle') + '</h3><p class="text-xs text-slate-500 mt-0.5">' + t('admin.sqlDesc') + '</p></div>' +
+            sqlBadge +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' +
+            '<div><label class="block text-[11px] font-semibold text-slate-600 mb-1">' + t('admin.sqlMode') + '</label>' +
+              '<select id="sqlModeSelect" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white outline-none">' +
+                '<option value="supabase"' + (cfg.mode !== 'custom' ? ' selected' : '') + '>' + t('admin.sqlModeSupa') + '</option>' +
+                '<option value="custom"' + (cfg.mode === 'custom' ? ' selected' : '') + '>' + t('admin.sqlModeCustom') + '</option>' +
+              '</select></div>' +
+            '<div><label class="block text-[11px] font-semibold text-slate-600 mb-1">' + t('admin.sqlUrl') + '</label>' +
+              '<input type="url" id="sqlUrlInput" value="' + this.esc(cfg.url || '') + '" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 outline-none"></div>' +
+            '<div><label class="block text-[11px] font-semibold text-slate-600 mb-1">' + t('admin.sqlKey') + '</label>' +
+              '<input type="password" id="sqlKeyInput" value="' + this.esc(cfg.apiKey || '') + '" placeholder="eyJhbGci..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 outline-none"></div>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2 pt-1">' +
+            '<button onclick="App.saveAndTestSql()" class="px-4 py-2 bg-brand-violet hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition">' + t('admin.sqlSaveTest') + '</button>' +
+            '<button onclick="App.syncSqlNow()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">' + t('admin.sqlSync') + '</button>' +
+            '<button onclick="App.copySqlSchema()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">' + t('admin.sqlSchema') + '</button>' +
+          '</div>' +
         '</div>' +
         '<div class="glass-card rounded-3xl overflow-hidden">' +
           '<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between"><h3 class="text-sm font-bold text-slate-900">' + t('admin.usersTitle') + '</h3><span class="text-xs text-slate-400">' + t('admin.total', { n: users.length }) + '</span></div>' +
@@ -4524,6 +4838,60 @@ window.App = {
           '</tr></thead><tbody class="divide-y divide-slate-100">' + rows + '</tbody></table></div>' +
         '</div>' +
       '</div>';
+  },
+
+  saveAndTestSql: async function() {
+    if (!window.SqlClient) return;
+    SqlClient.saveConfig({
+      mode: document.getElementById('sqlModeSelect').value,
+      url: document.getElementById('sqlUrlInput').value,
+      apiKey: document.getElementById('sqlKeyInput').value
+    });
+    var res = await SqlClient.testConnection();
+    this.renderCurrentView();
+    if (res.ok) this.showToast('success', t('toast.sqlSavedOk'));
+    else this.showToast('error', t('toast.sqlSaveErr', { err: res.error || '' }));
+  },
+
+  syncSqlNow: async function() {
+    if (!window.SqlClient || !SqlClient.isConfigured()) {
+      this.showToast('error', t('admin.sqlStatusOffline'));
+      return;
+    }
+    try {
+      var res = await CognitiveStore.pushLocalToSql();
+      this.renderCurrentView();
+      this.showToast('success', t('toast.sqlSynced', { n: res.count }));
+    } catch (e) {
+      this.showToast('error', t('toast.sqlSaveErr', { err: e.message || '' }));
+    }
+  },
+
+  copySqlSchema: function() {
+    var sql = [
+      'CREATE TABLE IF NOT EXISTS cognitive_users (',
+      '  id TEXT PRIMARY KEY, name TEXT NOT NULL, username TEXT NOT NULL, email TEXT NOT NULL UNIQUE,',
+      "  role TEXT NOT NULL DEFAULT 'participant', level TEXT NOT NULL DEFAULT 'grade5',",
+      '  dob TEXT, gender TEXT, institution TEXT, password_hash TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()',
+      ');',
+      'CREATE TABLE IF NOT EXISTS cognitive_sessions (',
+      '  session_id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES cognitive_users(id) ON DELETE CASCADE,',
+      "  participant_name TEXT NOT NULL, level TEXT NOT NULL DEFAULT 'adult',",
+      '  completed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), duration_seconds INTEGER NOT NULL DEFAULT 0,',
+      '  m1_score INTEGER NOT NULL, m1_interpretation TEXT, m1_covariate INTEGER NOT NULL DEFAULT 0,',
+      '  m2_score INTEGER NOT NULL, m2_correct_count INTEGER NOT NULL, m2_interpretation TEXT,',
+      '  m3_score INTEGER NOT NULL, m3_dominant_style TEXT, m3_interpretation TEXT,',
+      '  m4_discomfort_score INTEGER NOT NULL, m4_discomfort_interp TEXT,',
+      '  m4_sensitivity_score INTEGER NOT NULL, m4_sensitivity_interp TEXT, m4_dominant_factor TEXT,',
+      '  dimensions JSONB NOT NULL, camera JSONB, answers JSONB, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()',
+      ');'
+    ].join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(sql);
+      this.showToast('success', t('toast.schemaCopied'));
+    } else {
+      prompt('SQL Schema:', sql);
+    }
   },
 
   // ================= CHARTS =================
@@ -4653,28 +5021,41 @@ window.App = {
     this.showToast('success', t(welcomeKey, { name: user.name }));
   },
 
-  handleLogin: function(e) {
+  handleLogin: async function(e) {
     e.preventDefault();
     var ident = document.getElementById('loginIdentifier').value.trim();
+    var pwd = document.getElementById('loginPassword').value;
     var role = document.getElementById('loginRole').value;
+    if (window.SqlClient && SqlClient.isConfigured()) {
+      await CognitiveStore.syncFromSql();
+    }
     var existing = CognitiveStore.getUsers().find(function(u) {
       return u.email.toLowerCase() === ident.toLowerCase() || u.username.toLowerCase() === ident.toLowerCase();
     });
+    var pwdHash = await CognitiveStore.hashPassword(pwd);
+    if (existing && existing.passwordHash && existing.passwordHash !== pwdHash) {
+      this.showToast('error', t('toast.wrongPassword'));
+      return;
+    }
     var user = existing ? Object.assign({}, existing, { role: role }) : {
       id: 'USR-' + Date.now().toString(36).toUpperCase(),
       name: this.niceName(ident) || ident,
       username: ident,
       email: ident.indexOf('@') > -1 ? ident : ident + '@local',
-      role: role
+      role: role,
+      level: 'grade5',
+      passwordHash: pwdHash,
+      createdAt: new Date().toISOString()
     };
-    delete user.passwordHash;
+    CognitiveStore.saveUser(user);
     this.finishAuth(user, 'toast.welcome');
   },
 
-  handleRegister: function(e) {
+  handleRegister: async function(e) {
     e.preventDefault();
     var pwd = document.getElementById('regPassword').value;
     if (pwd !== document.getElementById('regPasswordConfirm').value) { this.showToast('error', t('toast.pwMismatch')); return; }
+    var pwdHash = await CognitiveStore.hashPassword(pwd);
     var user = {
       id: 'USR-' + Date.now().toString(36).toUpperCase(),
       name: document.getElementById('regFullName').value.trim(),
@@ -4684,6 +5065,7 @@ window.App = {
       level: document.getElementById('regLevel').value,
       dob: document.getElementById('regDob').value,
       gender: document.getElementById('regGender').value,
+      passwordHash: pwdHash,
       createdAt: new Date().toISOString()
     };
     CognitiveStore.saveUser(user);
