@@ -908,9 +908,9 @@ window.calculateCognitiveAssessmentScores = function(answers, bank) {
           else if (/^-?\d+(?:\.\d+)?$/.test(s)) val = parseFloat(s);
           if (!isNaN(val) && Math.abs(val - q.numericValue) < 1e-6) isCorrect = true;
         } else if (q.singleNumber) {
-          // one number answer: ignore spaces, thousands separators and units (e.g. "39 600", "80°")
-          const typed1 = userAns.replace(/[^\d-]/g, '');
-          const wanted1 = q.correctAnswer.replace(/[^\d-]/g, '');
+          // one number answer: normalize Unicode minus, ignore spaces and units (e.g. "39 600", "80°", "−1")
+          const typed1 = userAns.replace(/[−–]/g, '-').replace(/[^\d-]/g, '');
+          const wanted1 = q.correctAnswer.replace(/[−–]/g, '-').replace(/[^\d-]/g, '');
           if (typed1 && typed1 === wanted1) isCorrect = true;
         } else if (q.unordered) {
           const typedArr = (userAns.match(/-?\d+/g) || []).slice().sort();
