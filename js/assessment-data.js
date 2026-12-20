@@ -897,11 +897,25 @@ window.calculateCognitiveAssessmentScores = function(answers, bank) {
       }
     } else if (q.type === 'input') {
       if (userAns && typeof userAns === 'string') {
-        if (q.singleNumber) {
+        if (q.numericValue !== undefined) {
+          // accepts decimal ("0.5", "0,5"), fraction ("1/2", "5/10"), or percentage ("50%")
+          const s = userAns.trim().replace(/,/g, '.');
+          let val = NaN;
+          const pctMatch = s.match(/^(-?\d+(?:\.\d+)?)\s*%$/);
+          const fracMatch = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
+          if (pctMatch) val = parseFloat(pctMatch[1]) / 100;
+          else if (fracMatch && parseFloat(fracMatch[2]) !== 0) val = parseFloat(fracMatch[1]) / parseFloat(fracMatch[2]);
+          else if (/^-?\d+(?:\.\d+)?$/.test(s)) val = parseFloat(s);
+          if (!isNaN(val) && Math.abs(val - q.numericValue) < 1e-6) isCorrect = true;
+        } else if (q.singleNumber) {
           // one number answer: ignore spaces, thousands separators and units (e.g. "39 600", "80°")
           const typed1 = userAns.replace(/[^\d-]/g, '');
           const wanted1 = q.correctAnswer.replace(/[^\d-]/g, '');
           if (typed1 && typed1 === wanted1) isCorrect = true;
+        } else if (q.unordered) {
+          const typedArr = (userAns.match(/-?\d+/g) || []).slice().sort();
+          const wantedArr = (q.correctAnswer.match(/-?\d+/g) || []).slice().sort();
+          if (typedArr.length && typedArr.join(',') === wantedArr.join(',')) isCorrect = true;
         } else {
         // compare the numbers typed by the pupil/participant, ignoring separators and spaces
         const typed = (userAns.match(/-?\d+/g) || []).join(',');
